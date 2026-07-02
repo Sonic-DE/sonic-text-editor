@@ -16,17 +16,19 @@ msgstr ""
 
 #: keyboardmacrosplugin.cpp:66 keyboardmacrosplugin.cpp:102
 #, kde-format
-msgid "Could not open file '%1'."
+msgid "Could not open file ‘%1’."
 msgstr "Níorbh fhéidir comhad '%1' a oscailt."
 
 #: keyboardmacrosplugin.cpp:72
 #, kde-format
-msgid "Malformed JSON file '%1': %2"
+msgctxt "%2 is an error message"
+msgid "Malformed JSON file ‘%1’: %2"
 msgstr "Comhad JSON mífhoirmithe '%1': %2"
 
 #: keyboardmacrosplugin.cpp:80
 #, kde-format
-msgid "Could not load '%1': malformed macro; wiping it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Could not load ‘%1’: malformed macro; wiping it."
 msgstr "Níorbh fhéidir '%1' a luchtú: macra mífhoirmithe; á scriosadh."
 
 #. i18n: ectx: ToolBar (keyboardmacros)
@@ -43,44 +45,43 @@ msgstr "<b>Macra Méarchláir:</b> %1"
 
 #: keyboardmacrosplugin.cpp:170
 #, kde-format
-msgid "Can't save macro during recording. Please end recoding first"
+msgid "Can’t save macro during recording. Please end recording first"
 msgstr ""
 "Ní féidir macra a shábháil le linn taifeadta. Cuir deireadh leis an athchódú "
 "ar dtús, le do thoil."
 
 #: keyboardmacrosplugin.cpp:241
 #, kde-format
+msgctxt "@info:progress Macro is being recorded right now"
 msgid "Recording…"
 msgstr "Taifeadadh…"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "ended"
-msgstr "críochnaithe"
+msgid "Recording ended"
+msgstr "Taifeadadh críochnaithe"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "canceled"
-msgstr "curtha ar ceal"
-
-#: keyboardmacrosplugin.cpp:277
-#, kde-format
-msgid "Recording %1"
-msgstr "Taifeadadh %1"
+msgid "Recording canceled"
+msgstr "Taifeadadh curtha ar ceal"
 
 #: keyboardmacrosplugin.cpp:327
 #, kde-format
-msgid "Saved '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Saved ‘%1’"
 msgstr "Sábháilte '%1'"
 
 #: keyboardmacrosplugin.cpp:347
 #, kde-format
-msgid "Loaded '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Loaded ‘%1’"
 msgstr "Luchtaithe '%1'"
 
 #: keyboardmacrosplugin.cpp:365
 #, kde-format
-msgid "Wiped '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wiped ‘%1’"
 msgstr "Scriosadh '%1'"
 
 #: keyboardmacrosplugincommands.cpp:27
@@ -147,8 +148,8 @@ msgstr "Taifead agus seinn macraí méarchláir."
 
 #: keyboardmacrospluginview.cpp:41 keyboardmacrospluginview.cpp:163
 #, kde-format
-msgid "&Record Macro..."
-msgstr "&Taifead Macra..."
+msgid "&Record Macro…"
+msgstr "&Taifead Macra…"
 
 #: keyboardmacrospluginview.cpp:43
 #, kde-format
@@ -195,8 +196,8 @@ msgstr "Tabhair ainm don macra reatha agus sábháil go buan é."
 
 #: keyboardmacrospluginview.cpp:90
 #, kde-format
-msgid "&Load Named Macro..."
-msgstr "&Lódáil Macra Ainmnithe..."
+msgid "&Load Named Macro…"
+msgstr "&Lódáil Macra Ainmnithe…"
 
 #: keyboardmacrospluginview.cpp:93
 #, kde-format
@@ -205,8 +206,8 @@ msgstr "Luchtaigh macra ainmnithe mar an ceann reatha."
 
 #: keyboardmacrospluginview.cpp:98
 #, kde-format
-msgid "&Play Named Macro..."
-msgstr "&Seinm Macra Ainmnithe..."
+msgid "&Play Named Macro…"
+msgstr "&Seinm Macra Ainmnithe…"
 
 #: keyboardmacrospluginview.cpp:101
 #, kde-format
@@ -215,8 +216,8 @@ msgstr "Seinn macra ainmnithe gan é a luchtú."
 
 #: keyboardmacrospluginview.cpp:106
 #, kde-format
-msgid "&Wipe Named Macro..."
-msgstr "&Scrios Macra Ainmnithe..."
+msgid "&Wipe Named Macro…"
+msgstr "&Scrios Macra Ainmnithe…"
 
 #: keyboardmacrospluginview.cpp:109
 #, kde-format
@@ -230,32 +231,38 @@ msgstr "Deireadh a chur le Macra & Taifeadadh"
 
 #: keyboardmacrospluginview.cpp:180
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Load %1"
 msgstr "Luchtaigh %1"
 
 #: keyboardmacrospluginview.cpp:181
 #, kde-format
-msgid "Load the '%1' macro as the current one."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Load the ‘%1’ macro as the current one."
 msgstr "Luchtaigh an macra '%1' mar an ceann reatha."
 
 #: keyboardmacrospluginview.cpp:193
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Play %1"
 msgstr "Seinn %1"
 
 #: keyboardmacrospluginview.cpp:194
 #, kde-format
-msgid "Play the '%1' macro without loading it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Play the ‘%1’ macro without loading it."
 msgstr "Seinn an macra '%1' gan é a luchtú."
 
 #: keyboardmacrospluginview.cpp:208
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Wipe %1"
 msgstr "Scrios %1"
 
 #: keyboardmacrospluginview.cpp:209
 #, kde-format
-msgid "Wipe the '%1' macro."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro."
 msgstr "Scrios an macra '%1'."
 
 #: keyboardmacrospluginview.cpp:289
@@ -265,7 +272,8 @@ msgstr "Sábháil an macra reatha mar?"
 
 #: keyboardmacrospluginview.cpp:323
 #, kde-format
-msgid "Wipe the '%1' macro?"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro?"
 msgstr "Scrios an macra '%1'?"
 
 #. i18n: ectx: Menu (tools)

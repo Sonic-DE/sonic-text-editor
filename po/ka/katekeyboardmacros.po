@@ -20,17 +20,19 @@ msgstr ""
 
 #: keyboardmacrosplugin.cpp:66 keyboardmacrosplugin.cpp:102
 #, kde-format
-msgid "Could not open file '%1'."
+msgid "Could not open file ‘%1’."
 msgstr "ფაილ %1-ის გახსნა შეუძლებელია: %1."
 
 #: keyboardmacrosplugin.cpp:72
 #, kde-format
-msgid "Malformed JSON file '%1': %2"
+msgctxt "%2 is an error message"
+msgid "Malformed JSON file ‘%1’: %2"
 msgstr "არასწორი JSON ფაილი '%1': %2"
 
 #: keyboardmacrosplugin.cpp:80
 #, kde-format
-msgid "Could not load '%1': malformed macro; wiping it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Could not load ‘%1’: malformed macro; wiping it."
 msgstr "'%1'-ის ჩატვირთვის შეცდომა: არასწორი მაკრო. ის წაიშლება."
 
 #. i18n: ectx: ToolBar (keyboardmacros)
@@ -47,42 +49,41 @@ msgstr "<b>კლავიატურის მაკროები:</b> %1"
 
 #: keyboardmacrosplugin.cpp:170
 #, kde-format
-msgid "Can't save macro during recording. Please end recoding first"
+msgid "Can’t save macro during recording. Please end recording first"
 msgstr "ჩაწერისას მაკროს შენახვა შეუძლებელია. ჯერ დაასრულეთ ჩაწერა"
 
 #: keyboardmacrosplugin.cpp:241
 #, kde-format
+msgctxt "@info:progress Macro is being recorded right now"
 msgid "Recording…"
 msgstr "ჩაწერა…"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "ended"
-msgstr "დასრულდა"
+msgid "Recording ended"
+msgstr "ჩაწერა დასრულდა"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "canceled"
-msgstr "გაუქმებულია"
-
-#: keyboardmacrosplugin.cpp:277
-#, kde-format
-msgid "Recording %1"
-msgstr "%1-ის ჩაწერა"
+msgid "Recording canceled"
+msgstr "ჩაწერა გაუქმებულია"
 
 #: keyboardmacrosplugin.cpp:327
 #, kde-format
-msgid "Saved '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Saved ‘%1’"
 msgstr "%1 შენახულია"
 
 #: keyboardmacrosplugin.cpp:347
 #, kde-format
-msgid "Loaded '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Loaded ‘%1’"
 msgstr "%1 ჩაიტვირთა"
 
 #: keyboardmacrosplugin.cpp:365
 #, kde-format
-msgid "Wiped '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wiped ‘%1’"
 msgstr "%1 წაიშალა"
 
 #: keyboardmacrosplugincommands.cpp:27
@@ -151,7 +152,7 @@ msgstr "კლავიატურის მაკროების ჩაწ�
 
 #: keyboardmacrospluginview.cpp:41 keyboardmacrospluginview.cpp:163
 #, kde-format
-msgid "&Record Macro..."
+msgid "&Record Macro…"
 msgstr "&მაკროს ჩაწერა…"
 
 #: keyboardmacrospluginview.cpp:43
@@ -198,7 +199,7 @@ msgstr "მიანიჭეთ სახელი მიმდინარე 
 
 #: keyboardmacrospluginview.cpp:90
 #, kde-format
-msgid "&Load Named Macro..."
+msgid "&Load Named Macro…"
 msgstr "&მაკროს ჩატვირთვა…"
 
 #: keyboardmacrospluginview.cpp:93
@@ -208,7 +209,7 @@ msgstr "სახელიანი მაკროს მიმდინარ�
 
 #: keyboardmacrospluginview.cpp:98
 #, kde-format
-msgid "&Play Named Macro..."
+msgid "&Play Named Macro…"
 msgstr "&მაკროს დაკვრა…"
 
 #: keyboardmacrospluginview.cpp:101
@@ -218,8 +219,8 @@ msgstr "სახელიანი მაკროს მისი ჩატვ
 
 #: keyboardmacrospluginview.cpp:106
 #, kde-format
-msgid "&Wipe Named Macro..."
-msgstr "სახელიანი მაკროს წაშლა..."
+msgid "&Wipe Named Macro…"
+msgstr "სახელიანი მაკროს წაშლა…"
 
 #: keyboardmacrospluginview.cpp:109
 #, kde-format
@@ -233,32 +234,38 @@ msgstr "&მაკროს ჩაწერის დასრულება"
 
 #: keyboardmacrospluginview.cpp:180
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Load %1"
 msgstr "%1-ის ჩატვირთვა"
 
 #: keyboardmacrospluginview.cpp:181
 #, kde-format
-msgid "Load the '%1' macro as the current one."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Load the ‘%1’ macro as the current one."
 msgstr "'%1' მაკროს მიმდინარედ ჩატვირთვა."
 
 #: keyboardmacrospluginview.cpp:193
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Play %1"
 msgstr "%1-ს გაშვება"
 
 #: keyboardmacrospluginview.cpp:194
 #, kde-format
-msgid "Play the '%1' macro without loading it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Play the ‘%1’ macro without loading it."
 msgstr "'%1' მაკროს გაშვება მისი ჩატვირთვის გარეშე."
 
 #: keyboardmacrospluginview.cpp:208
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Wipe %1"
 msgstr "%1-ის წაშლა"
 
 #: keyboardmacrospluginview.cpp:209
 #, kde-format
-msgid "Wipe the '%1' macro."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro."
 msgstr "წაშალეთ %1 მაკრო."
 
 #: keyboardmacrospluginview.cpp:289
@@ -268,7 +275,8 @@ msgstr "შევინახო მიმდინარე მაკრო?"
 
 #: keyboardmacrospluginview.cpp:323
 #, kde-format
-msgid "Wipe the '%1' macro?"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro?"
 msgstr "წავშალო %1 მაკრო?"
 
 #. i18n: ectx: Menu (tools)

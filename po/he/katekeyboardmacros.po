@@ -20,17 +20,19 @@ msgstr ""
 
 #: keyboardmacrosplugin.cpp:66 keyboardmacrosplugin.cpp:102
 #, kde-format
-msgid "Could not open file '%1'."
+msgid "Could not open file ‘%1’."
 msgstr "לא ניתן לפתוח את הקובץ ‚%1’."
 
 #: keyboardmacrosplugin.cpp:72
 #, kde-format
-msgid "Malformed JSON file '%1': %2"
+msgctxt "%2 is an error message"
+msgid "Malformed JSON file ‘%1’: %2"
 msgstr "קובץ ה־JSON‏ ‚%1’ פגום: %2"
 
 #: keyboardmacrosplugin.cpp:80
 #, kde-format
-msgid "Could not load '%1': malformed macro; wiping it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Could not load ‘%1’: malformed macro; wiping it."
 msgstr "לא ניתן לטעון את ‚%1‏’: תסריט פגום, נמחק."
 
 #. i18n: ectx: ToolBar (keyboardmacros)
@@ -47,42 +49,41 @@ msgstr "<b>תסריטי מקלדת:</b> %1"
 
 #: keyboardmacrosplugin.cpp:170
 #, kde-format
-msgid "Can't save macro during recording. Please end recoding first"
+msgid "Can’t save macro during recording. Please end recording first"
 msgstr "לא ניתן לשמור את התסריט במהלך ההקלטה. נא לסיים את ההקלטה תחילה"
 
 #: keyboardmacrosplugin.cpp:241
 #, kde-format
+msgctxt "@info:progress Macro is being recorded right now"
 msgid "Recording…"
 msgstr "מתבצעת הקלטה…"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "ended"
-msgstr "הסתיימה"
+msgid "Recording ended"
+msgstr "ההקלטה הסתיימה"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "canceled"
-msgstr "בוטלה"
-
-#: keyboardmacrosplugin.cpp:277
-#, kde-format
-msgid "Recording %1"
-msgstr "%1 מוקלט"
+msgid "Recording canceled"
+msgstr "ההקלטה בוטלה"
 
 #: keyboardmacrosplugin.cpp:327
 #, kde-format
-msgid "Saved '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Saved ‘%1’"
 msgstr "‚%1’ נשמר"
 
 #: keyboardmacrosplugin.cpp:347
 #, kde-format
-msgid "Loaded '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Loaded ‘%1’"
 msgstr "‚%1’ נטען"
 
 #: keyboardmacrosplugin.cpp:365
 #, kde-format
-msgid "Wiped '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wiped ‘%1’"
 msgstr "‚%1’ נמחק"
 
 #: keyboardmacrosplugincommands.cpp:27
@@ -149,7 +150,7 @@ msgstr "הקלטת והרצת תסריטי מקלדת."
 
 #: keyboardmacrospluginview.cpp:41 keyboardmacrospluginview.cpp:163
 #, kde-format
-msgid "&Record Macro..."
+msgid "&Record Macro…"
 msgstr "ה&קלטת תסריט…"
 
 #: keyboardmacrospluginview.cpp:43
@@ -192,7 +193,7 @@ msgstr "לתת שם לתסריט הנוכחי ולשמור אותו כקבוע."
 
 #: keyboardmacrospluginview.cpp:90
 #, kde-format
-msgid "&Load Named Macro..."
+msgid "&Load Named Macro…"
 msgstr "ט&עינת תסריט לפי שם…"
 
 #: keyboardmacrospluginview.cpp:93
@@ -202,7 +203,7 @@ msgstr "לטעון תסריט לפי שם כנוכחי."
 
 #: keyboardmacrospluginview.cpp:98
 #, kde-format
-msgid "&Play Named Macro..."
+msgid "&Play Named Macro…"
 msgstr "ה&רצת תסריט לפי שם…"
 
 #: keyboardmacrospluginview.cpp:101
@@ -212,7 +213,7 @@ msgstr "להריץ תסריט לפי שם מבלי לטעון אותו."
 
 #: keyboardmacrospluginview.cpp:106
 #, kde-format
-msgid "&Wipe Named Macro..."
+msgid "&Wipe Named Macro…"
 msgstr "מ&חיקת תסריט לפי שם…"
 
 #: keyboardmacrospluginview.cpp:109
@@ -227,32 +228,38 @@ msgstr "&סיום הקלטת תסריט"
 
 #: keyboardmacrospluginview.cpp:180
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Load %1"
 msgstr "טעינת %1"
 
 #: keyboardmacrospluginview.cpp:181
 #, kde-format
-msgid "Load the '%1' macro as the current one."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Load the ‘%1’ macro as the current one."
 msgstr "לטעון את התסריט ‚%1’ כנוכחי."
 
 #: keyboardmacrospluginview.cpp:193
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Play %1"
 msgstr "הרצת %1"
 
 #: keyboardmacrospluginview.cpp:194
 #, kde-format
-msgid "Play the '%1' macro without loading it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Play the ‘%1’ macro without loading it."
 msgstr "הרצת התסריט ‚%1’ מבלי לטעון אותו."
 
 #: keyboardmacrospluginview.cpp:208
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Wipe %1"
 msgstr "מחיקת %1"
 
 #: keyboardmacrospluginview.cpp:209
 #, kde-format
-msgid "Wipe the '%1' macro."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro."
 msgstr "מחיקת התסריט ‚%1’."
 
 #: keyboardmacrospluginview.cpp:289
@@ -262,7 +269,8 @@ msgstr "לשמור את התסריט הנוכחי בשם?"
 
 #: keyboardmacrospluginview.cpp:323
 #, kde-format
-msgid "Wipe the '%1' macro?"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro?"
 msgstr "למחוק את התסריט ‚%1’?"
 
 #. i18n: ectx: Menu (tools)

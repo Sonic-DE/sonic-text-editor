@@ -20,17 +20,19 @@ msgstr ""
 
 #: keyboardmacrosplugin.cpp:66 keyboardmacrosplugin.cpp:102
 #, kde-format
-msgid "Could not open file '%1'."
+msgid "Could not open file ‘%1’."
 msgstr "Nevarēja atvērt datni „%1“."
 
 #: keyboardmacrosplugin.cpp:72
 #, kde-format
-msgid "Malformed JSON file '%1': %2"
+msgctxt "%2 is an error message"
+msgid "Malformed JSON file ‘%1’: %2"
 msgstr "Slikti formatēta JSON datne „%1“: %2"
 
 #: keyboardmacrosplugin.cpp:80
 #, kde-format
-msgid "Could not load '%1': malformed macro; wiping it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Could not load ‘%1’: malformed macro; wiping it."
 msgstr "Neizdevās ielādēt „%1“: slikti formatēta makrokomanda. To dzēš."
 
 #. i18n: ectx: ToolBar (keyboardmacros)
@@ -47,44 +49,43 @@ msgstr "<b>Tastatūras makrokomandas:</b> %1"
 
 #: keyboardmacrosplugin.cpp:170
 #, kde-format
-msgid "Can't save macro during recording. Please end recoding first"
+msgid "Can’t save macro during recording. Please end recording first"
 msgstr ""
 "Ierakstīšanas laikā makrokomandu saglabāt nevar. Vispirms beidziet "
 "ierakstīšanu"
 
 #: keyboardmacrosplugin.cpp:241
 #, kde-format
+msgctxt "@info:progress Macro is being recorded right now"
 msgid "Recording…"
 msgstr "Ieraksta…"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "ended"
-msgstr "pabeigta"
+msgid "Recording ended"
+msgstr "Ierakstīšana pabeigta"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "canceled"
-msgstr "atcelta"
-
-#: keyboardmacrosplugin.cpp:277
-#, kde-format
-msgid "Recording %1"
-msgstr "Ieraksta „%1“"
+msgid "Recording canceled"
+msgstr "Ierakstīšana atcelta"
 
 #: keyboardmacrosplugin.cpp:327
 #, kde-format
-msgid "Saved '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Saved ‘%1’"
 msgstr "Saglabāts „%1“"
 
 #: keyboardmacrosplugin.cpp:347
 #, kde-format
-msgid "Loaded '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Loaded ‘%1’"
 msgstr "Ielādēts „%1“"
 
 #: keyboardmacrosplugin.cpp:365
 #, kde-format
-msgid "Wiped '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wiped ‘%1’"
 msgstr "Dzēsts „%1“"
 
 #: keyboardmacrosplugincommands.cpp:27
@@ -154,8 +155,8 @@ msgstr "Ierakstīt un atskaņot tastatūras makrokomandas."
 
 #: keyboardmacrospluginview.cpp:41 keyboardmacrospluginview.cpp:163
 #, kde-format
-msgid "&Record Macro..."
-msgstr "&Ierakstīt makrokomandu..."
+msgid "&Record Macro…"
+msgstr "&Ierakstīt makrokomandu…"
 
 #: keyboardmacrospluginview.cpp:43
 #, kde-format
@@ -202,8 +203,8 @@ msgstr "Nosauciet pašreizējo makrokomandu, lai to saglabātu citai reizei."
 
 #: keyboardmacrospluginview.cpp:90
 #, kde-format
-msgid "&Load Named Macro..."
-msgstr "&Ielādēt nosauktu makrokomandu..."
+msgid "&Load Named Macro…"
+msgstr "&Ielādēt nosauktu makrokomandu…"
 
 #: keyboardmacrospluginview.cpp:93
 #, kde-format
@@ -212,8 +213,8 @@ msgstr "Ielādēt nosauktu makrokomandu kā pašreizējo."
 
 #: keyboardmacrospluginview.cpp:98
 #, kde-format
-msgid "&Play Named Macro..."
-msgstr "&Atskaņot nosauktu makrokomandu..."
+msgid "&Play Named Macro…"
+msgstr "&Atskaņot nosauktu makrokomandu…"
 
 #: keyboardmacrospluginview.cpp:101
 #, kde-format
@@ -222,8 +223,8 @@ msgstr "Atskaņot nosauktu makrokomandu, to neielādējot."
 
 #: keyboardmacrospluginview.cpp:106
 #, kde-format
-msgid "&Wipe Named Macro..."
-msgstr "&Dzēst nosauktu makrokomandu..."
+msgid "&Wipe Named Macro…"
+msgstr "&Dzēst nosauktu makrokomandu…"
 
 #: keyboardmacrospluginview.cpp:109
 #, kde-format
@@ -237,32 +238,38 @@ msgstr "Beigt makrokomandas &ierakstīšanu"
 
 #: keyboardmacrospluginview.cpp:180
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Load %1"
 msgstr "Ielādēt %1"
 
 #: keyboardmacrospluginview.cpp:181
 #, kde-format
-msgid "Load the '%1' macro as the current one."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Load the ‘%1’ macro as the current one."
 msgstr "Ielādēt „%1“ makrokomandu kā pašreizējo."
 
 #: keyboardmacrospluginview.cpp:193
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Play %1"
 msgstr "Atskaņot „%1“"
 
 #: keyboardmacrospluginview.cpp:194
 #, kde-format
-msgid "Play the '%1' macro without loading it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Play the ‘%1’ macro without loading it."
 msgstr "Atskaņot „%1“ makrokomandu, to neielādējot."
 
 #: keyboardmacrospluginview.cpp:208
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Wipe %1"
 msgstr "Dzēst „%1“"
 
 #: keyboardmacrospluginview.cpp:209
 #, kde-format
-msgid "Wipe the '%1' macro."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro."
 msgstr "Dzēst „%1“ makrokomandu."
 
 #: keyboardmacrospluginview.cpp:289
@@ -272,7 +279,8 @@ msgstr "Vai saglabāt pašreizējo makrokomandu kā?"
 
 #: keyboardmacrospluginview.cpp:323
 #, kde-format
-msgid "Wipe the '%1' macro?"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro?"
 msgstr "Vai dzēst „%1“ makrokomandu?"
 
 #. i18n: ectx: Menu (tools)

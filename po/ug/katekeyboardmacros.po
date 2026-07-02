@@ -20,18 +20,20 @@ msgstr ""
 
 #: keyboardmacrosplugin.cpp:66 keyboardmacrosplugin.cpp:102
 #, kde-format
-msgid "Could not open file '%1'."
-msgstr ""
+msgid "Could not open file ‘%1’."
+msgstr "«%1» ھۆججىتىنى ئاچالمىدى."
 
 #: keyboardmacrosplugin.cpp:72
 #, kde-format
-msgid "Malformed JSON file '%1': %2"
+msgctxt "%2 is an error message"
+msgid "Malformed JSON file ‘%1’: %2"
 msgstr "پىچىمى خاتا JSON ھۆججەت «%1»: %2"
 
 #: keyboardmacrosplugin.cpp:80
 #, kde-format
-msgid "Could not load '%1': malformed macro; wiping it."
-msgstr ""
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Could not load ‘%1’: malformed macro; wiping it."
+msgstr "«%1» نى يۈكلىيەلمىدى: ماكروسىنىڭ فورماتى خاتا؛ ئۆچۈرۈلىۋاتىدۇ."
 
 #. i18n: ectx: ToolBar (keyboardmacros)
 #: keyboardmacrosplugin.cpp:120 keyboardmacrospluginview.cpp:30
@@ -47,43 +49,42 @@ msgstr "<b>ھەرپتاختا ماكروسى:</b> %1"
 
 #: keyboardmacrosplugin.cpp:170
 #, kde-format
-msgid "Can't save macro during recording. Please end recoding first"
-msgstr ""
+msgid "Can’t save macro during recording. Please end recording first"
+msgstr "خاتىرىلەۋاتقاندا ماكروسىنى ساقلىغىلى بولمايدۇ. ئاۋۋال خاتىرىلەشنى ئاخىرلاشتۇرۇڭ"
 
 #: keyboardmacrosplugin.cpp:241
 #, kde-format
+msgctxt "@info:progress Macro is being recorded right now"
 msgid "Recording…"
 msgstr "خاتىرىلەۋاتىدۇ…"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "ended"
-msgstr "ئاخىرلاشتى"
+msgid "Recording ended"
+msgstr "خاتىرىلەش ئاخىرلاشتى"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "canceled"
-msgstr "ۋاز كەچتى"
-
-#: keyboardmacrosplugin.cpp:277
-#, kde-format
-msgid "Recording %1"
-msgstr "%1 نى خاتىرىلەۋاتىدۇ"
+msgid "Recording canceled"
+msgstr "خاتىرىلەشتىن ۋاز كەچتى"
 
 #: keyboardmacrosplugin.cpp:327
 #, kde-format
-msgid "Saved '%1'"
-msgstr ""
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Saved ‘%1’"
+msgstr "«%1» ساقلاندى"
 
 #: keyboardmacrosplugin.cpp:347
 #, kde-format
-msgid "Loaded '%1'"
-msgstr ""
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Loaded ‘%1’"
+msgstr "«%1» يۈكلەندى"
 
 #: keyboardmacrosplugin.cpp:365
 #, kde-format
-msgid "Wiped '%1'"
-msgstr ""
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wiped ‘%1’"
+msgstr "«%1» ئۆچۈرۈلدى"
 
 #: keyboardmacrosplugincommands.cpp:27
 #, kde-format
@@ -141,8 +142,8 @@ msgstr ""
 
 #: keyboardmacrospluginview.cpp:41 keyboardmacrospluginview.cpp:163
 #, kde-format
-msgid "&Record Macro..."
-msgstr ""
+msgid "&Record Macro…"
+msgstr "ماكروسىنى خاتىرىلە(&R)…"
 
 #: keyboardmacrospluginview.cpp:43
 #, kde-format
@@ -184,8 +185,8 @@ msgstr ""
 
 #: keyboardmacrospluginview.cpp:90
 #, kde-format
-msgid "&Load Named Macro..."
-msgstr ""
+msgid "&Load Named Macro…"
+msgstr "ئاتالغان ماكروسىنى يۈكلە(&L)…"
 
 #: keyboardmacrospluginview.cpp:93
 #, kde-format
@@ -194,8 +195,8 @@ msgstr ""
 
 #: keyboardmacrospluginview.cpp:98
 #, kde-format
-msgid "&Play Named Macro..."
-msgstr ""
+msgid "&Play Named Macro…"
+msgstr "ئاتالغان ماكروسىنى قوي(&P)…"
 
 #: keyboardmacrospluginview.cpp:101
 #, kde-format
@@ -204,8 +205,8 @@ msgstr ""
 
 #: keyboardmacrospluginview.cpp:106
 #, kde-format
-msgid "&Wipe Named Macro..."
-msgstr ""
+msgid "&Wipe Named Macro…"
+msgstr "ئاتالغان ماكروسىنى ئۆچۈر(&W)…"
 
 #: keyboardmacrospluginview.cpp:109
 #, kde-format
@@ -219,33 +220,39 @@ msgstr ""
 
 #: keyboardmacrospluginview.cpp:180
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Load %1"
-msgstr ""
+msgstr "%1 نى يۈكلە"
 
 #: keyboardmacrospluginview.cpp:181
 #, kde-format
-msgid "Load the '%1' macro as the current one."
-msgstr ""
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Load the ‘%1’ macro as the current one."
+msgstr "«%1» ماكروسىنى نۆۋەتتىكى ماكروسى قىلىپ يۈكلەيدۇ."
 
 #: keyboardmacrospluginview.cpp:193
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Play %1"
-msgstr ""
+msgstr "%1 نى قوي"
 
 #: keyboardmacrospluginview.cpp:194
 #, kde-format
-msgid "Play the '%1' macro without loading it."
-msgstr ""
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Play the ‘%1’ macro without loading it."
+msgstr "«%1» ماكروسىنى يۈكلىمەي قويىدۇ."
 
 #: keyboardmacrospluginview.cpp:208
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Wipe %1"
-msgstr ""
+msgstr "%1 نى ئۆچۈر"
 
 #: keyboardmacrospluginview.cpp:209
 #, kde-format
-msgid "Wipe the '%1' macro."
-msgstr ""
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro."
+msgstr "«%1» ماكروسىنى ئۆچۈرىدۇ."
 
 #: keyboardmacrospluginview.cpp:289
 #, kde-format
@@ -254,8 +261,9 @@ msgstr ""
 
 #: keyboardmacrospluginview.cpp:323
 #, kde-format
-msgid "Wipe the '%1' macro?"
-msgstr ""
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro?"
+msgstr "«%1» ماكروسىنى ئۆچۈرەمسىز؟"
 
 #. i18n: ectx: Menu (tools)
 #: ui.rc:6

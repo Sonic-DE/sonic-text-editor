@@ -19,17 +19,19 @@ msgstr ""
 
 #: keyboardmacrosplugin.cpp:66 keyboardmacrosplugin.cpp:102
 #, kde-format
-msgid "Could not open file '%1'."
+msgid "Could not open file ‘%1’."
 msgstr "Kunde inte öppna filen '%1'."
 
 #: keyboardmacrosplugin.cpp:72
 #, kde-format
-msgid "Malformed JSON file '%1': %2"
+msgctxt "%2 is an error message"
+msgid "Malformed JSON file ‘%1’: %2"
 msgstr "Felaktig JSON-fil '%1': %2"
 
 #: keyboardmacrosplugin.cpp:80
 #, kde-format
-msgid "Could not load '%1': malformed macro; wiping it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Could not load ‘%1’: malformed macro; wiping it."
 msgstr "Kunde inte läsa in '%1': felformat makro, suddar det."
 
 #. i18n: ectx: ToolBar (keyboardmacros)
@@ -46,42 +48,41 @@ msgstr "Tangentbordsmakron:<b> %1"
 
 #: keyboardmacrosplugin.cpp:170
 #, kde-format
-msgid "Can't save macro during recording. Please end recoding first"
+msgid "Can’t save macro during recording. Please end recording first"
 msgstr "Kan inte spara makro under inspelning. Avsluta inspelningen först."
 
 #: keyboardmacrosplugin.cpp:241
 #, kde-format
+msgctxt "@info:progress Macro is being recorded right now"
 msgid "Recording…"
 msgstr "Spelar in…"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "ended"
-msgstr "slutade"
+msgid "Recording ended"
+msgstr "Inspelning avslutad"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "canceled"
-msgstr "avbruten"
-
-#: keyboardmacrosplugin.cpp:277
-#, kde-format
-msgid "Recording %1"
-msgstr "Inspelning %1"
+msgid "Recording canceled"
+msgstr "Inspelning avbruten"
 
 #: keyboardmacrosplugin.cpp:327
 #, kde-format
-msgid "Saved '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Saved ‘%1’"
 msgstr "Sparade '%1'"
 
 #: keyboardmacrosplugin.cpp:347
 #, kde-format
-msgid "Loaded '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Loaded ‘%1’"
 msgstr "Läste in '%1'"
 
 #: keyboardmacrosplugin.cpp:365
 #, kde-format
-msgid "Wiped '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wiped ‘%1’"
 msgstr "Suddade '%1'"
 
 #: keyboardmacrosplugincommands.cpp:27
@@ -148,8 +149,8 @@ msgstr "Spela in och återge tangentbordsmakron"
 
 #: keyboardmacrospluginview.cpp:41 keyboardmacrospluginview.cpp:163
 #, kde-format
-msgid "&Record Macro..."
-msgstr "&Spela in makro..."
+msgid "&Record Macro…"
+msgstr "&Spela in makro…"
 
 #: keyboardmacrospluginview.cpp:43
 #, kde-format
@@ -197,8 +198,8 @@ msgstr "Ge ett namn till det nuvarande makrot och spara det permanent."
 
 #: keyboardmacrospluginview.cpp:90
 #, kde-format
-msgid "&Load Named Macro..."
-msgstr "&Läs in namngivet makro..."
+msgid "&Load Named Macro…"
+msgstr "&Läs in namngivet makro…"
 
 #: keyboardmacrospluginview.cpp:93
 #, kde-format
@@ -207,8 +208,8 @@ msgstr "Läs in ett namngivet makro som det nuvarande."
 
 #: keyboardmacrospluginview.cpp:98
 #, kde-format
-msgid "&Play Named Macro..."
-msgstr "S&pela upp namngivet makro..."
+msgid "&Play Named Macro…"
+msgstr "S&pela upp namngivet makro…"
 
 #: keyboardmacrospluginview.cpp:101
 #, kde-format
@@ -217,8 +218,8 @@ msgstr "Spela upp namngivet makro utan att läsa in det."
 
 #: keyboardmacrospluginview.cpp:106
 #, kde-format
-msgid "&Wipe Named Macro..."
-msgstr "S&udda namngivet makro..."
+msgid "&Wipe Named Macro…"
+msgstr "S&udda namngivet makro…"
 
 #: keyboardmacrospluginview.cpp:109
 #, kde-format
@@ -232,32 +233,38 @@ msgstr "Avsluta mak&roinspelning"
 
 #: keyboardmacrospluginview.cpp:180
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Load %1"
 msgstr "Läs in %1"
 
 #: keyboardmacrospluginview.cpp:181
 #, kde-format
-msgid "Load the '%1' macro as the current one."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Load the ‘%1’ macro as the current one."
 msgstr "Läs in makro '%1' som det nuvarande."
 
 #: keyboardmacrospluginview.cpp:193
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Play %1"
 msgstr "Spela %1"
 
 #: keyboardmacrospluginview.cpp:194
 #, kde-format
-msgid "Play the '%1' macro without loading it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Play the ‘%1’ macro without loading it."
 msgstr "Spela upp makro '%1' utan att läsa in det."
 
 #: keyboardmacrospluginview.cpp:208
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Wipe %1"
 msgstr "Sudda %1"
 
 #: keyboardmacrospluginview.cpp:209
 #, kde-format
-msgid "Wipe the '%1' macro."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro."
 msgstr "Sudda makro '%1'."
 
 #: keyboardmacrospluginview.cpp:289
@@ -267,7 +274,8 @@ msgstr "Spara nuvarande makro som?"
 
 #: keyboardmacrospluginview.cpp:323
 #, kde-format
-msgid "Wipe the '%1' macro?"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro?"
 msgstr "Sudda makro '%1'?"
 
 #. i18n: ectx: Menu (tools)

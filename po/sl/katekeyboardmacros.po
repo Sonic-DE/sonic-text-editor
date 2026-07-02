@@ -20,17 +20,19 @@ msgstr ""
 
 #: keyboardmacrosplugin.cpp:66 keyboardmacrosplugin.cpp:102
 #, kde-format
-msgid "Could not open file '%1'."
+msgid "Could not open file ‘%1’."
 msgstr "Ni bilo mogoče odpreti datoteke '%1'."
 
 #: keyboardmacrosplugin.cpp:72
 #, kde-format
-msgid "Malformed JSON file '%1': %2"
+msgctxt "%2 is an error message"
+msgid "Malformed JSON file ‘%1’: %2"
 msgstr "Pokvarjena datoteka JSON '%1': %2"
 
 #: keyboardmacrosplugin.cpp:80
 #, kde-format
-msgid "Could not load '%1': malformed macro; wiping it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Could not load ‘%1’: malformed macro; wiping it."
 msgstr "Ni bilo mogoče naložiti '%1': pokvarjen makro; ga brišem."
 
 #. i18n: ectx: ToolBar (keyboardmacros)
@@ -47,42 +49,41 @@ msgstr "<b>Makroji na tipkovnici:</b> %1"
 
 #: keyboardmacrosplugin.cpp:170
 #, kde-format
-msgid "Can't save macro during recording. Please end recoding first"
+msgid "Can’t save macro during recording. Please end recording first"
 msgstr "Makra med snemanjem ni mogoče shraniti. Najprej končajte snemanje"
 
 #: keyboardmacrosplugin.cpp:241
 #, kde-format
+msgctxt "@info:progress Macro is being recorded right now"
 msgid "Recording…"
 msgstr "Snemanje…"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "ended"
-msgstr "končano"
+msgid "Recording ended"
+msgstr "Snemanje končano"
 
 #: keyboardmacrosplugin.cpp:277
 #, kde-format
-msgid "canceled"
-msgstr "prekinjeno"
-
-#: keyboardmacrosplugin.cpp:277
-#, kde-format
-msgid "Recording %1"
-msgstr "Snemanje %1"
+msgid "Recording canceled"
+msgstr "Snemanje prekinjeno"
 
 #: keyboardmacrosplugin.cpp:327
 #, kde-format
-msgid "Saved '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Saved ‘%1’"
 msgstr "Shranjevanje '%1'"
 
 #: keyboardmacrosplugin.cpp:347
 #, kde-format
-msgid "Loaded '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Loaded ‘%1’"
 msgstr "Nalaganje '%1'"
 
 #: keyboardmacrosplugin.cpp:365
 #, kde-format
-msgid "Wiped '%1'"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wiped ‘%1’"
 msgstr "Brisanje '%1'"
 
 #: keyboardmacrosplugincommands.cpp:27
@@ -149,8 +150,8 @@ msgstr "Posnemi in zaženi makroje tipkovnice."
 
 #: keyboardmacrospluginview.cpp:41 keyboardmacrospluginview.cpp:163
 #, kde-format
-msgid "&Record Macro..."
-msgstr "Posnemi makro..."
+msgid "&Record Macro…"
+msgstr "Posnemi makro…"
 
 #: keyboardmacrospluginview.cpp:43
 #, kde-format
@@ -194,8 +195,8 @@ msgstr "Podeli ime trenutnemu makroju in ga shrani za stalno."
 
 #: keyboardmacrospluginview.cpp:90
 #, kde-format
-msgid "&Load Named Macro..."
-msgstr "Na&loži poimenovani makro..."
+msgid "&Load Named Macro…"
+msgstr "Na&loži poimenovani makro…"
 
 #: keyboardmacrospluginview.cpp:93
 #, kde-format
@@ -204,8 +205,8 @@ msgstr "Naloži poimenovani makro kot trenutnega."
 
 #: keyboardmacrospluginview.cpp:98
 #, kde-format
-msgid "&Play Named Macro..."
-msgstr "Zaženi poimenovani makro..."
+msgid "&Play Named Macro…"
+msgstr "Zaženi poimenovani makro…"
 
 #: keyboardmacrospluginview.cpp:101
 #, kde-format
@@ -214,8 +215,8 @@ msgstr "Poženi poimenovani makro ne da bi ga naložili."
 
 #: keyboardmacrospluginview.cpp:106
 #, kde-format
-msgid "&Wipe Named Macro..."
-msgstr "Pobriši poimenovani makro..."
+msgid "&Wipe Named Macro…"
+msgstr "Pobriši poimenovani makro…"
 
 #: keyboardmacrospluginview.cpp:109
 #, kde-format
@@ -229,32 +230,38 @@ msgstr "Končaj snemanje makroja"
 
 #: keyboardmacrospluginview.cpp:180
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Load %1"
 msgstr "Nalaganje '%1'"
 
 #: keyboardmacrospluginview.cpp:181
 #, kde-format
-msgid "Load the '%1' macro as the current one."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Load the ‘%1’ macro as the current one."
 msgstr "Naloži makro '%1' kot trenutnega."
 
 #: keyboardmacrospluginview.cpp:193
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Play %1"
 msgstr "Predvajaj %1"
 
 #: keyboardmacrospluginview.cpp:194
 #, kde-format
-msgid "Play the '%1' macro without loading it."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Play the ‘%1’ macro without loading it."
 msgstr "Poženi makro '%1', ne da bi ga naložili."
 
 #: keyboardmacrospluginview.cpp:208
 #, kde-format
+msgctxt "%1 is the name of a keyboard macro"
 msgid "Wipe %1"
 msgstr "Obriši '%1'"
 
 #: keyboardmacrospluginview.cpp:209
 #, kde-format
-msgid "Wipe the '%1' macro."
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro."
 msgstr "Pobriši makro '%1'."
 
 #: keyboardmacrospluginview.cpp:289
@@ -264,7 +271,8 @@ msgstr "Naj shranim trenutni makro kot?"
 
 #: keyboardmacrospluginview.cpp:323
 #, kde-format
-msgid "Wipe the '%1' macro?"
+msgctxt "%1 is the name of a keyboard macro"
+msgid "Wipe the ‘%1’ macro?"
 msgstr "Naj pobrišem makro '%1'?"
 
 #. i18n: ectx: Menu (tools)
