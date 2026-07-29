@@ -58,12 +58,6 @@
 <itemizedlist>
 <listitem>
 <para
-><link linkend="kate-application-plugin-backtracebrowser"
->Navegador de registos de chamadas</link
-> - Ferramenta de navegação em chamadas a funções</para>
-</listitem>
-<listitem>
-<para
 ><link linkend="kate-application-plugin-build"
 >'Plugin' de Compilação</link
 > - Compila o projecto e processa as mensagens de erro</para>
@@ -189,89 +183,6 @@
 > - Valida os ficheiros em &XML; com o 'xmllint'</para>
 </listitem>
 </itemizedlist>
-</sect1>
-
-<sect1 id="kate-application-plugin-backtracebrowser">
-<!--https://kate-editor.org/2008/08/12/kate-fast-backtrace-navigation/-->
-<title
->'Plugin' de Navegação em Registos de Chamadas</title>
-
-<sect2 id="backtracebrowser-using">
-<title
->Usar o 'Plugin' de Navegação de Registos de Chamadas</title>
-
-<para
->Este 'plugin' destina-se aos programadores e poderá ser de pouca utilidade para utilizadores comuns. Ele mostra um registo de chamadas gerado pelo 'gdb' numa lista especial no &kate;. Se carregar sobre um item, irá abrir o ficheiro seleccionado, saltando para o número de linha correcto. Funciona para os registos de chamadas gerados na sua própria máquina, mas também irá funcionar para os registos de chamadas de outras pessoas, &ie; com o <filename
->/home/teste/qt-copy/…/qwidget.cpp</filename
->, o mesmo também poderá existir noutras máquinas. Para isso funcionar, tem de indexar as pastas em que se localiza o código-fonte. </para>
-
-<para
->Em algumas vezes existem diversos ficheiros com o mesmo nome, &eg;</para>
-
-<simplelist>
-<member
-><filename
->kdegraphics/okular/generators/dvi/config.h</filename
-></member>
-<member
-><filename
->kdepim-runtime/resources/gmail/saslplugin/config.h</filename
-></member>
-</simplelist>
-
-<para
->Para escolher a opção correcta, o 'plugin' recolhe as duas últimas partes do URL, sendo que neste caso seria</para>
-
-<simplelist>
-<member
-><filename
->dvi/config.h</filename
-></member>
-<member
-><filename
->saslplugin/config.h</filename
-></member>
-</simplelist>
-
-<para
->E então normalmente o 'plugin' descobre o correcto.</para>
-
-<para
->A indexação do 'master' e de algumas ramificações irá obviamente conduzir a um conflito.</para>
-
-</sect2>
-
-<sect2 id="backtracebrowser-config">
-<title
->Configuração</title>
-
-<para
->Na página de configuração, adicione as pastas que contêm o código-fonte.</para>
-
-<screenshot id="screenshot-backtrace-settings">
-<screeninfo
->Gestor de Estoiros</screeninfo>
-<mediaobject>
-<imageobject
-><imagedata fileref="backtrace-settings.png" format="PNG"/></imageobject>
-<caption
->Área de ferramentas de Configuração de Localizações no Registos de Chamadas</caption>
-</mediaobject>
-</screenshot>
-
-<para
->Se carregar em <guibutton
->OK</guibutton
->, irá iniciar a indexação. Quando esta terminar, abra a área de ferramentas do <guilabel
->Navegador de Registos de Chamadas</guilabel
->.</para>
-<para
->Agora poderá carregar um registo de chamadas a partir da área de transferência (&eg;. quando carregou em <guibutton
->Copiar para a Área de Transferências</guibutton
-> no DrKonqi) ou de um ficheiro.</para>
-
-</sect2>
-
 </sect1>
 
 <sect1 id="kate-application-plugin-build">

@@ -61,12 +61,6 @@
 </listitem>
 <listitem>
 <para
-><link linkend="kate-application-plugin-backtracebrowser"
->Переглядач зворотного трасування</link
-> допоможе вам переглянути дані зворотного трасування C/C++</para>
-</listitem>
-<listitem>
-<para
 ><link linkend="kate-application-plugin-build"
 >Додаток збирання</link
 > — компілює або збирає програми і обробляє повідомлення про помилки.</para>
@@ -1002,87 +996,6 @@
 </variablelist>
 
 </sect2>
-</sect1>
-
-<sect1 id="kate-application-plugin-backtracebrowser">
-<!--https://kate-editor.org/2008/08/12/kate-fast-backtrace-navigation/-->
-<title
->Додаток перегляду зворотного трасування</title>
-
-<sect2 id="backtracebrowser-using">
-<title
->Користування додатком перегляду зворотного трасування</title>
-
-<para
->Цей додаток призначено в основному для розробників, а не для звичайних користувачів. За його допомогою можна переглянути дані зворотного трасування, які створено за допомогою gdb, у форматі списку у вікні інструмента &kate;. Наведенням вказівника миші на пункт у цьому списку із наступним клацанням лівою кнопкою миші можна відкрити відповідний файл і перейти у ньому до відповідного рядка коду. Такий спосіб навігації працює із даними зворотного трасування, які створено не лише на вашому комп’ютері: ви можете скористатися даними інших користувачів, якщо файли коду розташовано у однакових місцях. Для роботи інструментів додатка слід проіндексувати каталоги, у яких зберігаються файли із початковим кодом програми. </para>
-
-<para
->Іноді може існувати декілька файлів із однаковою назвою. Приклад:</para>
-
-<simplelist>
-<member
-><filename
->kdegraphics/okular/generators/dvi/config.h</filename
-></member>
-<member
-><filename
->kdepim-runtime/resources/gmail/saslplugin/config.h</filename
-></member>
-</simplelist>
-
-<para
->Для того, щоб зробити правильний вибір, у додатку використовуються останні дві частини адреси, у нашому прикладі такі:</para>
-
-<simplelist>
-<member
-><filename
->dvi/config.h</filename
-></member>
-<member
-><filename
->saslplugin/config.h</filename
-></member>
-</simplelist>
-
-<para
->Зазвичай, додаток визначає належний файл автоматично.</para>
-
-<para
->Одночасне індексування основної і бічних гілок розробки, звичайно ж, призведе до конфлікту.</para>
-
-</sect2>
-
-<sect2 id="backtracebrowser-config">
-<title
->Налаштування</title>
-
-<para
->На сторінці налаштовування можна додати каталоги, у яких міститься початковий код програми.</para>
-
-<screenshot id="screenshot-backtrace-settings">
-<screeninfo
->Переглядач зворотного трасування</screeninfo>
-<mediaobject>
-<imageobject
-><imagedata fileref="backtrace-settings.png" format="PNG"/></imageobject>
-<caption
->Налаштовування шляхів у вікні інструмента перегляду зворотного трасування</caption>
-</mediaobject>
-</screenshot>
-
-<para
->Натисканням кнопки <guibutton
->Гаразд</guibutton
-> можна дозволити програмі розпочати індексування. Після завершення індексування можна відкрити вікно інструмента <guilabel
->Перегляд зворотного трасування</guilabel
->.</para>
-<para
->Після цього можна завантажити дані зворотного трасування з буфера обміну даними (наприклад, після натискання кнопки <guibutton
->Копіювати до буфера</guibutton
-> у &drkonqi;) або з файла.</para>
-
-</sect2>
-
 </sect1>
 
 <sect1 id="kate-application-plugin-build">

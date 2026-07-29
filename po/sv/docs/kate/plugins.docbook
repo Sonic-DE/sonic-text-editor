@@ -61,12 +61,6 @@
 </listitem>
 <listitem>
 <para
-><link linkend="kate-application-plugin-backtracebrowser"
->Bläddring i bakåtspårning</link
->: Navigeringsverktyg med vy av C/C++ bakåtspårning</para>
-</listitem>
-<listitem>
-<para
 ><link linkend="kate-application-plugin-build"
 >Bygginsticksprogram</link
 >: Kompilera eller bygg och tolka felmeddelanden</para>
@@ -992,89 +986,6 @@
 </variablelist>
 
 </sect2>
-</sect1>
-
-<sect1 id="kate-application-plugin-backtracebrowser">
-<!--https://kate-editor.org/2008/08/12/kate-fast-backtrace-navigation/-->
-<title
->Insticksprogrammet Bläddring i bakåtspårning</title>
-
-<sect2 id="backtracebrowser-using">
-<title
->Använda insticksprogrammet Bläddring i bakåtspårning</title>
-
-<para
->Insticksprogrammet är avsett för utvecklare och användare har troligtvis begränsad användning av det. Det visar en bakåtspårning levererad av gdb i en listvy i en &kate; verktygsvy. Att klicka på ett objekt öppnar den markerade filen och går till rätt radnummer. Det fungerar för bakåtspårningar skapade på den egna datorn, men fungerar också för bakåtspårningar från andra, t.ex. <filename
->/home/exempel/qt-copy/.../qwidget.cpp</filename
-> hittas också på andra datorer. För att det ska fungera måste katalogerna där källkoden finns indexeras. </para>
-
-<para
->Ibland finns det flera filer med samma namn, t.ex.</para>
-
-<simplelist>
-<member
-><filename
->kdegraphics/okular/generators/dvi/config.h</filename
-></member>
-<member
-><filename
->kdepim-runtime/resources/gmail/saslplugin/config.h</filename
-></member>
-</simplelist>
-
-<para
->För att välja rätt alternativ, väljer insticksprogrammet webbadressens två sista delarna, som i detta fall skulle vara</para>
-
-<simplelist>
-<member
-><filename
->dvi/config.h</filename
-></member>
-<member
-><filename
->saslplugin/config.h</filename
-></member>
-</simplelist>
-
-<para
->Och därefter hittar insticksprogrammet oftast den rätta.</para>
-
-<para
->Indexering av master och en gren leder naturligtvis till kollisioner.</para>
-
-</sect2>
-
-<sect2 id="backtracebrowser-config">
-<title
->Inställning</title>
-
-<para
->Lägg till katalogerna som innehåller källkoden på inställningssidan.</para>
-
-<screenshot id="screenshot-backtrace-settings">
-<screeninfo
->Bläddring i bakåtspårning</screeninfo>
-<mediaobject>
-<imageobject
-><imagedata fileref="backtrace-settings.png" format="PNG"/></imageobject>
-<caption
->Anpassa sökvägar med verktygsvyn i Bläddring i bakåtspårning</caption>
-</mediaobject>
-</screenshot>
-
-<para
->Att klicka på <guibutton
->Ok</guibutton
-> påbörjar indexeringen. Öppna verktygsvyn <guilabel
->Bläddring i bakåtspårning</guilabel
-> när indexeringen är klar.</para>
-<para
->Nu kan en bakåtspårning läsas in från klippbordet (t.ex. om du klickat på <guibutton
->Kopiera till klippbordet</guibutton
-> i &drkonqi;) eller från en fil.</para>
-
-</sect2>
-
 </sect1>
 
 <sect1 id="kate-application-plugin-build">

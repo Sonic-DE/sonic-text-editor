@@ -47,12 +47,6 @@
 </listitem>
 <listitem>
 <para
-><link linkend="kate-application-plugin-backtracebrowser"
->Backtrace browser</link
-> - Hulpmiddelweergave voor C/C++ backtrace navigatie</para>
-</listitem>
-<listitem>
-<para
 ><link linkend="kate-application-plugin-build"
 >Bouwplug-in</link
 > - Compileren of Make uitvoeren en foutboodschappen ontleden</para>
@@ -988,89 +982,6 @@
 </variablelist>
 
 </sect2>
-</sect1>
-
-<sect1 id="kate-application-plugin-backtracebrowser">
-<!--https://kate-editor.org/2008/08/12/kate-fast-backtrace-navigation/-->
-<title
->Plug-in Backtrace Browser</title>
-
-<sect2 id="backtracebrowser-using">
-<title
->De Plug-in Backtrace browser gebruiken</title>
-
-<para
->Deze plug-in is bedoeld voor ontwikkelaars en waarschijnlijk van weinig nut voor gebruikers. Het toont een backtrace geleverd door gdb in een lijstweergave in hulpmiddelenweergave van &kate;. Klikken op een item opent het geselecteerde bestand en springt naar het juiste regelnummer. Het werkt voor backtraces gegenereerd op uw eigen machine, maar het zal ook werken voor backtraces van andere mensen, &ie; met <filename
->/home/dummy/qt-copy/…/qwidget.cpp</filename
-> zal het nog steeds gevonden worden op andere machines. Om dat te laten werken moet u de mappen waar de broncode zich bevindt indexeren. </para>
-
-<para
->Soms zijn er een aantal bestanden met dezelfde naam, &eg;</para>
-
-<simplelist>
-<member
-><filename
->kdegraphics/okular/generators/dvi/config.h</filename
-></member>
-<member
-><filename
->kdepim-runtime/resources/gmail/saslplugin/config.h</filename
-></member>
-</simplelist>
-
-<para
->Om de juiste keuze te maken pakt de plug-in de laatste twee delen van de &URL;, in dit geval zou dat zijn</para>
-
-<simplelist>
-<member
-><filename
->dvi/config.h</filename
-></member>
-<member
-><filename
->saslplugin/config.h</filename
-></member>
-</simplelist>
-
-<para
->En dan vindt de plug-in zoals gebruikelijk de juiste.</para>
-
-<para
->Indexeren van de master en een branch zal natuurlijk tot een botsing leiden.</para>
-
-</sect2>
-
-<sect2 id="backtracebrowser-config">
-<title
->Configuratie</title>
-
-<para
->Op de instellingenpagina voegt u de mappen toe die de broncode bevatten.</para>
-
-<screenshot id="screenshot-backtrace-settings">
-<screeninfo
->Backtrace browser</screeninfo>
-<mediaobject>
-<imageobject
-><imagedata fileref="backtrace-settings.png" format="PNG"/></imageobject>
-<caption
->Paden in hulpmiddelenweergave van Backtrace browser configureren</caption>
-</mediaobject>
-</screenshot>
-
-<para
->Op <guibutton
->OK</guibutton
-> klikken zal indexering starten. Wanneer indexering gereed is, open dan het weergavehulpmiddel <guilabel
->Backtrace browser</guilabel
->.</para>
-<para
->Nu kunt u een backtrace uit het klembord laden (&eg;. wanneer u op <guibutton
->Naar klembord kopiëren</guibutton
-> klikt in &drkonqi;) of uit een bestand.</para>
-
-</sect2>
-
 </sect1>
 
 <sect1 id="kate-application-plugin-build">

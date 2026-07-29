@@ -97,12 +97,6 @@
 </listitem>
 <listitem>
 <para
-><link linkend="kate-application-plugin-backtracebrowser"
->Navigatore backtrace</link
->: vista dello strumento di navigazione dei backtrace C/C++</para>
-</listitem>
-<listitem>
-<para
 ><link linkend="kate-application-plugin-build"
 >Estensione di compilazione</link
 >: compila o esegui il <command
@@ -1040,89 +1034,6 @@
 </variablelist>
 
 </sect2>
-</sect1>
-
-<sect1 id="kate-application-plugin-backtracebrowser">
-<!--https://kate-editor.org/2008/08/12/kate-fast-backtrace-navigation/-->
-<title
->Estensione per il Navigatore backtrace</title>
-
-<sect2 id="backtracebrowser-using">
-<title
->Usare l'estensione Navigatore backtrace</title>
-
-<para
->Questa estensione è destinata più agli sviluppatori che agli utenti: mostra in uno strumento visivo di &kate; il backtrace consegnato da gdb in una vista a elenco: facendo clic su di un elemento si apre il file selezionato al numero di riga corretto. Funziona per i backtrace generati sulla tua macchina, ma funzionerà anche sui backtrace di altre persone, &ie; verrà trovato <filename
->/home/dummy/qt-copy/…/qwidget.cpp</filename
-> anche su altre macchine. Affinché questo funzioni devi indicizzare le cartelle in cui è localizzato il codice sorgente. </para>
-
-<para
->A volte ci sono più file con lo stesso nome, &eg;</para>
-
-<simplelist>
-<member
-><filename
->kdegraphics/okular/generators/dvi/config.h</filename
-></member>
-<member
-><filename
->kdepim-runtime/resources/gmail/saslplugin/config.h</filename
-></member>
-</simplelist>
-
-<para
->Per selezionare quello giusto l'estensione prende le ultime due parti dell'&URL;, che in questo caso sarebbero</para>
-
-<simplelist>
-<member
-><filename
->dvi/config.h</filename
-></member>
-<member
-><filename
->saslplugin/config.h</filename
-></member>
-</simplelist>
-
-<para
->E quindi di solito l'estensione trova quello giusto.</para>
-
-<para
->L'indicizzazione di master e di altri rami porterà ovviamente ad un conflitto.</para>
-
-</sect2>
-
-<sect2 id="backtracebrowser-config">
-<title
->Configurazione</title>
-
-<para
->Aggiungi le cartelle che contengono il codice sorgente nella pagina di configurazione.</para>
-
-<screenshot id="screenshot-backtrace-settings">
-<screeninfo
->Navigatore backtrace</screeninfo>
-<mediaobject>
-<imageobject
-><imagedata fileref="backtrace-settings.png" format="PNG"/></imageobject>
-<caption
->Configura i percorsi nella vista dello strumento di navigazione Backtrace</caption>
-</mediaobject>
-</screenshot>
-
-<para
->Un clic su <guibutton
->OK</guibutton
-> fa iniziare l'indicizzazione; apri lo strumento visivo <guilabel
->Navigatore Backtrace</guilabel
-> quando questa finisce.</para>
-<para
->Ora puoi caricare un backtrace dagli appunti (&eg;, quando fai clic su <guibutton
->Copia negli appunti</guibutton
-> in &drkonqi;), o da un file.</para>
-
-</sect2>
-
 </sect1>
 
 <sect1 id="kate-application-plugin-build">
