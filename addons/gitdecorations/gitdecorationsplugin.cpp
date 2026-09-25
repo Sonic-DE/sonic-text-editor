@@ -163,7 +163,6 @@ void GitDecorationsPlugin::untrackDocument(KTextEditor::Document *document)
     }
 
     const auto &context = it.value();
-    m_trackedDocuments.erase(it);
     disconnect(document, &KTextEditor::Document::documentSavedOrUploaded, this, &GitDecorationsPlugin::invalidateAnnotations);
     disconnect(document, &KTextEditor::Document::modifiedOnDisk, this, &GitDecorationsPlugin::invalidateAnnotations);
     if (context.diffProcess && context.diffProcess->state() != QProcess::NotRunning) {
@@ -171,6 +170,8 @@ void GitDecorationsPlugin::untrackDocument(KTextEditor::Document *document)
     }
 
     QString repoBasePath = context.repoBasePath;
+    // context is gone after this. Erase before searching, else the search always finds this document
+    m_trackedDocuments.erase(it);
     const bool repoHasTrackedDocuments = std::any_of(m_trackedDocuments.cbegin(), m_trackedDocuments.cend(), [repoBasePath](const DocumentContext &context) {
         return context.repoBasePath == repoBasePath;
     });
