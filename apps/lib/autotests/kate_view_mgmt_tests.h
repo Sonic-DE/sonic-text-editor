@@ -83,6 +83,7 @@ private Q_SLOTS:
     void testTabLimitIncreaseDoesNotDuplicateTabs();
     void testTabLimitDecreaseKeepsReplacementTabs();
     void testClosingSplitWithWidgetDeletesAllItsViews();
+    void testCloseAllDocumentsWithMultipleDocs();
 
 private:
     std::unique_ptr<QTemporaryDir> m_tempdir;
