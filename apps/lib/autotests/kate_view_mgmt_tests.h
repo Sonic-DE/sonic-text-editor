@@ -89,6 +89,7 @@ private Q_SLOTS:
     void testNeighborSplitNavigationWithWidgetTab();
     void testRestoreActivatesSavedActiveViewspace();
     void testActivateViewInOtherViewspaceReturnsItsView();
+    void testTabLimitClosingBackgroundTabKeepsActiveView();
 
 private:
     std::unique_ptr<QTemporaryDir> m_tempdir;
