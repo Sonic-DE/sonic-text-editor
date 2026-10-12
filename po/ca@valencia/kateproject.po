@@ -901,8 +901,8 @@ msgstr "S'ha produït un error"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "El nom de fitxer ja existix"
+msgid "A file named '%1' already exists."
+msgstr "Ja existix un fitxer anomenat «%1»."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

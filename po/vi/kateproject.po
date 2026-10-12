@@ -903,8 +903,8 @@ msgstr "Lỗi"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "Tên tệp đã tồn tại"
+msgid "A file named '%1' already exists."
+msgstr "Tệp có tên “%1” đã tồn tại."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

@@ -884,8 +884,8 @@ msgstr "錯誤"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "檔案名稱已存在"
+msgid "A file named '%1' already exists."
+msgstr "名為 '%1' 的檔案已經存在。"
 
 #: kateprojectplugin.cpp:270
 #, kde-format

@@ -893,8 +893,8 @@ msgstr "Chyba"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "Názov súboru už existuje"
+msgid "A file named '%1' already exists."
+msgstr "Súbor s názvom „%1“ už existuje."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

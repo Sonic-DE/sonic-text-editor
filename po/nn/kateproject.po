@@ -882,8 +882,8 @@ msgstr ""
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr ""
+msgid "A file named '%1' already exists."
+msgstr "Det finst alt ei fil med namnet «%1»."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

@@ -903,8 +903,8 @@ msgstr "Napaka"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "Ime datoteke že obstaja"
+msgid "A file named '%1' already exists."
+msgstr "Datoteka z imenom '%1' že obstaja."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

@@ -930,8 +930,8 @@ msgstr "Galat"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "Nama file sudah ada"
+msgid "A file named '%1' already exists."
+msgstr "File bernama '%1' sudah ada."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

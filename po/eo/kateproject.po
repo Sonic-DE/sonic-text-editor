@@ -887,8 +887,8 @@ msgstr "Eraro"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "Dosiernomo jam ekzistas"
+msgid "A file named '%1' already exists."
+msgstr "Dosiero kun la nomo '%1' jam ekzistas."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

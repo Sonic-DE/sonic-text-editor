@@ -889,8 +889,8 @@ msgstr "Virhe"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "Tiedostonimi on jo olemassa"
+msgid "A file named '%1' already exists."
+msgstr "Tiedosto nimeltä ”%1” on jo olemassa."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

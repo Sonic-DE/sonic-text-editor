@@ -890,8 +890,8 @@ msgstr "შეცდომა"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "ფაილის სახელი უკვე არსებობს"
+msgid "A file named '%1' already exists."
+msgstr "ფაილი სახელით „%1“ უკვე არსებობს."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

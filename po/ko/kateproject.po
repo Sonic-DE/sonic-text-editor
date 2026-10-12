@@ -888,8 +888,8 @@ msgstr "오류"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "파일 이름이 이미 존재함"
+msgid "A file named '%1' already exists."
+msgstr "이름이 '%1'인 파일이 이미 존재합니다."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

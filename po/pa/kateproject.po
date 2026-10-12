@@ -881,8 +881,8 @@ msgstr "ਗਲਤੀ"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "ਫਾਇਲ ਨਾਂ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ"
+msgid "A file named '%1' already exists."
+msgstr "'%1' ਨਾਂ ਦੀ ਫਾਇਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ।"
 
 #: kateprojectplugin.cpp:270
 #, kde-format

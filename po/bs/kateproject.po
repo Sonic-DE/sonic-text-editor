@@ -891,8 +891,8 @@ msgstr ""
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr ""
+msgid "A file named '%1' already exists."
+msgstr "Datoteka s imenom „%1“ već postoji."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

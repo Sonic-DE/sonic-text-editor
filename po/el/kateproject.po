@@ -913,8 +913,8 @@ msgstr "Σφάλμα"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "Το όνομα αρχείου υπάρχει ήδη"
+msgid "A file named '%1' already exists."
+msgstr "Υπάρχει ήδη αρχείο με το όνομα «%1»."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

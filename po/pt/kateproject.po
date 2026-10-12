@@ -908,8 +908,8 @@ msgstr "Erro"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "O nome do ficheiro já existe"
+msgid "A file named '%1' already exists."
+msgstr "Já existe um ficheiro com o nome '%1'."
 
 #: kateprojectplugin.cpp:270
 #, kde-format

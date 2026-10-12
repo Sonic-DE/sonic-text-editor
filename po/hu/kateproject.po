@@ -928,8 +928,8 @@ msgstr "Hiba"
 
 #: kateprojectitem.cpp:181
 #, kde-format
-msgid "File name already exists"
-msgstr "A fájlnév már létezik"
+msgid "A file named '%1' already exists."
+msgstr "Már létezik „%1” nevű fájl."
 
 #: kateprojectplugin.cpp:270
 #, kde-format
