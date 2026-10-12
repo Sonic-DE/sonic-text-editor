@@ -90,6 +90,8 @@ private Q_SLOTS:
     void testRestoreActivatesSavedActiveViewspace();
     void testActivateViewInOtherViewspaceReturnsItsView();
     void testTabLimitClosingBackgroundTabKeepsActiveView();
+    void testScrollSyncSurvivesWidgetTabRoundTrip();
+    void testScrollSyncCanBeToggledAfterWidgetTabRoundTrip();
 
 private:
     std::unique_ptr<QTemporaryDir> m_tempdir;
