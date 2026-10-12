@@ -646,23 +646,37 @@ void KateProject::slotModifiedOnDisk(KTextEditor::Document *document, bool isMod
 
 QStandardItem *KateProject::itemForPath(const QString &path) const
 {
-    auto findInParent = [](const QString &name, QStandardItem *parent) {
+    const QStringList parts = path.split(QStringLiteral("/"), Qt::SkipEmptyParts);
+
+    // Find the child for the parts from pos on and move pos behind the parts it stands for: a directory that was
+    // flattened in the tree view has the names of all its directories, e.g. "a / b"
+    auto findInParent = [&parts](qsizetype &pos, QStandardItem *parent) {
+        const QString &name = parts.at(pos);
+        const QString flattenedStart = name + QLatin1String(" / ");
         for (int i = 0; i < parent->rowCount(); ++i) {
-            if (parent->child(i)->text() == name) {
+            const QString text = parent->child(i)->text();
+            if (text == name) {
+                ++pos;
                 return parent->child(i);
+            }
+            if (text.startsWith(flattenedStart)) {
+                const QStringList names = text.split(QLatin1String(" / "));
+                if (parts.mid(pos, names.size()) == names) {
+                    pos += names.size();
+                    return parent->child(i);
+                }
             }
         }
         return static_cast<QStandardItem *>(nullptr);
     };
 
-    const QStringList parts = path.split(QStringLiteral("/"), Qt::SkipEmptyParts);
     auto root = m_model.invisibleRootItem();
     if (parts.empty()) {
         return nullptr;
     }
     QStandardItem *parent = root;
-    for (const QString &part : parts) {
-        parent = findInParent(part, parent);
+    for (qsizetype pos = 0; pos < parts.size();) {
+        parent = findInParent(pos, parent);
         if (!parent) {
             return nullptr;
         }

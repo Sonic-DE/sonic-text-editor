@@ -23,14 +23,15 @@
 #include <QDirIterator>
 #include <QPainter>
 #include <QProcess>
+#include <QScopedValueRollback>
 #include <QScrollBar>
 #include <QStyledItemDelegate>
+#include <QTextLayout>
 
 #include <KColorScheme>
 #include <KLocalizedString>
 
 #include "drawing_utils.h"
-#include <QTextLayout>
 
 #include <KIO/DeleteJob>
 
@@ -206,16 +207,30 @@ KateProjectViewTree::KateProjectViewTree(KateProjectPluginView *pluginView, Kate
     connect(this, &KateProjectViewTree::clicked, this, &KateProjectViewTree::slotClicked);
     connect(m_project, &KateProject::modelChanged, this, &KateProjectViewTree::slotModelChanged);
 
-    connect(this, &QTreeView::expanded, this, [this](const QModelIndex &index) {
+    // A flattened directory shows e.g. "a / b" and has the path of b. After a reload it starts as a again,
+    // so remember it by the path of its outermost directory.
+    const auto pathToRemember = [this](const QModelIndex &index) {
         QString path = index.data(Qt::UserRole).toString().remove(m_project->baseDir());
-        m_expandedNodes.insert(path);
+        for (auto joined = index.data().toString().count(QLatin1String(" / ")); joined > 0; --joined) {
+            path.truncate(path.lastIndexOf(u'/'));
+        }
+        return path;
+    };
+
+    connect(this, &QTreeView::expanded, this, [this, pathToRemember](const QModelIndex &index) {
+        if (!m_restoringExpandState) {
+            m_expandedNodes.insert(pathToRemember(index));
+        }
 
         flattenPath(index);
     });
 
-    connect(this, &QTreeView::collapsed, this, [this](const QModelIndex &index) {
-        QString path = index.data(Qt::UserRole).toString().remove(m_project->baseDir());
-        m_expandedNodes.remove(path);
+    connect(this, &QTreeView::collapsed, this, [this, pathToRemember](const QModelIndex &index) {
+        if (m_restoringExpandState) {
+            return;
+        }
+
+        m_expandedNodes.remove(pathToRemember(index));
     });
     connect(m_project, &KateProject::projectMapChanged, this, [this] {
         m_verticalScrollPosition = verticalScrollBar()->value();
@@ -507,16 +522,25 @@ void KateProjectViewTree::slotModelChanged()
         selectFile(activeView->document()->url().toLocalFile());
     }
 
-    auto proxy = static_cast<QSortFilterProxyModel *>(model());
-    for (const auto &path : std::as_const(m_expandedNodes)) {
-        QStringList parts = path.split(QStringLiteral("/"), Qt::SkipEmptyParts);
-        if (parts.empty()) {
-            continue;
-        }
-        QStandardItem *parent = m_project->itemForPath(path);
-        if (parent) {
-            auto index = proxy->mapFromSource(m_project->model()->indexFromItem(parent));
-            expand(index);
+    {
+        // Expanding again must not change m_expandedNodes. Nodes that aren't found stay in it, e.g. they might be
+        // filtered out or already be flattened by selectFile() above.
+        QScopedValueRollback restoring(m_restoringExpandState, true);
+
+        // outer directories first, flattening them replaces the items below them
+        QStringList paths(m_expandedNodes.cbegin(), m_expandedNodes.cend());
+        paths.sort();
+
+        auto proxy = static_cast<QSortFilterProxyModel *>(model());
+        for (const auto &path : std::as_const(paths)) {
+            QStringList parts = path.split(QStringLiteral("/"), Qt::SkipEmptyParts);
+            if (parts.empty()) {
+                continue;
+            }
+            QStandardItem *parent = m_project->itemForPath(path);
+            if (parent) {
+                expand(proxy->mapFromSource(m_project->model()->indexFromItem(parent)));
+            }
         }
     }
 
