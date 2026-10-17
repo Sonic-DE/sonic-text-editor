@@ -26,11 +26,10 @@ msgstr "Voorbeeld voor bekende kleurennamen tonen"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "Ook de kleurenkiezer voor bekend kleurennamen tonen (bijv. hemelsblauw).\n"
-"Zie https://www.w3.org/TR/SVG11/types.html#ColorKeywords voor de lijst met "
+"Zie https://www.w3.org/TR/css-color-4/#named-colors voor de lijst met "
 "kleuren."
 
 #: colorpickerconfigpage.cpp:39

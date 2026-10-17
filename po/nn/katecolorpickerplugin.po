@@ -28,11 +28,10 @@ msgstr "Vis førehandsvising for kjende fargenamn"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "Vis òg fargeveljar for kjende fargenamn (eks. «skyblue»).\n"
-"Sjå https://www.w3.org/TR/SVG11/types.html#ColorKeywords for oversikt over "
+"Sjå https://www.w3.org/TR/css-color-4/#named-colors for oversikt over "
 "fargenamn."
 
 #: colorpickerconfigpage.cpp:39

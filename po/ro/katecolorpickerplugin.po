@@ -27,12 +27,11 @@ msgstr "Arată previzualizare pentru denumiri de culori cunoscute"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "Arată selectorul de culori și pentru denumiri de culori cunoscute (ca "
 "„skyblue”).\n"
-"Vedeți https://www.w3.org/TR/SVG11/types.html#ColorKeywords pentru lista "
+"Vedeți https://www.w3.org/TR/css-color-4/#named-colors pentru lista "
 "culorilor."
 
 #: colorpickerconfigpage.cpp:39

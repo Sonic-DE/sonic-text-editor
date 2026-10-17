@@ -28,12 +28,11 @@ msgstr "Bilinen renkler için önizlemeyi göster"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "Bilinen renk adları için renk seçicinin gösterilip gösterilmeyeceği (örn., "
-"skyblue). Renk listesi için https://www.w3.org/TR/SVG11/types."
-"html#ColorKeywords adresine bakın."
+"skyblue). Renk listesi için https://www.w3.org/TR/css-color-4/#named-colors "
+"adresine bakın."
 
 #: colorpickerconfigpage.cpp:39
 #, kde-format

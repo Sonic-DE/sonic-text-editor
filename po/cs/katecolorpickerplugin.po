@@ -27,12 +27,11 @@ msgstr "Zobrazit náhled známých názvů barev"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "Zobrazit také výběr barev pro známé názvy barev (např. skyblue).\n"
-"Seznam barev najdete na adrese https://www.w3.org/TR/SVG11/types."
-"html#ColorKeywords."
+"Seznam barev najdete na adrese "
+"https://www.w3.org/TR/css-color-4/#named-colors."
 
 #: colorpickerconfigpage.cpp:39
 #, kde-format

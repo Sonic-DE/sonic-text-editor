@@ -28,11 +28,10 @@ msgstr "ज्ञातवर्णनामानां पूर्वाव�
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "ज्ञातवर्णनामानां (उदा. skyblue) कृते वर्णचयनकं अपि दर्शयन्तु ।\n"
-"वर्णसूचीं कृते https://www.w3.org/TR/SVG11/types.html#ColorKeywords पश्यन्तु ।"
+"वर्णसूचीं कृते https://www.w3.org/TR/css-color-4/#named-colors पश्यन्तु ।"
 
 #: colorpickerconfigpage.cpp:39
 #, kde-format

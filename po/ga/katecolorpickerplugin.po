@@ -23,13 +23,12 @@ msgstr "Taispeáin réamhamharc d'ainmneacha dathanna aitheanta"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "Taispeáin an roghnóir dathanna freisin le haghaidh ainmneacha dathanna "
 "aitheanta (m.sh. gorm spéir).\n"
-"Féach https://www.w3.org/TR/SVG11/types.html#ColorKeywords le haghaidh "
-"liosta na ndathanna."
+"Féach https://www.w3.org/TR/css-color-4/#named-colors le haghaidh liosta na "
+"ndathanna."
 
 #: colorpickerconfigpage.cpp:39
 #, kde-format

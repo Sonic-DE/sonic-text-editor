@@ -27,12 +27,11 @@ msgstr "Rādīt priekšskatījumu zināmiem krāsu nosaukumiem"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "Tāpat rādīt krāsu pipeti zināmiem krāsu nosaukumiem, (piemēram, „skyblue“).\n"
-"Skatīt https://www.w3.org/TR/SVG11/types.html#ColorKeywords, lai iegūtu "
-"krāsu sarakstu."
+"Skatīt https://www.w3.org/TR/css-color-4/#named-colors, lai iegūtu krāsu "
+"sarakstu."
 
 #: colorpickerconfigpage.cpp:39
 #, kde-format

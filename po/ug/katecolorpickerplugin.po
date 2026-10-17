@@ -27,9 +27,10 @@ msgstr ""
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
+"مەلۇم رەڭ ئاتلىرى (مەسىلەن skyblue) ئۈچۈنمۇ رەڭ ئالغۇچنى كۆرسىتىدۇ.\n"
+"رەڭ تىزىملىكى ئۈچۈن https://www.w3.org/TR/css-color-4/#named-colors نى كۆرۈڭ."
 
 #: colorpickerconfigpage.cpp:39
 #, kde-format

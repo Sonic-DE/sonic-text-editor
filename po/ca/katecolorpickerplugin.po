@@ -28,13 +28,12 @@ msgstr "Mostra la vista prèvia dels noms de color coneguts"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "També mostra el selector de color per als noms de color coneguts (p. ex., "
 "blau cel).\n"
-"Vegeu https://www.w3.org/TR/SVG11/types.html#ColorKeywords per a veure la "
-"llista de colors."
+"Vegeu https://www.w3.org/TR/css-color-4/#named-colors per a veure la llista "
+"de colors."
 
 #: colorpickerconfigpage.cpp:39
 #, kde-format

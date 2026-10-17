@@ -26,11 +26,10 @@ msgstr "குறிப்பிட்ட நிறப்பெயர்கள�
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "குறிப்பிட்ட நிறப்பெயர்களுக்கு (எ.கா. skyblue) நிறத்தேர்வியைக் காட்டும்.\n"
-"நிறங்களின் பட்டியலைக் காண https://www.w3.org/TR/SVG11/types.html#ColorKeywords "
+"நிறங்களின் பட்டியலைக் காண https://www.w3.org/TR/css-color-4/#named-colors "
 "என்ற இணையதளத்திற்கு செல்லுங்கள்."
 
 #: colorpickerconfigpage.cpp:39

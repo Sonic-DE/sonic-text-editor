@@ -29,11 +29,10 @@ msgstr "Erakutsi kolore-izen ezagunetarako aurreikuspegia"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "Kolore-izen ezagunekin ere (adib. skyblue) kolore-hautatzailea erakutsi.\n"
-"Begiratu https://www.w3.org/TR/SVG11/types.html#ColorKeywords koloreen "
+"Begiratu https://www.w3.org/TR/css-color-4/#named-colors koloreen "
 "zerrendarako."
 
 #: colorpickerconfigpage.cpp:39

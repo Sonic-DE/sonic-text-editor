@@ -26,12 +26,11 @@ msgstr "Előnézet megjelenítése az ismert színnevekhez"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "Színválasztó megjelenítése az ismert színnevekhez (például skyblue).\n"
-"A színek listájához lásd a https://www.w3.org/TR/SVG11/types."
-"html#ColorKeywords oldalt."
+"A színek listájához lásd a https://www.w3.org/TR/css-color-4/#named-colors "
+"oldalt."
 
 #: colorpickerconfigpage.cpp:39
 #, kde-format

@@ -26,12 +26,10 @@ msgstr "알려진 색 이름의 미리 보기 표시"
 #, kde-format
 msgid ""
 "Also show the color picker for known color names (e.g. skyblue).\n"
-"See https://www.w3.org/TR/SVG11/types.html#ColorKeywords for the list of "
-"colors."
+"See https://www.w3.org/TR/css-color-4/#named-colors for the list of colors."
 msgstr ""
 "알려진 색 이름의 미리 보기를 표시합니다(예: skyblue).\n"
-"색 목록을 보려면 https://www.w3.org/TR/SVG11/types.html#ColorKeywords 페이지"
-"를 참조하십시오."
+"색 목록을 보려면 https://www.w3.org/TR/css-color-4/#named-colors 페이지를 참조하십시오."
 
 #: colorpickerconfigpage.cpp:39
 #, kde-format
