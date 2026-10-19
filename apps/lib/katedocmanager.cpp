@@ -375,7 +375,7 @@ void KateDocManager::restoreDocumentList(KConfig *config)
 
         doc->readSessionConfig(cg);
 
-        KateStashManager::popDocument(doc, cg);
+        KateApp::self()->stashManager()->popDocument(doc, cg);
 
         progress.setValue(i);
     }

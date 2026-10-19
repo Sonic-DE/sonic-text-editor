@@ -9,6 +9,7 @@
 #include "katesession.h"
 #include <KConfigGroup>
 
+#include <QByteArray>
 #include <QPointer>
 #include <QString>
 
@@ -36,7 +37,7 @@ public:
 
     bool willStashDoc(KTextEditor::Document *doc) const;
 
-    static void popDocument(KTextEditor::Document *doc, const KConfigGroup &kconfig);
+    void popDocument(KTextEditor::Document *doc, const KConfigGroup &kconfig);
 
     static void clearStashForSession(const KateSession::Ptr &session);
 
@@ -48,4 +49,12 @@ private:
     };
     // what was stashed last, to not write unchanged documents again on every session save
     std::unordered_map<KTextEditor::Document *, StashedDocument> m_stashedDocuments;
+
+    struct UnrestoredStash {
+        QPointer<KTextEditor::Document> doc;
+        QString file;
+        QByteArray checksum;
+    };
+    // stashes that could not be restored, e.g. because the file changed or is missing, they must not get lost
+    std::unordered_map<KTextEditor::Document *, UnrestoredStash> m_unrestoredStashes;
 };

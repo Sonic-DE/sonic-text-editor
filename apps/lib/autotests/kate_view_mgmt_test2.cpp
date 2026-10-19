@@ -65,6 +65,8 @@ private Q_SLOTS:
     void testUnsavedChangesRestoredFromOldStashFormat();
     void testStashSkipsUnchangedDocuments();
     void testStashKeepsEncoding();
+    void testStashFilesOfClosedDocumentsAreRemoved();
+    void testUnrestoredStashIsKept();
 
 private:
     std::unique_ptr<QTemporaryDir> m_tempdir;
@@ -1029,6 +1031,142 @@ void KateViewManagementTest2::testStashKeepsEncoding()
     QCOMPARE(doc->encoding(), QStringLiteral("ISO-8859-15"));
     QCOMPARE(doc->text(), text);
     doc->setModified(false);
+}
+
+// Stash files of documents that are closed or not modified anymore must be removed
+void KateViewManagementTest2::testStashFilesOfClosedDocumentsAreRemoved()
+{
+    KConfigGroup cgGeneral = KConfigGroup(KSharedConfig::openConfig(), QStringLiteral("General"));
+    const bool oldStashUnsaved = cgGeneral.readEntry("Stash unsaved file changes", false);
+    cgGeneral.writeEntry("Stash unsaved file changes", true);
+    KateApp::self()->stashManager()->stashUnsavedChanges = true;
+    auto _ = qScopeGuard([&cgGeneral, oldStashUnsaved] {
+        cgGeneral.writeEntry("Stash unsaved file changes", oldStashUnsaved);
+        if (KateApp::self() && KateApp::self()->stashManager()) {
+            KateApp::self()->stashManager()->stashUnsavedChanges = oldStashUnsaved;
+        }
+    });
+
+    // Create the files outside QDir::tempPath() so willStashDoc does not reject them as temp
+    QTemporaryDir testDir(QDir::currentPath() + QStringLiteral("/kate_stash_test_XXXXXX"));
+    QVERIFY(testDir.isValid());
+
+    app->sessionManager()->activateSession(QStringLiteral("testStashFilesOfClosedDocumentsAreRemoved"), false, true);
+    KConfig *config = app->sessionManager()->activeSession()->config();
+    KateMainWindow *mw = app->activeKateMainWindow();
+
+    QList<KTextEditor::Document *> docs;
+    for (const auto &name : {QStringLiteral("a.txt"), QStringLiteral("b.txt"), QStringLiteral("c.txt")}) {
+        QFile file(testDir.filePath(name));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("original\n");
+        file.close();
+        auto v = mw->openUrl(QUrl::fromLocalFile(file.fileName()));
+        QVERIFY(v);
+        v->document()->setText(QStringLiteral("unsaved %1\n").arg(name));
+        docs.push_back(v->document());
+    }
+    auto _2 = qScopeGuard([&docs] {
+        for (auto doc : std::as_const(docs)) {
+            doc->setModified(false);
+        }
+    });
+
+    // the group of a document in the session config, only the ones of open documents are used on restore
+    const auto docGroup = [config](KTextEditor::Document *doc) {
+        const int count = KConfigGroup(config, QStringLiteral("Open Documents")).readEntry("Count", 0);
+        for (int i = 0; i < count; ++i) {
+            KConfigGroup group(config, QStringLiteral("Document %1").arg(i));
+            if (group.readEntry("URL") == doc->url().toString()) {
+                return group;
+            }
+        }
+        return KConfigGroup();
+    };
+    const auto read = [](const QString &path) {
+        QFile file(path);
+        return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
+    };
+
+    // autosave, like the timer after opening or closing documents
+    QVERIFY(app->sessionManager()->saveActiveSession(true, true));
+    const QDir stashDir = QFileInfo(docGroup(docs[0]).readEntry("stashedFile")).absoluteDir();
+    QCOMPARE(stashDir.entryList(QDir::Files).size(), 3);
+
+    // a closed document: its stash file is removed, the others are still there
+    docs[0]->setModified(false);
+    QVERIFY(app->documentManager()->closeDocument(docs.takeFirst()));
+    QVERIFY(app->sessionManager()->saveActiveSession(true, true));
+    QCOMPARE(stashDir.entryList(QDir::Files).size(), 2);
+    QCOMPARE(read(docGroup(docs[0]).readEntry("stashedFile")), QStringLiteral("unsaved b.txt\n"));
+    QCOMPARE(read(docGroup(docs[1]).readEntry("stashedFile")), QStringLiteral("unsaved c.txt\n"));
+
+    // a document that isn't stashed anymore, e.g. it was saved: the stash file and the reference are removed
+    docs[0]->setModified(false);
+    QVERIFY(app->sessionManager()->saveActiveSession(true, true));
+    QCOMPARE(stashDir.entryList(QDir::Files).size(), 1);
+    QVERIFY(!docGroup(docs[0]).hasKey("stashedFile"));
+    QCOMPARE(read(docGroup(docs[1]).readEntry("stashedFile")), QStringLiteral("unsaved c.txt\n"));
+}
+
+// A stash that isn't restored because the file changed must survive session saves and be restored once the file is back
+void KateViewManagementTest2::testUnrestoredStashIsKept()
+{
+    KConfigGroup cgGeneral = KConfigGroup(KSharedConfig::openConfig(), QStringLiteral("General"));
+    const bool oldStashUnsaved = cgGeneral.readEntry("Stash unsaved file changes", false);
+    cgGeneral.writeEntry("Stash unsaved file changes", true);
+    KateApp::self()->stashManager()->stashUnsavedChanges = true;
+    auto _ = qScopeGuard([&cgGeneral, oldStashUnsaved] {
+        cgGeneral.writeEntry("Stash unsaved file changes", oldStashUnsaved);
+        if (KateApp::self() && KateApp::self()->stashManager()) {
+            KateApp::self()->stashManager()->stashUnsavedChanges = oldStashUnsaved;
+        }
+    });
+
+    // Create the file outside QDir::tempPath() so willStashDoc does not reject it as temp
+    QTemporaryDir testDir(QDir::currentPath() + QStringLiteral("/kate_stash_test_XXXXXX"));
+    QVERIFY(testDir.isValid());
+    const QString filePath = testDir.filePath(QStringLiteral("a.txt"));
+    const auto writeFile = [&filePath](const QByteArray &data) {
+        QFile file(filePath);
+        return file.open(QIODevice::WriteOnly) && file.write(data) == data.size();
+    };
+    QVERIFY(writeFile("original\n"));
+
+    const QString sessionName = QStringLiteral("testUnrestoredStashIsKept");
+    app->sessionManager()->activateSession(sessionName, false, true);
+    auto v = app->activeKateMainWindow()->openUrl(QUrl::fromLocalFile(filePath));
+    QVERIFY(v);
+    const QString text = QStringLiteral("unsaved\n");
+    v->document()->setText(text);
+
+    const auto currentDoc = [this] {
+        return app->activeKateMainWindow()->viewManager()->activeViewSpace()->documentList().constFirst().doc();
+    };
+    const auto documentCount = [this] {
+        return app->activeKateMainWindow()->viewManager()->activeViewSpace()->documentList().size();
+    };
+
+    // the file changes while the session is closed: the stash isn't restored
+    app->sessionManager()->sessionNew();
+    QTRY_COMPARE(documentCount(), 1);
+    QVERIFY(writeFile("changed\n"));
+    app->sessionManager()->activateSession(sessionName);
+    QTRY_COMPARE(documentCount(), 1);
+    QCOMPARE(currentDoc()->text(), QStringLiteral("changed\n"));
+
+    // it survives more than one save
+    QVERIFY(app->sessionManager()->saveActiveSession(true, true));
+    QVERIFY(app->sessionManager()->saveActiveSession(true, true));
+
+    // the original file is back: the stash is restored
+    app->sessionManager()->sessionNew();
+    QTRY_COMPARE(documentCount(), 1);
+    QVERIFY(writeFile("original\n"));
+    app->sessionManager()->activateSession(sessionName);
+    QTRY_COMPARE(documentCount(), 1);
+    QCOMPARE(currentDoc()->text(), text);
+    currentDoc()->setModified(false);
 }
 
 QTEST_MAIN(KateViewManagementTest2)
