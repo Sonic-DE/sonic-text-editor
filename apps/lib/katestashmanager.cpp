@@ -13,6 +13,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QSaveFile>
 #include <QUrl>
 
 void KateStashManager::clearStashForSession(const KateSession::Ptr &session)
@@ -65,17 +66,15 @@ void KateStashManager::stashDocuments(KConfig *config, std::span<KTextEditor::Do
             const bool changed = it == m_stashedDocuments.end() || it->second.doc != doc || it->second.file != stashedFile
                 || it->second.revision != doc->revision() || !QFile::exists(stashedFile);
             if (changed) {
-                // create a temp doc to stash it. We dont want to change the url of the original doc
-                std::unique_ptr<KTextEditor::Document> tmpDoc(KTextEditor::Editor::instance()->createDocument(nullptr));
-                tmpDoc->setText(doc->text());
-
                 // the file belongs to this document now
                 std::erase_if(m_stashedDocuments, [&stashedFile](const auto &stashed) {
                     return stashed.second.file == stashedFile;
                 });
 
-                // save the current document changes to stash
-                if (!tmpDoc->saveAs(QUrl::fromLocalFile(stashedFile))) {
+                // always stash as UTF-8: the encoding of the document may lack characters of the unsaved text
+                const QByteArray content = doc->text().toUtf8();
+                QSaveFile file(stashedFile);
+                if (!file.open(QIODevice::WriteOnly) || file.write(content) != content.size() || !file.commit()) {
                     qCWarning(LOG_KATE, "Could not write to stash file %ls", qUtf16Printable(stashedFile));
                     m_stashedDocuments.erase(doc);
                     continue;
@@ -141,9 +140,10 @@ void KateStashManager::popDocument(KTextEditor::Document *doc, const KConfigGrou
 
     if (checksumOk) {
         // open file with stashed content
-        // use dummy document to have proper encoding and line ending handling, see bug 489360
+        // use dummy document to have proper line ending handling, see bug 489360
         std::unique_ptr<KTextEditor::Document> tmpDoc(KTextEditor::Editor::instance()->createDocument(nullptr));
-        tmpDoc->setEncoding(doc->encoding());
+        // the stash is always UTF-8, see stashDocuments
+        tmpDoc->setEncoding(QStringLiteral("UTF-8"));
         tmpDoc->openUrl(QUrl::fromLocalFile(stashedFile));
         doc->setText(tmpDoc->text());
 
