@@ -17,6 +17,7 @@
 #endif
 
 #include <KWindowSystem>
+#include <Sonic/Logging/Logging>
 #include <algorithm>
 
 #include <QApplication>
@@ -24,7 +25,6 @@
 #include <QElapsedTimer>
 #include <QIcon>
 #include <QJsonDocument>
-#include <QLoggingCategory>
 #include <QRegularExpression>
 #include <QSessionManager>
 #include <QStandardPaths>
@@ -56,7 +56,7 @@
 #include <windows.h>
 #endif
 
-Q_LOGGING_CATEGORY(KateTime, "kate.time", QtWarningMsg)
+SONIC_LOGGING_COMPONENT("org.sonicde.kate")
 
 // helper to get activation token for second instance
 static QString activationToken()
@@ -98,12 +98,15 @@ int main(int argc, char **argv)
      */
     KateApp::initPreApplicationCreation(detach);
 
+    // after the fork above
+    Sonic::Logging::install();
+
     /**
      * Create application first
      * For DBus just a normal application
      */
     QApplication app(argc, argv);
-    qCDebug(KateTime, "QApplication initialized in %lld ms", timer.elapsed());
+    sonicDebug() << "QApplication initialized in" << timer.elapsed() << "ms";
     timer.restart();
 
     /**
@@ -612,7 +615,7 @@ int main(int argc, char **argv)
     if (!kateApp.init()) {
         return 0;
     }
-    qCDebug(KateTime, "KateApp initialized in %lld ms", timer.elapsed());
+    sonicDebug() << "KateApp initialized in" << timer.elapsed() << "ms";
 
 #ifdef WITH_DBUS
     /**

@@ -36,6 +36,7 @@
 #include <QToolButton>
 #include <QTreeView>
 #include <QVBoxLayout>
+#include <Sonic/Logging/Log>
 
 #include <memory_resource>
 
@@ -577,7 +578,7 @@ void DiagnosticsView::onViewChanged(KTextEditor::View *v)
 void DiagnosticsView::registerDiagnosticsProvider(DiagnosticsProvider *provider)
 {
     if (std::find(m_providers.begin(), m_providers.end(), provider) != m_providers.end()) {
-        qWarning("already registered provider, ignoring!");
+        sonicWarning() << "already registered provider, ignoring!";
         return;
     }
 
@@ -756,13 +757,13 @@ void DiagnosticsView::onFixesAvailable(const QList<DiagnosticFix> &fixes, const 
     }
     const auto diagModelIdx = indexData.value<DiagModelIndex>();
     if (diagModelIdx.parentRow == -1) {
-        qWarning("Unexpected -1 parentRow");
+        sonicWarning() << "Unexpected -1 parentRow";
         return;
     }
     const auto parentIdx = m_model.index(diagModelIdx.parentRow, 0);
     const auto idx = m_model.index(diagModelIdx.row, 0, parentIdx);
     if (!idx.isValid()) {
-        qWarning("%s, Unexpected invalid idx", Q_FUNC_INFO);
+        sonicWarning() << Q_FUNC_INFO << "Unexpected invalid idx";
         return;
     }
     const auto item = m_model.itemFromIndex(idx);
@@ -855,7 +856,7 @@ void DiagnosticsView::onDoubleClicked(const QModelIndex &index, bool quickFix)
 {
     auto itemFromIndex = m_model.itemFromIndex(index);
     if (!itemFromIndex) {
-        qWarning("invalid item clicked");
+        sonicWarning() << "invalid item clicked";
         return;
     }
 
@@ -1186,12 +1187,12 @@ void DiagnosticsView::addMarks(KTextEditor::Document *doc, QStandardItem *item)
         break;
     }
     case DiagnosticSeverity::Unknown:
-        qWarning("Unknown diagnostic severity");
+        sonicWarning() << "Unknown diagnostic severity";
         return;
     }
 
     if (!attr) {
-        qWarning("Unexpected null attr");
+        sonicWarning() << "Unexpected null attr";
     }
 
     // highlight the range

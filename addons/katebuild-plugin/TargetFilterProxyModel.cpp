@@ -6,7 +6,7 @@
  ***************************************************************************/
 #include "TargetFilterProxyModel.h"
 
-#include <QtCore/qlogging.h>
+#include <Sonic/Logging/Log>
 
 TargetFilterProxyModel::TargetFilterProxyModel(QObject *parent)
     : QSortFilterProxyModel(parent)
@@ -17,7 +17,7 @@ bool TargetFilterProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex &
 {
     QModelIndex srcIndex = sourceModel()->index(sourceRow, 0, sourceParent);
     if (!srcIndex.isValid()) {
-        qDebug("srcIndex is invalid");
+        sonicDebug() << "srcIndex is invalid";
         return false;
     }
 

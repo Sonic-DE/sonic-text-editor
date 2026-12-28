@@ -40,6 +40,7 @@
 #include <QUrl>
 
 #include <KFuzzyMatcher>
+#include <Sonic/Logging/Log>
 
 using namespace std::chrono_literals;
 
@@ -1060,7 +1061,7 @@ public:
         auto urlBarLayout = new QHBoxLayout(this);
         connect(m_ellipses, &QToolButton::clicked, this, [urlBarLayout, this] {
             if (m_currBaseDir.isEmpty()) {
-                qWarning("Unexpected empty base dir");
+                sonicWarning() << "Unexpected empty base dir";
                 return;
             }
             m_ellipses->hide();

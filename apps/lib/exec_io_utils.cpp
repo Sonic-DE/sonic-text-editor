@@ -10,7 +10,7 @@
 #include <QSaveFile>
 #include <QTemporaryFile>
 
-#include "kate_exec_debug.h"
+#include <Sonic/Logging/Log>
 
 namespace Utils
 {
@@ -27,7 +27,7 @@ public:
     {
         // prime temp file
         if (!m_workerConfig.open()) {
-            qCWarning(LibKateExec, "Failed to open temporary file m_workerConfig");
+            sonicWarning() << "Failed to open temporary file m_workerConfig";
             return;
         }
         m_workerConfigPath = m_workerConfig.fileName();
@@ -49,14 +49,14 @@ public:
         // QTemporaryFile tmp;
         // tmp.open();
         if (!save.open(QFile::WriteOnly)) {
-            qCWarning(LibKateExec, "Failed to open file for saving: %ls", qUtf16Printable(m_workerConfigPath));
+            sonicWarning() << "Failed to open file for saving:" << m_workerConfigPath;
             return;
         }
         QDataStream stream(&save);
         QMap<QString, QStringList> data;
         stream << m_args;
         auto ret = save.commit();
-        qCDebug(LibKateExec) << "save exec config" << data << ret;
+        sonicDebug() << "save exec config" << data << ret;
     }
 
     void update(QString name, QStringList args)
@@ -93,10 +93,10 @@ void ExecPrefixManager::update(QString name, QStringList args)
 QStringList ExecPrefixManager::load(QString name)
 {
     auto fname = qEnvironmentVariable(ENV_KATE_EXEC_DATA);
-    qCDebug(LibKateExec) << "in worker" << fname;
+    sonicDebug() << "in worker" << fname;
     QFile fdata(fname);
     if (!fdata.open(QFile::ReadOnly)) {
-        qCWarning(LibKateExec, "%s: Failed to open file %ls", __func__, qUtf16Printable(fname));
+        sonicWarning() << __func__ << "Failed to open file" << fname;
         return {};
     }
     QDataStream stream(&fdata);
@@ -107,7 +107,7 @@ QStringList ExecPrefixManager::load(QString name)
     if (it != data.end()) {
         auto args = *it;
         if (args.size()) {
-            qCDebug(LibKateExec) << "found" << args;
+            sonicDebug() << "found" << args;
             return args;
         }
     }

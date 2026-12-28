@@ -8,12 +8,16 @@
 #include "Formatters.h"
 #include "FormattersEnum.h"
 #include <KTextEditor/Editor>
+#include <Sonic/Logging/Log>
 
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QPointer>
 #include <QSignalSpy>
 #include <QTest>
+
+// for Formatters.cpp
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.format.tests")
 
 QTEST_MAIN(FormatApplyTest)
 

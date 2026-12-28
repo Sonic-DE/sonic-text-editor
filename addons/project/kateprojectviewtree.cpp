@@ -30,6 +30,7 @@
 
 #include <KColorScheme>
 #include <KLocalizedString>
+#include <Sonic/Logging/Log>
 
 #include "drawing_utils.h"
 
@@ -261,7 +262,7 @@ void KateProjectViewTree::selectFile(const QString &file)
     for (int i = 0; i < 2; i++) {
         const QStandardItem *item = m_project->itemForFile(file);
         if (!item) {
-            qWarning("Failed to find item for file %ls", qUtf16Printable(file));
+            sonicWarning() << "Failed to find item for file" << file;
             return;
         }
 

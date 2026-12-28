@@ -5,8 +5,8 @@
 */
 
 #include <QString>
+#include <Sonic/Logging/Log>
 
-#include "dapclient_debug.h"
 #include "processbus.h"
 #include "settings.h"
 
@@ -96,14 +96,14 @@ void ProcessBus::onStateChanged(QProcess::ProcessState state)
 
 void ProcessBus::onError(QProcess::ProcessError processError)
 {
-    qCWarning(DAPCLIENT, "PROCESS ERROR: %d (%ls)", (int)processError, qUtf16Printable(process.errorString()));
+    sonicWarning() << "PROCESS ERROR:" << processError << process.errorString();
     Q_EMIT error(process.errorString());
 }
 
 void ProcessBus::onFinished(int exitCode, QProcess::ExitStatus exitStatus)
 {
     if (exitStatus == QProcess::ExitStatus::CrashExit) {
-        qCWarning(DAPCLIENT, "ABNORMAL PROCESS EXIT: code %d", exitCode);
+        sonicWarning() << "ABNORMAL PROCESS EXIT: code" << exitCode;
         Q_EMIT error(QStringLiteral("process exited with code %1").arg(exitCode));
     }
 }
@@ -112,7 +112,7 @@ void ProcessBus::readError()
 {
     const auto &message = process.readAllStandardError();
     // process' standard error
-    qCDebug(DAPCLIENT, "[BUS] STDERR << %s", message.data());
+    sonicDebug() << "[BUS] STDERR" << message.constData();
 
     Q_EMIT serverOutput(message);
 }

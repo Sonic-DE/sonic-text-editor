@@ -12,6 +12,7 @@
 #include <KConfig>
 #include <KConfigGroup>
 #include <KLocalizedString>
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QEventLoop>
@@ -22,7 +23,6 @@
 #include <QSqlDriver>
 #include <QSqlError>
 #include <QSqlRecord>
-#include <QtCore/qlogging.h>
 
 #include "katesqlconstants.h"
 #include <qlatin1stringview.h>
@@ -47,7 +47,7 @@ SQLManager::~SQLManager()
 bool SQLManager::registerConnection(const Connection &conn)
 {
     if (QSqlDatabase::contains(conn.name)) {
-        qDebug("connection %ls already exist", qUtf16Printable(conn.name));
+        sonicDebug() << "connection already exists:" << conn.name;
         QSqlDatabase::removeDatabase(conn.name);
     }
 
@@ -137,14 +137,14 @@ bool SQLManager::isValidAndOpen(const QString &connection)
     }
 
     if (!db.isOpen()) {
-        qDebug("database connection is not open. trying to open it...");
+        sonicDebug() << "database connection is not open. trying to open it...";
 
         if (m_model->status(connection) == Connection::REQUIRE_PASSWORD) {
             QString password;
             int ret = readCredentials(connection, password);
 
             if (ret != KWalletConnectionResponse::Success) {
-                qDebug("Can't retrieve password from kwallet. returned code %d", ret);
+                sonicDebug() << "Can't retrieve password from kwallet. returned code" << ret;
             } else {
                 db.setPassword(password);
                 m_model->setPassword(connection, password);
@@ -250,7 +250,7 @@ void SQLManager::loadConnections(const KConfigGroup &connectionsGroup)
     const auto groupList = connectionsGroup.groupList();
 
     for (const QString &groupName : groupList) {
-        qDebug("reading group: %ls", qUtf16Printable(groupName));
+        sonicDebug() << "reading group:" << groupName;
 
         KConfigGroup group = connectionsGroup.group(groupName);
 

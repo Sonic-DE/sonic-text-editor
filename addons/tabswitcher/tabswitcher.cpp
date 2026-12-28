@@ -18,9 +18,12 @@
 #include <KLocalizedString>
 #include <KPluginFactory>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
 
 #include <QAction>
 #include <QScrollBar>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.tabswitcher")
 
 K_PLUGIN_FACTORY_WITH_JSON(TabSwitcherPluginFactory, "tabswitcherplugin.json", registerPlugin<TabSwitcherPlugin>();)
 
@@ -138,7 +141,7 @@ void TabSwitcherPluginView::setupModel()
 void TabSwitcherPluginView::registerItem(DocOrWidget docOrWidget)
 {
     if (m_documents.contains(docOrWidget)) {
-        qWarning("tabswitcher: Trying to register an item that is already known");
+        sonicWarning() << "Trying to register an item that is already known";
         return;
     }
 

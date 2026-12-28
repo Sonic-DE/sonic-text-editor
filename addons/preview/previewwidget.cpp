@@ -8,7 +8,6 @@
 
 #include "kpartview.h"
 #include "ktexteditorpreviewplugin.h"
-#include <ktexteditorpreview_debug.h>
 
 // KF
 #include <KAboutPluginDialog>
@@ -23,6 +22,7 @@
 #include <KTextEditor/View>
 #include <KToggleAction>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
 
 // Qt
 #include <QAction>
@@ -161,11 +161,7 @@ std::optional<KPluginMetaData> KTextEditorPreview::PreviewWidget::findPreviewPar
                 continue;
             }
 
-            qCDebug(KTEPREVIEW,
-                    "Found preferred kpart named %ls with library %ls for mimetype %ls",
-                    qUtf16Printable(offer.name()),
-                    qUtf16Printable(offer.fileName()),
-                    qUtf16Printable(mimeType));
+            sonicDebug() << "Found preferred kpart named" << offer.name() << "with library" << offer.fileName() << "for mimetype" << mimeType;
 
             // TODO: add a part preference list, perhaps hardcoded initially. For e.g., for markdown
             // it should prefer to use markdownpart first then okularpart
@@ -197,7 +193,7 @@ void PreviewWidget::resetTextEditorView(KTextEditor::Document *document)
         service = findPreviewPart(mimeTypes);
 
         if (!service) {
-            qCDebug(KTEPREVIEW) << "Found no preferred kpart service for mimetypes" << mimeTypes;
+            sonicDebug() << "Found no preferred kpart service for mimetypes" << mimeTypes;
         }
 
         // Update if the mode is changed. The signal may also be emitted, when a new
@@ -226,7 +222,7 @@ void PreviewWidget::resetTextEditorView(KTextEditor::Document *document)
         m_currentServiceId = serviceId;
 
         if (service) {
-            qCDebug(KTEPREVIEW, "Creating new kpart service instance.");
+            sonicDebug() << "Creating new kpart service instance.";
             m_partView = new KPartView(*service, this);
             const bool autoupdate = m_autoUpdateAction->isChecked();
             m_partView->setAutoUpdating(autoupdate);
@@ -250,7 +246,7 @@ void PreviewWidget::resetTextEditorView(KTextEditor::Document *document)
             m_partView = nullptr;
         }
     } else if (m_partView) {
-        qCDebug(KTEPREVIEW, "Reusing active kpart service instance.");
+        sonicDebug() << "Reusing active kpart service instance.";
     }
 
     if (m_partView) {

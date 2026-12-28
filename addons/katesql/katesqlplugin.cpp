@@ -11,6 +11,9 @@
 #include <KTextEditor/Document>
 
 #include <KLocalizedString>
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.sql")
 
 K_PLUGIN_FACTORY_WITH_JSON(KateSQLFactory, "katesql.json", registerPlugin<KateSQLPlugin>();)
 

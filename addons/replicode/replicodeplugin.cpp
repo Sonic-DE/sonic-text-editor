@@ -10,6 +10,9 @@
 #include <KPluginFactory>
 
 #include <KTextEditor/Application>
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.replicode")
 
 K_PLUGIN_FACTORY_WITH_JSON(KateReplicodePluginFactory, "katereplicodeplugin.json", registerPlugin<ReplicodePlugin>();)
 

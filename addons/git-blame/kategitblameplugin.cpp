@@ -20,6 +20,7 @@
 #include <KTextEditor/Document>
 #include <KTextEditor/Editor>
 #include <KTextEditor/View>
+#include <Sonic/Logging/Log>
 
 #include <QDir>
 #include <QFileInfo>
@@ -164,6 +165,8 @@ void GitBlameInlineNoteProvider::setMode(KateGitBlameMode mode)
     m_mode = mode;
     Q_EMIT inlineNotesReset();
 }
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.gitblame")
 
 K_PLUGIN_FACTORY_WITH_JSON(KateGitBlamePluginFactory, "kategitblameplugin.json", registerPlugin<KateGitBlamePlugin>();)
 
@@ -395,7 +398,7 @@ void KateGitBlamePluginView::commandFinished(int exitCode, QProcess::ExitStatus 
 void KateGitBlamePluginView::parseGitBlameStdOutput()
 {
     if (!m_parser.parseGitBlame(m_blameInfoProc.readAllStandardOutput())) {
-        qWarning() << "Failed to parse git-blame";
+        sonicWarning() << "Failed to parse git-blame";
     }
 }
 
@@ -412,7 +415,7 @@ void KateGitBlamePluginView::showFinished(int exitCode, QProcess::ExitStatus exi
 
     const int showIndex = args.indexOf(u"show");
     if (showIndex < 0 || showIndex >= args.size()) {
-        qWarning("Bad git show command, did not find 'show' argument. %ls", qUtf16Printable(args.join(QLatin1String(" "))));
+        sonicWarning() << "Bad git show command, did not find 'show' argument." << args;
         Q_UNREACHABLE();
     }
     const QString &commitHashArg = args[showIndex + 1];
@@ -421,14 +424,14 @@ void KateGitBlamePluginView::showFinished(int exitCode, QProcess::ExitStatus exi
     for (int i = 0; i < 4; ++i) {
         titleStart = stdOut.indexOf(u'\n', titleStart + 1);
         if (titleStart < 0 || titleStart >= stdOut.size() - 1) {
-            qWarning("This is not a known git show format");
+            sonicWarning() << "This is not a known git show format";
             return;
         }
     }
 
     int titleEnd = stdOut.indexOf(u'\n', titleStart + 1);
     if (titleEnd < 0 || titleEnd >= stdOut.size() - 1) {
-        qWarning("This is not a known git show format");
+        sonicWarning() << "This is not a known git show format";
         return;
     }
 

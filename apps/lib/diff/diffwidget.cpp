@@ -38,6 +38,7 @@
 #include <KTextEditor/Editor>
 #include <KTextEditor/MainWindow>
 #include <KTextEditor/View>
+#include <Sonic/Logging/Log>
 #include <ktexteditor/cursor.h>
 
 namespace
@@ -435,7 +436,7 @@ void DiffWidget::handleStyleChange(int newStyle)
         m_right->setVisible(false);
         openDiff(diff);
     } else {
-        qWarning("Unexpected diff style value: %d", newStyle);
+        sonicWarning() << "Unexpected diff style value:" << newStyle;
         Q_UNREACHABLE();
     }
 

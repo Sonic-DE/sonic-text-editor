@@ -9,18 +9,20 @@
 #include "lspclientpluginview.h"
 #include "lspclientservermanager.h"
 
-#include "lspclient_debug.h"
-
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KPluginFactory>
 #include <KSharedConfig>
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QDir>
 #include <QMessageBox>
 #include <QStandardPaths>
 #include <QTimer>
+
+static constexpr char LOGGING_COMPONENT[] = "org.sonicde.kate.lspclient";
+SONIC_LOGGING_COMPONENT(LOGGING_COMPONENT)
 
 QString lspClientConfigGroup()
 {
@@ -61,7 +63,7 @@ static QLoggingCategory::CategoryFilter oldCategoryFilter = nullptr;
 static void myCategoryFilter(QLoggingCategory *category)
 {
     // deactivate info and debug if not debug mode
-    if (qstrcmp(category->categoryName(), "katelspclientplugin") == 0) {
+    if (qstrcmp(category->categoryName(), LOGGING_COMPONENT) == 0) {
         category->setEnabled(QtInfoMsg, debug);
         category->setEnabled(QtDebugMsg, debug);
     } else if (oldCategoryFilter) {

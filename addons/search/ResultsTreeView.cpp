@@ -12,6 +12,7 @@
 
 #include <KSyntaxHighlighting/Theme>
 #include <KTextEditor/Editor>
+#include <Sonic/Logging/Log>
 
 ResultsTreeView::ResultsTreeView(QWidget *parent)
     : QTreeView(parent)
@@ -76,7 +77,7 @@ void ResultsTreeView::enterEvent(QEnterEvent *event)
 {
     auto *res = qobject_cast<Results *>(parent());
     if (!res) {
-        qWarning("ResultsTreeView::enterEvent Unexpected null parent() Results");
+        sonicWarning() << "ResultsTreeView::enterEvent Unexpected null parent() Results";
         QTreeView::enterEvent(event);
         return;
     }

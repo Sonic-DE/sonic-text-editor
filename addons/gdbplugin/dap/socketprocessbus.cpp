@@ -7,8 +7,8 @@
 #include "settings.h"
 
 #include <QTimer>
+#include <Sonic/Logging/Log>
 
-#include "dapclient_debug.h"
 #include "socketprocessbus.h"
 
 constexpr int TIMEOUT = 1000;
@@ -72,7 +72,7 @@ bool SocketProcessBus::start(const settings::BusSettings &configuration)
 
 void SocketProcessBus::closeResources()
 {
-    qCDebug(DAPCLIENT, "[BUS] closing resources");
+    sonicDebug() << "[BUS] closing resources";
     if (socket.state() == QTcpSocket::SocketState::ConnectedState) {
         socket.close();
     }
@@ -91,11 +91,11 @@ void SocketProcessBus::closeResources()
 
 void SocketProcessBus::onSocketStateChanged(const QAbstractSocket::SocketState &state)
 {
-    qCDebug(DAPCLIENT) << "SOCKET STATE " << state;
+    sonicDebug() << "SOCKET STATE " << state;
 
     const bool socketError = socket.error() != QAbstractSocket::SocketError::UnknownSocketError;
     if (socketError)
-        qCDebug(DAPCLIENT, "%ls", qUtf16Printable(socket.errorString()));
+        sonicDebug() << socket.errorString();
 
     if (state == QTcpSocket::SocketState::ConnectedState) {
         m_connectionHandler.reset();
@@ -110,7 +110,7 @@ void SocketProcessBus::onSocketStateChanged(const QAbstractSocket::SocketState &
 
 void SocketProcessBus::onProcessStateChanged(const QProcess::ProcessState &state)
 {
-    qCDebug(DAPCLIENT) << "PROCESS STATE " << state;
+    sonicDebug() << "PROCESS STATE " << state;
 
     const bool processError = process.error() != QProcess::ProcessError::UnknownError;
     if (processError) {
@@ -131,11 +131,11 @@ void SocketProcessBus::onProcessStateChanged(const QProcess::ProcessState &state
 
 void SocketProcessBus::connectSocket()
 {
-    qCDebug(DAPCLIENT, "connect to socket INIT");
+    sonicDebug() << "connect to socket INIT";
     if (!m_connectionHandler) {
         return;
     }
-    qCDebug(DAPCLIENT, "connect to socket with handler");
+    sonicDebug() << "connect to socket with handler";
     (*m_connectionHandler)();
 }
 
@@ -149,7 +149,7 @@ void SocketProcessBus::readError()
 {
     const auto &message = process.readAllStandardError();
     // process' standard error
-    qCDebug(DAPCLIENT, "[BUS] STDERR << %s", message.constData());
+    sonicDebug() << "[BUS] STDERR" << message.constData();
 
     Q_EMIT serverOutput(message);
 }
@@ -157,7 +157,7 @@ void SocketProcessBus::readError()
 void SocketProcessBus::readOutput()
 {
     const auto &message = process.readAllStandardOutput();
-    qCDebug(DAPCLIENT, "[BUS] STDOUT << %s", message.constData());
+    sonicDebug() << "[BUS] STDOUT" << message.constData();
 
     Q_EMIT processOutput(message);
 }

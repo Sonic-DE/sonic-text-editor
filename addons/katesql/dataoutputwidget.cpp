@@ -37,6 +37,7 @@
 #include <KToggleAction>
 #include <KToolBar>
 #include <QAction>
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QClipboard>
@@ -983,7 +984,7 @@ void DataOutputWidget::exportData(QTextStream &stream,
 
     DataOutputImportExportHelpers::exportData(model, selectionModel->selectedIndexes(), stream, stringsQuoteChar, numbersQuoteChar, fieldDelimiter, opt);
 
-    qDebug("Export in %lld ms", t.elapsed());
+    sonicDebug() << "Export in" << t.elapsed() << "ms";
 }
 
 void DataOutputWidget::importData(QTextStream &stream, const QChar stringsQuoteChar, const QString &fieldDelimiter, const QString &lineDelimiter)

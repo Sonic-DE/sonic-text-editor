@@ -9,7 +9,6 @@
 #include "katedocmanager.h"
 
 #include "kateapp.h"
-#include "katedebug.h"
 #include "katemainwindow.h"
 #include "katesavemodifieddialog.h"
 #include "ktexteditor_utils.h"
@@ -22,6 +21,7 @@
 #include <KMessageBox>
 #include <KSharedConfig>
 #include <QScopedValueRollback>
+#include <Sonic/Logging/Log>
 
 #include <QProgressDialog>
 
@@ -48,7 +48,7 @@ KateDocManager::KateDocManager(QObject *parent)
 
 KateDocManager::~KateDocManager()
 {
-    qCDebug(LOG_KATE, "%s", Q_FUNC_INFO);
+    sonicDebug() << Q_FUNC_INFO;
     // write metainfos?
     if (m_saveMetaInfos) {
         // saving meta-infos when file is saved is not enough, we need to do it once more at the end
@@ -333,7 +333,7 @@ void KateDocManager::saveDocumentList(KConfig *config)
     KConfigGroup openDocGroup(config, QStringLiteral("Open Documents"));
 
     openDocGroup.writeEntry("Count", (int)m_docList.size());
-    qCDebug(LOG_KATE, "KateDocManager::%s: Count: %d", __func__, (int)m_docList.size());
+    sonicDebug() << __func__ << "Count:" << m_docList.size();
 
     for (int i = 0; i < m_docList.size(); i++) {
         const QString entryName = QStringLiteral("Document %1").arg(i);
@@ -347,7 +347,7 @@ void KateDocManager::restoreDocumentList(KConfig *config)
 {
     KConfigGroup openDocGroup(config, QStringLiteral("Open Documents"));
     unsigned int count = openDocGroup.readEntry("Count", 0);
-    qCDebug(LOG_KATE, "KateDocManager::%s: Count: %d, m_docList.count: %d", __func__, count, (int)m_docList.size());
+    sonicDebug() << __func__ << "Count:" << count << "m_docList.count:" << m_docList.size();
 
     // kill the old stored id mappings
     for (auto &info : m_docInfos) {

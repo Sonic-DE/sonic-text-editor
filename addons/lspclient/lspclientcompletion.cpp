@@ -9,12 +9,11 @@
 #include "lspclientprotocol.h"
 #include "lspclientutils.h"
 
-#include "lspclient_debug.h"
-
 #include <KTextEditor/Cursor>
 #include <KTextEditor/Document>
 #include <KTextEditor/Editor>
 #include <KTextEditor/View>
+#include <Sonic/Logging/Log>
 
 #include <QIcon>
 
@@ -337,7 +336,7 @@ public:
             return false;
         }
 
-        qCInfo(LSPCLIENT) << "should start " << userInsertion << insertedText;
+        sonicInfo() << "should start " << userInsertion << insertedText;
         if (!userInsertion || !m_server || insertedText.isEmpty()) {
             if (!insertedText.isEmpty() && m_triggersSignature.contains(insertedText.back())) {
                 m_triggerSignature = true;
@@ -374,7 +373,7 @@ public:
 
     void completionInvoked(KTextEditor::View *view, const KTextEditor::Range &range, InvocationType it) override
     {
-        qCInfo(LSPCLIENT) << "completion invoked" << m_server.get();
+        sonicInfo() << "completion invoked" << m_server.get();
 
         const bool userInvocation = it == UserInvocation;
         if (userInvocation && range.isEmpty() && m_signatureHelp) {
@@ -395,7 +394,7 @@ public:
         // but more complex and already looks good anyway
         auto handler = [this](const QList<LSPCompletionItem> &completion) {
             beginResetModel();
-            qCInfo(LSPCLIENT) << "adding completions " << completion.size();
+            sonicInfo() << "adding completions " << completion.size();
             // purge all existing completion items
             m_matches.erase(std::remove_if(m_matches.begin(),
                                            m_matches.end(),
@@ -413,7 +412,7 @@ public:
 
         auto sigHandler = [this](const LSPSignatureHelp &sig) {
             beginResetModel();
-            qCInfo(LSPCLIENT) << "adding signatures " << sig.signatures.size();
+            sonicInfo() << "adding signatures " << sig.signatures.size();
             int index = 0;
             m_matches.erase(std::remove_if(m_matches.begin(),
                                            m_matches.end(),
@@ -549,7 +548,7 @@ public:
         const auto additionalTextEdits = m_matches.at(index.row()).additionalTextEdits;
         if (m_complParens) {
             const auto [col, textToInsert] = stripSnippetMarkers(matching);
-            qCInfo(LSPCLIENT) << "original text: " << matching << ", snippet markers removed; " << textToInsert;
+            sonicInfo() << "original text: " << matching << ", snippet markers removed; " << textToInsert;
             view->document()->replaceText(rangeToReplace, textToInsert);
             // if the text is same, don't do any work
             if (col >= 0 && textToInsert != matching) {

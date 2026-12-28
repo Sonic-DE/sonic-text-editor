@@ -34,6 +34,7 @@
 #include <QHeaderView>
 #include <QPushButton>
 #include <QStyle>
+#include <Sonic/Logging/Log>
 
 #include <cassert>
 
@@ -112,7 +113,7 @@ void CloseConfirmDialog::updateDocsList()
     for (QTreeWidgetItemIterator it(m_docs_tree, QTreeWidgetItemIterator::NotChecked); *it; ++it) {
         auto *item = static_cast<KateDocItem *>(*it);
         m_docs.removeAll(item->document);
-        qDebug("do not close the file %ls", qUtf16Printable(item->document->url().toString()));
+        sonicDebug() << "do not close the file" << item->document->url();
     }
 }
 

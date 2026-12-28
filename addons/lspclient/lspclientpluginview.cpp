@@ -17,8 +17,6 @@
 #include "lspclientutils.h"
 #include "texthint/KateTextHintManager.h"
 
-#include "lspclient_debug.h"
-
 #include <KAcceleratorManager>
 #include <KActionCollection>
 #include <KActionMenu>
@@ -34,6 +32,7 @@
 #include <KTextEditor/SessionConfigInterface>
 #include <KTextEditor/View>
 #include <KXMLGUIClient>
+#include <Sonic/Logging/Log>
 
 #include <ktexteditor/application.h>
 #include <ktexteditor/editor.h>
@@ -1066,7 +1065,7 @@ public:
         }
 
         if (!attr) {
-            qWarning("Unexpected null attr");
+            sonicWarning() << "Unexpected null attr";
         }
 
         // highlight the range
@@ -1741,10 +1740,10 @@ public:
         handled = true;
 
         if (m_accept_edit) {
-            qCInfo(LSPCLIENT) << "applying edit" << edit.label;
+            sonicInfo() << "applying edit" << edit.label;
             applyWorkspaceEdit(edit.edit, nullptr);
         } else {
-            qCInfo(LSPCLIENT, "ignoring edit");
+            sonicInfo() << "ignoring edit";
         }
         h({.applied = m_accept_edit, .failureReason = QString()});
     }
@@ -2429,13 +2428,13 @@ public:
         bool registered = m_completionViews.contains(view);
 
         if (!registered && server && server->capabilities().completionProvider.provider) {
-            qCInfo(LSPCLIENT, "registering cci");
+            sonicInfo() << "registering cci";
             view->registerCompletionModel(m_completion.get());
             m_completionViews.append(view);
         }
 
         if (registered && !server) {
-            qCInfo(LSPCLIENT, "unregistering cci");
+            sonicInfo() << "unregistering cci";
             view->unregisterCompletionModel(m_completion.get());
             m_completionViews.removeAll(view);
         }

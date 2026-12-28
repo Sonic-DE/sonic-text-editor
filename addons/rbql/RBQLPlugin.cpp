@@ -8,6 +8,9 @@
 #include <KLocalizedString>
 #include <KPluginFactory>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.rbql")
 
 K_PLUGIN_FACTORY_WITH_JSON(RBQLPluginFactory, "RBQLPlugin.json", registerPlugin<RBQLPlugin>();)
 

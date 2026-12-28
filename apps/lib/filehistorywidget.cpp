@@ -38,6 +38,7 @@
 #include <KTextEditor/Application>
 #include <KTextEditor/Editor>
 #include <KTextEditor/MainWindow>
+#include <Sonic/Logging/Log>
 
 struct Commit {
     QStringView hash;
@@ -111,7 +112,7 @@ static std::vector<Commit> parseCommits(const QString &raw, bool hasFiles)
             if (it != splitted.end()) {
                 file = (*it).trimmed();
             } else {
-                qWarning() << "This should not happen, its a bug" << hash;
+                sonicWarning() << "This should not happen, its a bug" << hash;
                 break;
             }
         }
@@ -732,7 +733,7 @@ void FileHistory::showFileHistory(const QString &file, KTextEditor::MainWindow *
 {
     QFileInfo fi(file);
     if (!fi.exists()) {
-        qWarning("Unexpected non-existent file: %ls", qUtf16Printable(file));
+        sonicWarning() << "Unexpected non-existent file:" << file;
         return;
     }
 

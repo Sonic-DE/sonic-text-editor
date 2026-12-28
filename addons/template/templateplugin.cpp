@@ -17,8 +17,11 @@
 #include <KTextEditor/Editor>
 #include <KTextEditor/View>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
 
 using namespace Qt::Literals::StringLiterals;
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.template")
 
 K_PLUGIN_FACTORY_WITH_JSON(TemplatePluginFactory, "plugin.json", registerPlugin<TemplatePlugin>();)
 
@@ -76,7 +79,7 @@ void TemplatePluginView::crateNewFromTemplate()
 void TemplatePluginView::templateCrated(const QString &fileToOpen)
 {
     if (!m_template) {
-        qWarning("m_template not created yet!");
+        sonicWarning() << "m_template not created yet!";
         return;
     }
     m_template->hide();

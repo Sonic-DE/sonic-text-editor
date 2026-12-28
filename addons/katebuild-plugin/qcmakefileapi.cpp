@@ -4,7 +4,6 @@
 */
 
 #include "qcmakefileapi.h"
-#include "kate_buildplugin_debug.h"
 
 #include "hostprocess.h"
 
@@ -17,6 +16,7 @@
 #include <QProcess>
 #include <QRegularExpression>
 #include <QTextStream>
+#include <Sonic/Logging/Log>
 
 #include <algorithm>
 
@@ -27,10 +27,10 @@ QCMakeFileApi::QCMakeFileApi(const QString &cmakeCacheFile, bool withSourceFiles
     , m_buildDir()
     , m_withSourceFiles(withSourceFiles)
 {
-    qCDebug(KTEBUILD, "QCMakeFileApi cachefile: %ls", qUtf16Printable(cmakeCacheFile));
+    sonicDebug() << "QCMakeFileApi cachefile:" << cmakeCacheFile;
     QFileInfo fi(cmakeCacheFile);
     if (fi.isDir()) {
-        qCDebug(KTEBUILD, "isDir filepath: %ls path %ls", qUtf16Printable(fi.absoluteFilePath()), qUtf16Printable(fi.absolutePath()));
+        sonicDebug() << "isDir filepath:" << fi.absoluteFilePath() << "path" << fi.absolutePath();
         m_buildDir = fi.absoluteFilePath();
         m_cacheFile = m_buildDir + QStringLiteral("/CMakeCache.txt");
 
@@ -39,7 +39,7 @@ QCMakeFileApi::QCMakeFileApi(const QString &cmakeCacheFile, bool withSourceFiles
         m_cacheFile = fi.absoluteFilePath();
     }
 
-    qCDebug(KTEBUILD, "builddir: %ls cachefile %ls", qUtf16Printable(m_buildDir), qUtf16Printable(m_cacheFile));
+    sonicDebug() << "builddir:" << m_buildDir << "cachefile" << m_cacheFile;
 
     // get cmake name from file, ensure in any case we compute some absolute name, beside inside containers
     m_cmakeExecutable = safeExecutableName(findCMakeExecutable(m_cacheFile));
@@ -125,17 +125,17 @@ bool QCMakeFileApi::runCMake()
 
 void QCMakeFileApi::handleStarted()
 {
-    qCDebug(KTEBUILD, "CMake process started !");
+    sonicDebug() << "CMake process started !";
 }
 
 void QCMakeFileApi::handleStateChanged(QProcess::ProcessState newState)
 {
-    qCDebug(KTEBUILD, "CMake process state changed: %d", (int)newState);
+    sonicDebug() << "CMake process state changed:" << newState;
 }
 
 void QCMakeFileApi::handleError()
 {
-    qCDebug(KTEBUILD, "CMakeFileAPI QProcess error !");
+    sonicDebug() << "CMakeFileAPI QProcess error !";
     m_cmakeSuccess = false;
 }
 
@@ -166,7 +166,7 @@ QJsonObject QCMakeFileApi::readJsonFile(const QString &filename) const
     const QDir replyDir(QStringLiteral("%1/.cmake/api/v1/reply/").arg(m_buildDir));
 
     QString absFileName = replyDir.absoluteFilePath(filename);
-    qCDebug(KTEBUILD, "Reading file: %ls", qUtf16Printable(absFileName));
+    sonicDebug() << "Reading file:" << absFileName;
 
     QFile file(absFileName);
     if (file.open(QIODevice::ReadOnly)) {
@@ -246,7 +246,7 @@ bool QCMakeFileApi::readReplyFiles()
     m_hasInstallRule = false;
 
     QString indexFile = replyDir.absoluteFilePath(indexFiles.at(0));
-    qCDebug(KTEBUILD, "CMakeFileAPI reply index file: %ls", qUtf16Printable(indexFile));
+    sonicDebug() << "CMakeFileAPI reply index file:" << indexFile;
 
     QJsonObject docObj = readJsonFile(indexFile);
     // qWarning() << "docObj: " << docObj;
@@ -278,14 +278,14 @@ bool QCMakeFileApi::readReplyFiles()
 
     if (m_withSourceFiles) {
         QJsonArray cmakeFiles = cmakeFilesDoc.value(QStringLiteral("inputs")).toArray();
-        qCDebug(KTEBUILD, "Found %lld files", cmakeFiles.count());
+        sonicDebug() << "Found" << cmakeFiles.count() << "files";
         for (int i = 0; i < cmakeFiles.count(); i++) {
             QJsonObject fileObj = cmakeFiles.at(i).toObject();
             bool isCMake = fileObj.value(QStringLiteral("isCMake")).toBool();
             bool isGenerated = fileObj.value(QStringLiteral("isGenerated")).toBool();
             QString filename = fileObj.value(QStringLiteral("path")).toString();
             if ((isCMake == false) && (isGenerated == false)) {
-                qCDebug(KTEBUILD, "# %d : %ls cmake: %d gen: %d", i, qUtf16Printable(filename), isCMake, isGenerated);
+                sonicDebug() << "#" << i << ":" << filename << "cmake:" << isCMake << "gen:" << isGenerated;
                 m_sourceFiles.insert(filename);
             }
         }
@@ -302,7 +302,7 @@ bool QCMakeFileApi::readReplyFiles()
         if (configName.isEmpty()) {
             configName = QStringLiteral("NONE");
         }
-        qCDebug(KTEBUILD, "config: %ls", qUtf16Printable(configName));
+        sonicDebug() << "config:" << configName;
         m_configs.push_back(configName);
         QJsonArray projects = configObj.value(QStringLiteral("projects")).toArray();
         for (int projIdx = 0; projIdx < projects.count(); projIdx++) {
@@ -311,7 +311,7 @@ bool QCMakeFileApi::readReplyFiles()
             if (!projectName.isEmpty()) {
                 // this will usually be the first one. Should we check that this
                 // one contains directoryIndex 0 ?
-                qCDebug(KTEBUILD, "projectname: %ls", qUtf16Printable(projectName));
+                sonicDebug() << "projectname:" << projectName;
                 m_projectName = projectName;
                 break;
             }

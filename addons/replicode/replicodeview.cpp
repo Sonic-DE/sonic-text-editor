@@ -21,7 +21,7 @@
 #include <QFormLayout>
 #include <QListWidget>
 #include <QMessageBox>
-#include <QtCore/qlogging.h>
+#include <Sonic/Logging/Log>
 
 #include <KActionCollection>
 #include <KConfigGroup>
@@ -152,7 +152,7 @@ void ReplicodeView::runReplicode()
     connect(m_executor, &QProcess::readyReadStandardOutput, this, &ReplicodeView::gotStdout);
     connect(m_executor, &QProcess::finished, this, &ReplicodeView::replicodeFinished);
     connect(m_executor, &QProcess::errorOccurred, this, &ReplicodeView::runErrored);
-    qDebug("executorPath: %ls, sourceFile: %ls", qUtf16Printable(executorPath), qUtf16Printable(sourceFile.canonicalPath()));
+    sonicDebug() << "executorPath:" << executorPath << "sourceFile:" << sourceFile.canonicalPath();
     m_completed = false;
     startHostProcess(*m_executor, executorPath, {}, QProcess::ReadOnly);
 

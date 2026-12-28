@@ -30,15 +30,7 @@ if ((TARGET KF6::Archive) AND (TARGET KF6::ConfigGui))
     add_definitions(-DBUILD_APPWIZARD)
 endif()
 
-include(ECMQtDeclareLoggingCategory)
-ecm_qt_declare_logging_category(
-    DEBUG_SOURCES
-    HEADER templateplugin_debug.h
-    IDENTIFIER KTEBUILD
-    CATEGORY_NAME "templateplugin"
-)
-
-target_sources(templateplugin  PRIVATE templateplugin.h templateplugin.cpp ${PROJECT_SOURCES} ${DEBUG_SOURCES})
+target_sources(templateplugin  PRIVATE templateplugin.h templateplugin.cpp ${PROJECT_SOURCES})
 
 # qt_add_executable(${PROJECT_NAME} ${PROJECT_SOURCES} main.cpp)
 # target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::Widgets)

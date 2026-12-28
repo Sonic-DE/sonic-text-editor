@@ -7,15 +7,6 @@ target_link_libraries(
     kateprivate
 )
 
-include(ECMQtDeclareLoggingCategory)
-ecm_qt_declare_logging_category(
-  DEBUG_SOURCES
-  HEADER lspclient_debug.h
-  IDENTIFIER LSPCLIENT
-  CATEGORY_NAME "katelspclientplugin"
-)
-target_sources(lspclientplugin PRIVATE ${DEBUG_SOURCES})
-
 ki18n_wrap_ui(lspclientplugin lspconfigwidget.ui)
 target_sources(
   lspclientplugin

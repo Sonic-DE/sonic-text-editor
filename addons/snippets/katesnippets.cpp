@@ -15,6 +15,9 @@
 #include <KLocalizedString>
 #include <KPluginFactory>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.snippets")
 
 K_PLUGIN_FACTORY_WITH_JSON(KateSnippetsPluginFactory, "katesnippetsplugin.json", registerPlugin<KateSnippetsPlugin>();)
 

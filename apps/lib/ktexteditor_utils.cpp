@@ -29,6 +29,7 @@
 #include <KTextEditor/Plugin>
 #include <KTextEditor/View>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
 
 #ifdef HAVE_MALLOC_TRIM
 #include <malloc.h>
@@ -106,7 +107,7 @@ QFont editorFont()
     if (KTextEditor::Editor::instance()) {
         return KTextEditor::Editor::instance()->font();
     }
-    qWarning("%s Editor::instance() is null! falling back to system fixed font", __func__);
+    sonicWarning() << __func__ << "Editor::instance() is null! falling back to system fixed font";
     return QFontDatabase::systemFont(QFontDatabase::FixedFont);
 }
 
@@ -158,7 +159,7 @@ QAction *toolviewShowAction(KTextEditor::MainWindow *mainWindow, const QString &
     });
 
     if (it == clients.end()) {
-        qWarning("%s Unexpected unable to find toolviewmanager KXMLGUIClient, toolviewName: %ls", Q_FUNC_INFO, qUtf16Printable(toolviewName));
+        sonicWarning() << Q_FUNC_INFO << "Unexpected unable to find toolviewmanager KXMLGUIClient, toolviewName:" << toolviewName;
         return nullptr;
     }
     return (*it)->actionCollection()->action(prefix + toolviewName);

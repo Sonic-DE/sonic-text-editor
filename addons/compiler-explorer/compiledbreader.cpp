@@ -10,6 +10,7 @@
 #include <QProcess>
 
 #include <KTextEditor/MainWindow>
+#include <Sonic/Logging/Log>
 
 #include "gitprocess.h"
 
@@ -48,7 +49,7 @@ QString CompileDBReader::locateCompileCommands(KTextEditor::MainWindow *mw, cons
         }
     }
 
-    qWarning("Compile DB not found for file: %ls", qUtf16Printable(openedFile));
+    sonicWarning() << "Compile DB not found for file:" << openedFile;
 
     return {};
 }
@@ -58,19 +59,19 @@ QString CompileDBReader::argsForFile(const QString &compile_commandsPath, const 
     QFile f(compile_commandsPath);
     if (!f.open(QFile::ReadOnly)) {
         // TODO: Use Output view to report error
-        qWarning("Failed to load compile_commands: %ls", qUtf16Printable(f.errorString()));
+        sonicWarning() << "Failed to load compile_commands:" << f.errorString();
         return {};
     }
 
     QJsonParseError error;
     QJsonDocument cmdCmds = QJsonDocument::fromJson(f.readAll(), &error);
     if (error.error != QJsonParseError::NoError) {
-        qWarning("Failed to read compile_commands: %ls", qUtf16Printable(error.errorString()));
+        sonicWarning() << "Failed to read compile_commands:" << error.errorString();
         return {};
     }
 
     if (!cmdCmds.isArray()) {
-        qWarning("Invalid compile_commands, root element is not an array");
+        sonicWarning() << "Invalid compile_commands, root element is not an array";
         return {};
     }
 
@@ -91,7 +92,7 @@ QString CompileDBReader::argsForFile(const QString &compile_commandsPath, const 
         }
     }
 
-    qWarning("compile_command for %ls not found", qUtf16Printable(file));
+    sonicWarning() << "compile_command not found for" << file;
     return {};
 }
 

@@ -8,7 +8,6 @@
 #include "kateapp.h"
 
 #include "doc_or_widget.h"
-#include "kate_timings_debug.h"
 #include "katemainwindow.h"
 #include "kateviewmanager.h"
 
@@ -28,6 +27,7 @@
 #include <KSharedConfig>
 #include <KTextEditor/View>
 #include <KWindowSystem>
+#include <Sonic/Logging/Log>
 
 #define HAVE_STYLE_MANAGER __has_include(<KStyleManager>)
 #if HAVE_STYLE_MANAGER
@@ -70,7 +70,6 @@
 #include <QFileOpenEvent>
 #include <QJsonArray>
 #include <QJsonDocument>
-#include <QLoggingCategory>
 #include <QRegularExpression>
 #include <QStringDecoder>
 #include <QTimer>
@@ -133,7 +132,7 @@ static bool ignoreUnixSignals = false;
  */
 static KateApp *appSelf = nullptr;
 
-Q_LOGGING_CATEGORY(LOG_KATE, "kate", QtWarningMsg)
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.private")
 
 void KateApp::initPreApplicationCreation(bool detach)
 {
@@ -235,7 +234,7 @@ void KateApp::initPreApplicationCreation(bool detach)
         sysctl(mib, 2, &path[0], &len, nullptr, 0);
         path.removeLast();
         QByteArray p = qgetenv("PATH");
-        qDebug("Adding '%s' to existing PATH: %s", path.constData(), p.constData());
+        sonicDebug() << "Adding" << path << "to existing PATH:" << p;
         path.append(':').append(p);
         qputenv("PATH", path);
     }
@@ -325,7 +324,7 @@ KateApp::KateApp(const QCommandLineParser &args, const ApplicationMode mode, con
 
 KateApp::~KateApp()
 {
-    qCDebug(LOG_KATE, "%s", Q_FUNC_INFO);
+    sonicDebug() << Q_FUNC_INFO;
     // we want no auto saving during application closing, we handle that explicitly
     KateSessionManager::AutoSaveBlocker blocker(sessionManager());
 
@@ -458,7 +457,7 @@ bool KateApp::init()
     connect(KSignalHandler::self(), &KSignalHandler::signalReceived, this, [this](int signal) {
         if ((signal == SIGINT || signal == SIGTERM) && !ignoreUnixSignals) {
             const char *str = signal == SIGINT ? "SIGINT" : "SIGTERM";
-            qCDebug(LOG_KATE, "signal received: %s, Shutting down...", str);
+            sonicDebug() << "signal received:" << str << "Shutting down...";
             quit();
         }
     });
@@ -493,7 +492,7 @@ bool KateApp::init()
     // the session will only get saved if Kate is properly closed and not if it gets killed.
     // Do it delayed, don't block the startup
     QTimer::singleShot(100, this, [this] {
-        qCDebug(LOG_KATE, "KateApp::init() save session on startup");
+        sonicDebug() << "KateApp::init() save session on startup";
         sessionManager()->saveActiveSession(true, /*isAutoSave=*/true);
     });
 
@@ -631,7 +630,7 @@ void KateApp::shutdownKate(KateMainWindow *win)
     //  we are ready to quit, ignore any unix signals now to avoid incorrect session save. BUG: 508494
     setIgnoreSignals();
 
-    qCDebug(LOG_KATE, "KateApp::%s save session", __func__);
+    sonicDebug() << __func__ << "save session";
     sessionManager()->saveActiveSession(true);
 
     /**
@@ -840,7 +839,7 @@ KateMainWindow *KateApp::newMainWindow(KConfig *sconfig_, const QString &sgroup_
     QElapsedTimer t;
     t.start();
     auto *mainWindow = new KateMainWindow(sconfig, sgroup, userTriggered);
-    qCDebug(LibKateTime, "Created KateMainWindow in %lld ms", t.elapsed());
+    sonicDebug() << "Created KateMainWindow in" << t.elapsed() << "ms";
     mainWindow->show();
 
     return mainWindow;

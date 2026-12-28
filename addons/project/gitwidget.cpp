@@ -58,6 +58,7 @@
 #include <KTextEditor/MainWindow>
 #include <KTextEditor/Message>
 #include <KTextEditor/View>
+#include <Sonic/Logging/Log>
 
 static QString ksshaskpass()
 {
@@ -560,7 +561,7 @@ QProcess *GitWidget::gitp(const QStringList &arguments)
 {
     auto git = new QProcess(this);
     if (!setupGitProcess(*git, m_activeGitDirPath, arguments)) {
-        qWarning("%s git not found", Q_FUNC_INFO);
+        sonicWarning() << Q_FUNC_INFO << "git not found";
     }
     connect(git, &QProcess::errorOccurred, this, [this, git](QProcess::ProcessError pe) {
         // git program missing is not an error

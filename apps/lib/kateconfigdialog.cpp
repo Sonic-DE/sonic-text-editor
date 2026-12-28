@@ -16,7 +16,6 @@
 
 #include "kateapp.h"
 #include "kateconfigplugindialogpage.h"
-#include "katedebug.h"
 #include "katemainwindow.h"
 #include "katepluginmanager.h"
 #include "katesessionmanager.h"
@@ -28,6 +27,7 @@
 #include <KLocalizedString>
 #include <KMessageBox>
 #include <KSharedConfig>
+#include <Sonic/Logging/Log>
 
 #include <QCheckBox>
 #include <QCloseEvent>
@@ -73,7 +73,7 @@ KateConfigDialog::KateConfigDialog(KateMainWindow *parent)
         }
     }
     if (!m_sideBar) {
-        qWarning("Unable to find config dialog sidebar listview!!");
+        sonicWarning() << "Unable to find config dialog sidebar listview!!";
     }
 
     // first: add the KTextEditor config pages
@@ -591,7 +591,7 @@ void KateConfigDialog::removePluginPage(KTextEditor::Plugin *plugin)
         }
     }
 
-    qCDebug(LOG_KATE, "%zu", remove.size());
+    sonicDebug() << remove.size();
     while (!remove.empty()) {
         KPageWidgetItem *wItem = remove.back();
         remove.pop_back();

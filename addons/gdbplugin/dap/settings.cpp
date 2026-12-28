@@ -3,12 +3,11 @@
 
     SPDX-License-Identifier: LGPL-2.0-or-later
 */
-#include "dapclient_debug.h"
-
 #include <QJsonArray>
 #include <QLocale>
 #include <QProcess>
 #include <QString>
+#include <Sonic/Logging/Log>
 #include <random>
 
 #include "settings.h"
@@ -37,11 +36,11 @@ static int randomPort()
 static bool checkSection(const QJsonObject &data, const QString &key)
 {
     if (!data.contains(key)) {
-        qCWarning(DAPCLIENT, "required section '%ls' not found ", qUtf16Printable(key));
+        sonicWarning() << "required section not found:" << key;
         return false;
     }
     if (!data[key].isObject()) {
-        qCWarning(DAPCLIENT, "section '%ls' is not an object", qUtf16Printable(key));
+        sonicWarning() << "section is not an object:" << key;
         return false;
     }
     return true;
@@ -65,7 +64,7 @@ std::optional<QJsonObject> expandConfiguration(const QJsonObject &adapterSetting
     const bool withSocket = out.contains(PORT) && out[PORT].isDouble();
 
     if (!withProcess && !withSocket) {
-        qCWarning(DAPCLIENT, "'run' requires 'command: string[]' or 'port: number'");
+        sonicWarning() << "'run' requires 'command: string[]' or 'port: number'";
         return std::nullopt;
     }
 
@@ -88,7 +87,7 @@ std::optional<QJsonObject> expandConfiguration(const QJsonObject &adapterSetting
             out[PORT] = port;
         }
         if (port < 0) {
-            qCWarning(DAPCLIENT, "'port' must be a positive integer or 0");
+            sonicWarning() << "'port' must be a positive integer or 0";
             return std::nullopt;
         }
     }
@@ -221,8 +220,8 @@ void Command::start(QProcess &process) const
         }
         process.setProcessEnvironment(env);
     }
-    qCDebug(DAPCLIENT) << "environment" << process.environment();
-    qCDebug(DAPCLIENT) << "start" << command << arguments;
+    sonicDebug() << "environment" << process.environment();
+    sonicDebug() << "start" << command << arguments;
     process.start(command, arguments);
 }
 

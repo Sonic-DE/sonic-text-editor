@@ -20,7 +20,7 @@
 #include <QKeyEvent>
 #include <QStandardPaths>
 #include <QTemporaryDir>
-#include <QtCore/qlogging.h>
+#include <Sonic/Logging/Log>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -473,7 +473,7 @@ void Template::templateIndexChanged(const QModelIndex &newIndex)
     QJsonParseError error;
     const QJsonDocument doc = QJsonDocument::fromJson(configJson, &error);
     if (error.error != QJsonParseError::NoError) {
-        qWarning("%ls at: %d", qUtf16Printable(error.errorString()), error.offset);
+        sonicWarning() << error.errorString() << "at:" << error.offset;
     }
     const QJsonObject rootObj = doc.object();
     QString desc = rootObj.value(u"description"_s).toString();
@@ -902,7 +902,7 @@ void Template::removeTemplate()
             currentIndex = parent;
             parent = currentIndex.parent();
             if (!currDir.cdUp()) {
-                qWarning() << "Failed to move one directory up";
+                sonicWarning() << "Failed to move one directory up";
                 break;
             }
         }

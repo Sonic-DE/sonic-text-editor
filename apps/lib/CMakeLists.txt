@@ -55,6 +55,7 @@ target_link_libraries(
     KF6::KIOGui
     KF6::KIOWidgets
     KF6::WidgetsAddons
+    Sonic::Logging
 )
 
 if (NOT WIN32 AND NOT HAIKU)
@@ -107,24 +108,6 @@ check_function_exists(daemon HAVE_DAEMON)
 if(HAVE_DAEMON)
   target_compile_definitions(kateprivate PRIVATE HAVE_DAEMON)
 endif()
-
-include(ECMQtDeclareLoggingCategory)
-ecm_qt_declare_logging_category(
-    LIB_KATE_TIME_SOURCES
-    HEADER kate_timings_debug.h
-    IDENTIFIER LibKateTime
-    CATEGORY_NAME "libkate.time"
-    DEFAULT_SEVERITY Warning
-)
-
-include(ECMQtDeclareLoggingCategory)
-ecm_qt_declare_logging_category(
-    LIB_KATE_EXEC_SOURCES
-    HEADER kate_exec_debug.h
-    IDENTIFIER LibKateExec
-    CATEGORY_NAME "libkate.exec"
-    DEFAULT_SEVERITY Info
-)
 
 ki18n_wrap_ui(kateprivate ui/sessionconfigwidget.ui welcomeview/welcomeview.ui session/katesessionmanagedialog.ui)
 
@@ -195,8 +178,6 @@ target_sources(
     asyncjob.cpp
 
     exec_io_utils.cpp
-    ${LIB_KATE_TIME_SOURCES}
-    ${LIB_KATE_EXEC_SOURCES}
 )
 
 install(

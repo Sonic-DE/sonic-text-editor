@@ -6,8 +6,6 @@
 
 #include "kpartview.h"
 
-#include <ktexteditorpreview_debug.h>
-
 // KF
 #include <KTextEditor/Document>
 
@@ -17,6 +15,7 @@
 #include <KPluginFactory>
 
 #include <KParts/NavigationExtension>
+#include <Sonic/Logging/Log>
 
 // Qt
 #include <QDesktopServices>
@@ -201,7 +200,7 @@ void KPartView::updatePreview()
     // pass the document's url into openStream to allow the part to resolve relative paths
     // e.g. to display embedded images in markdown
     if (m_part->openStream(mimeType, m_document->url())) {
-        qCDebug(KTEPREVIEW, "Pushing data via streaming API, url: %ls", qUtf16Printable(m_document->url().toString()));
+        sonicDebug() << "Pushing data via streaming API, url:" << m_document->url();
         m_part->writeStream(m_document->text().toUtf8());
         m_part->closeStream();
 
@@ -218,14 +217,14 @@ void KPartView::updatePreview()
         const QString tmpl = QDir::tempPath() + QStringLiteral("/kate-preview-XXXXXX.%1").arg(suffix.isEmpty() ? QStringLiteral("preview-file") : suffix);
         m_bufferFile = new QTemporaryFile(tmpl, this);
         if (!m_bufferFile->open()) {
-            qCWarning(KTEPREVIEW, "Failed to open temporary file");
+            sonicWarning() << "Failed to open temporary file";
         }
     } else {
         // reset position
         m_bufferFile->seek(0);
     }
     const QUrl tempFileUrl(QUrl::fromLocalFile(m_bufferFile->fileName()));
-    qCDebug(KTEPREVIEW, "Pushing data via temporary file, url: %ls", qUtf16Printable(tempFileUrl.url()));
+    sonicDebug() << "Pushing data via temporary file, url:" << tempFileUrl;
 
     // write current data
     m_bufferFile->write(m_document->text().toUtf8());

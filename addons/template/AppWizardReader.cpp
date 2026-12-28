@@ -12,6 +12,7 @@
 #include <KLocalizedString>
 #include <KTar>
 #include <KZip>
+#include <Sonic/Logging/Log>
 
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -69,7 +70,7 @@ QMap<QString, AppWizardReader::TemplateData> AppWizardReader::appWizardTemplates
             }
 
             if (!templateEntry || !templateEntry->isFile()) {
-                qDebug("template %ls does not contain .kdevtemplate file", qUtf16Printable(archName));
+                sonicDebug() << "template does not contain .kdevtemplate file:" << archName;
                 continue;
             }
             const KArchiveFile *templateFile = (KArchiveFile *)templateEntry;
@@ -100,7 +101,7 @@ QMap<QString, AppWizardReader::TemplateData> AppWizardReader::appWizardTemplates
             map.insert(key, data);
 
         } else {
-            qDebug("could not open template %ls", qUtf16Printable(archName));
+            sonicDebug() << "could not open template" << archName;
         }
     }
     return map;

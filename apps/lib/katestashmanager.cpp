@@ -6,9 +6,9 @@
 
 #include "katestashmanager.h"
 #include "kateapp.h"
-#include "katedebug.h"
 
 #include <KTextEditor/Editor>
+#include <Sonic/Logging/Log>
 
 #include <QDir>
 #include <QFile>
@@ -48,7 +48,7 @@ void KateStashManager::moveStashForSession(const KateSession::Ptr &session, cons
     // a left over stash of an older session with the new name is of no use
     QDir(newPath).removeRecursively();
     if (!QDir().rename(oldPath, newPath)) {
-        qCWarning(LOG_KATE, "Could not move the stash %ls to %ls", qUtf16Printable(oldPath), qUtf16Printable(newPath));
+        sonicWarning() << "Could not move the stash" << oldPath << "to" << newPath;
         return;
     }
 
@@ -69,7 +69,7 @@ void KateStashManager::stashDocuments(KConfig *config, std::span<KTextEditor::Do
     if (!canStash()) {
         return;
     }
-    qCDebug(LOG_KATE, "%s", __func__);
+    sonicDebug() << __func__;
 
     // prepare stash directory, create it recursively if needed
     const QString path = stashPath(KateApp::self()->sessionManager()->activeSession()->file());
@@ -109,8 +109,7 @@ void KateStashManager::stashDocuments(KConfig *config, std::span<KTextEditor::Do
         if (inStashDir ? QFile::rename(file, target) : QFile::copy(file, target)) {
             file = target;
         } else {
-            // qt-logging-exception: this upstream file logs with LOG_KATE throughout
-            qCWarning(LOG_KATE, "Could not rename stash file %ls", qUtf16Printable(file));
+            sonicWarning() << "Could not rename stash file" << file;
             usedFiles.push_back(info.fileName());
         }
     }
@@ -136,7 +135,7 @@ void KateStashManager::stashDocuments(KConfig *config, std::span<KTextEditor::Do
                 const QByteArray content = doc->text().toUtf8();
                 QSaveFile file(stashedFile);
                 if (!file.open(QIODevice::WriteOnly) || file.write(content) != content.size() || !file.commit()) {
-                    qCWarning(LOG_KATE, "Could not write to stash file %ls", qUtf16Printable(stashedFile));
+                    sonicWarning() << "Could not write to stash file" << stashedFile;
                     writeFailed = true;
                     if (!hasOlderStash) {
                         m_stashedDocuments.erase(doc);
@@ -217,7 +216,7 @@ void KateStashManager::popDocument(KTextEditor::Document *doc, const KConfigGrou
     if (!(kconfig.hasKey("stashedFile"))) {
         return;
     }
-    qCDebug(LOG_KATE, "popping stashed document %ls", qUtf16Printable(doc->url().toString()));
+    sonicDebug() << "popping stashed document" << doc->url();
 
     // read metadata
     const auto stashedFile = kconfig.readEntry("stashedFile");
@@ -225,7 +224,7 @@ void KateStashManager::popDocument(KTextEditor::Document *doc, const KConfigGrou
 
     // the stash file is gone, keep the document as it is
     if (!QFile::exists(stashedFile)) {
-        qCWarning(LOG_KATE, "Stash file %ls does not exist", qUtf16Printable(stashedFile));
+        sonicWarning() << "Stash file does not exist:" << stashedFile;
         return;
     }
 
@@ -250,8 +249,7 @@ void KateStashManager::popDocument(KTextEditor::Document *doc, const KConfigGrou
 
             // clean stashed file
             if (!QFile::remove(stashedFile)) {
-                // qt-logging-exception: this upstream file logs with LOG_KATE throughout
-                qCWarning(LOG_KATE, "Could not remove stash file %ls", qUtf16Printable(stashedFile));
+                sonicWarning() << "Could not remove stash file" << stashedFile;
             }
         }
     }
@@ -259,7 +257,7 @@ void KateStashManager::popDocument(KTextEditor::Document *doc, const KConfigGrou
     if (restored) {
         m_unrestoredStashes.erase(doc);
     } else {
-        qCWarning(LOG_KATE, "Could not restore stash file %ls, it is kept", qUtf16Printable(stashedFile));
+        sonicWarning() << "Could not restore stash file, it is kept:" << stashedFile;
         m_unrestoredStashes[doc] = {.doc = doc, .file = stashedFile, .checksum = storedSum};
     }
 }

@@ -23,6 +23,7 @@
 #include <KSharedConfig>
 
 #include <KTextEditor/Document>
+#include <Sonic/Logging/Log>
 
 /**
  * Creates a new tab bar with the given \a parent.
@@ -299,7 +300,7 @@ void KateTabBar::mouseMoveEvent(QMouseEvent *event)
         ds << cp.column();
         ds << view->document()->url();
     } else if (!viewSpace->currentWidget()) {
-        qWarning("No view or widget, why?");
+        sonicWarning() << "No view or widget, why?";
         return;
     }
 
@@ -359,7 +360,7 @@ void KateTabBar::contextMenuEvent(QContextMenuEvent *ev)
 void KateTabBar::setTabDocument(int idx, DocOrWidget d)
 {
     if (d.isNull()) {
-        qWarning("%s: Tried to set null document at tab idx: %d", Q_FUNC_INFO, idx);
+        sonicWarning() << Q_FUNC_INFO << "Tried to set null document at tab idx:" << idx;
         return;
     }
 
@@ -444,7 +445,7 @@ void KateTabBar::removeDocument(DocOrWidget doc)
     // purge LRU storage, must work
     auto erased = (m_docToLruCounterAndHasTab.erase(doc) == 1);
     if (!erased) {
-        qWarning("%s Failed to erase", Q_FUNC_INFO);
+        sonicWarning() << Q_FUNC_INFO << "Failed to erase";
     }
 
     // remove document if needed, we might have no tab for it, if tab count is limited!

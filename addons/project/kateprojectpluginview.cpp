@@ -34,6 +34,7 @@
 #include <KStringHandler>
 #include <KXMLGUIFactory>
 #include <KXmlGuiWindow>
+#include <Sonic/Logging/Log>
 
 #include <QAction>
 #include <QApplication>
@@ -49,6 +50,8 @@
 #include <QtConcurrentRun>
 
 #define PROJECTCLOSEICON "window-close"
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.project")
 
 K_PLUGIN_FACTORY_WITH_JSON(KateProjectPluginFactory, "kateprojectplugin.json", registerPlugin<KateProjectPlugin>();)
 

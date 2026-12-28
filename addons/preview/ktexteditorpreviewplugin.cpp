@@ -7,11 +7,13 @@
 #include "ktexteditorpreviewplugin.h"
 
 #include "ktexteditorpreviewview.h"
-#include <ktexteditorpreview_debug.h>
 
 // KF
 #include <KPluginFactory>
 #include <KTextEditor/MainWindow>
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.preview")
 
 K_PLUGIN_FACTORY_WITH_JSON(KTextEditorPreviewPluginFactory, "ktexteditorpreview.json", registerPlugin<KTextEditorPreviewPlugin>();)
 

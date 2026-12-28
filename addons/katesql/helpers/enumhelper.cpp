@@ -6,12 +6,12 @@
 
 #include "enumhelper.h"
 
-#include <QDebug>
 #include <QRegularExpression>
 #include <QSqlDatabase>
 #include <QSqlDriver>
 #include <QSqlError>
 #include <QSqlQuery>
+#include <Sonic/Logging/Log>
 
 TableEnums EnumHelper::getEnums(const QSqlDatabase &db, const QString &tableName)
 {
@@ -65,14 +65,14 @@ TableEnums EnumHelper::getPostgreSQLEnums(const QSqlDatabase &db, const QString 
     QSqlQuery q(db);
 
     if (!q.prepare(query)) {
-        qWarning("%s prepare failed: %ls", __func__, qUtf16Printable(q.lastError().text()));
+        sonicWarning() << __func__ << "prepare failed:" << q.lastError().text();
         return result;
     }
 
     q.bindValue(QStringLiteral(":tableName"), tableName);
 
     if (!q.exec()) {
-        qWarning("%s query failed: %ls", __func__, qUtf16Printable(q.lastError().text()));
+        sonicWarning() << __func__ << "query failed:" << q.lastError().text();
         return result;
     }
 
@@ -110,14 +110,14 @@ TableEnums EnumHelper::getMySqlServerEnums(const QSqlDatabase &db, const QString
     QSqlQuery q(db);
 
     if (!q.prepare(query)) {
-        qWarning("%s prepare failed: %ls", __func__, qUtf16Printable(q.lastError().text()));
+        sonicWarning() << __func__ << "prepare failed:" << q.lastError().text();
         return result;
     }
 
     q.bindValue(QStringLiteral(":tableName"), tableName);
 
     if (!q.exec(query)) {
-        qWarning("%s query exec failed: %ls", __func__, qUtf16Printable(q.lastError().text()));
+        sonicWarning() << __func__ << "query exec failed:" << q.lastError().text();
         return result;
     }
 

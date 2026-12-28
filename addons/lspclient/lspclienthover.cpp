@@ -10,6 +10,7 @@
 #include <KTextEditor/Cursor>
 #include <KTextEditor/Document>
 #include <KTextEditor/View>
+#include <Sonic/Logging/Log>
 
 #include "lspclientserver.h"
 #include "lspclientservermanager.h"
@@ -24,7 +25,7 @@ static TextHintMarkupKind toKateMarkupKind(LSPMarkupKind kind)
     case LSPMarkupKind::MarkDown:
         return TextHintMarkupKind::MarkDown;
     }
-    qWarning("%s Unknown markup kind %d", Q_FUNC_INFO, (int)kind);
+    sonicWarning() << Q_FUNC_INFO << "Unknown markup kind" << (int)kind;
     return TextHintMarkupKind::PlainText;
 }
 

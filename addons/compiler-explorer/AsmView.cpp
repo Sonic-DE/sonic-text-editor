@@ -11,6 +11,7 @@
 #include <KLocalizedString>
 #include <KSyntaxHighlighting/Theme>
 #include <KTextEditor/Editor>
+#include <Sonic/Logging/Log>
 
 #include <drawing_utils.h>
 #include <ktexteditor_utils.h>
@@ -286,7 +287,7 @@ AsmView::AsmView(QWidget *parent)
 
         auto model = static_cast<AsmViewModel *>(this->model());
         if (!model) {
-            qWarning("%s Unexpected null model!", Q_FUNC_INFO);
+            sonicWarning() << Q_FUNC_INFO << "Unexpected null model!";
             return;
         }
         model->setFont(Utils::editorFont());

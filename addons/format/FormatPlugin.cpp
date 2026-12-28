@@ -18,8 +18,11 @@
 #include <KTextEditor/DocumentCursor>
 #include <KTextEditor/View>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
 
 #include <QDir>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.format")
 
 K_PLUGIN_FACTORY_WITH_JSON(FormatPluginFactory, "FormatPlugin.json", registerPlugin<FormatPlugin>();)
 
@@ -198,7 +201,7 @@ void FormatPluginView::format()
     // failed the file differs from the document and the patch would corrupt it.
     if (m_activeDoc->isModified() && !m_activeDoc->url().toLocalFile().isEmpty()) {
         if (!saveDocument(m_activeDoc)) {
-            qWarning("Not formatting %ls, saving it failed", qUtf16Printable(m_activeDoc->url().toDisplayString(QUrl::PreferLocalFile)));
+            sonicWarning() << "Not formatting, saving failed:" << m_activeDoc->url().toDisplayString(QUrl::PreferLocalFile);
             return;
         }
     }
@@ -242,7 +245,7 @@ void FormatPluginView::onFormattedTextReceived(FormatterRunner *formatter, KText
 {
     formatter->deleteLater();
     if (!doc) {
-        qWarning("%s invalid null doc", Q_FUNC_INFO);
+        sonicWarning() << Q_FUNC_INFO << "invalid null doc";
         return;
     }
 

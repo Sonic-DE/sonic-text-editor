@@ -9,7 +9,7 @@
 #include "kateapp.h"
 #include "katesessionmanager.h"
 
-#include "katedebug.h"
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 
@@ -34,7 +34,7 @@ bool KateAppAdaptor::openUrl(const QString &url, const QString &encoding)
 
 bool KateAppAdaptor::openUrl(const QString &url, const QString &encoding, bool isTempFile)
 {
-    qCDebug(LOG_KATE, "openURL");
+    sonicDebug() << "openURL";
 
     return KateApp::self()->openDocUrl(QUrl(url), encoding, isTempFile);
 }
@@ -51,7 +51,7 @@ QString KateAppAdaptor::tokenOpenUrl(const QString &url, const QString &encoding
 
 QString KateAppAdaptor::tokenOpenUrl(const QString &url, const QString &encoding, bool isTempFile)
 {
-    qCDebug(LOG_KATE, "openURL");
+    sonicDebug() << "openURL";
     KTextEditor::Document *doc = KateApp::self()->openDocUrl(QUrl(url), encoding, isTempFile);
     if (!doc) {
         return QStringLiteral("ERROR");
@@ -61,7 +61,7 @@ QString KateAppAdaptor::tokenOpenUrl(const QString &url, const QString &encoding
 
 QString KateAppAdaptor::tokenOpenUrlAt(const QString &url, int line, int column, const QString &encoding, bool isTempFile)
 {
-    qCDebug(LOG_KATE, "openURLAt");
+    sonicDebug() << "openURLAt";
     const KTextEditor::Cursor c = (line >= 0) ? KTextEditor::Cursor(line, qMax(column, 0)) : KTextEditor::Cursor::invalid();
     KTextEditor::Document *doc = KateApp::self()->openDocUrl(QUrl(url), encoding, isTempFile, /*activateView=*/true, c);
     if (!doc) {

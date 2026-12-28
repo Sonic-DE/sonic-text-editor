@@ -16,6 +16,7 @@
 #include <KTextEditor/Application>
 #include <KTextEditor/Editor>
 #include <QTextDocument>
+#include <Sonic/Logging/Log>
 
 #include <json_utils.h>
 #include <ktexteditor_utils.h>
@@ -374,7 +375,7 @@ void KateProject::removeFile(const QString &file)
 {
     auto it = m_file2Item->find(file);
     if (it == m_file2Item->end()) {
-        qWarning("removeFile() File not found: %ls", qUtf16Printable(file));
+        sonicWarning() << "removeFile() File not found:" << file;
         return;
     }
     m_file2Item->erase(it);

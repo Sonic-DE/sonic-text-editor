@@ -21,6 +21,7 @@
 #include <KPluginFactory>
 #include <KXMLGUIFactory>
 #include <KXmlGuiWindow>
+#include <Sonic/Logging/Log>
 
 #include <QAction>
 #include <QLayout>
@@ -28,13 +29,11 @@
 #include <QStyle>
 #include <QToolBar>
 
-#include "katefiletreedebug.h"
-
 // END Includes
 
-K_PLUGIN_FACTORY_WITH_JSON(KateFileTreeFactory, "katefiletreeplugin.json", registerPlugin<KateFileTreePlugin>();)
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.filetree")
 
-Q_LOGGING_CATEGORY(FILETREE, "kate-filetree", QtWarningMsg)
+K_PLUGIN_FACTORY_WITH_JSON(KateFileTreeFactory, "katefiletreeplugin.json", registerPlugin<KateFileTreePlugin>();)
 
 // BEGIN KateFileTreePlugin
 KateFileTreePlugin::KateFileTreePlugin(QObject *parent)

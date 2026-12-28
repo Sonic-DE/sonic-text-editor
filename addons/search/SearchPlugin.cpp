@@ -33,7 +33,10 @@
 #include <QMenu>
 #include <QPoint>
 
+#include <Sonic/Logging/Log>
 #include <ktexteditor_utils.h>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.search")
 
 static QUrl localFileDirUp(const QUrl &url)
 {
@@ -776,7 +779,7 @@ void KatePluginSearchView::setSearchPlace(int place)
     if (place >= m_ui.searchPlaceCombo->count()) {
         // This probably means the project plugin is not active or no project loaded
         // fallback to search in folder
-        qDebug("%d is not a valid search place index", place);
+        sonicDebug() << "not a valid search place index:" << place;
         place = MatchModel::Folder;
     }
     m_ui.searchPlaceCombo->setCurrentIndex(place);
@@ -847,7 +850,7 @@ QStringList KatePluginSearchView::filterFiles(const QStringList &files) const
 void KatePluginSearchView::folderFileListChanged()
 {
     if (!m_searchingTab) {
-        qWarning("This is a bug");
+        sonicWarning() << "This is a bug";
         searchDone();
         return;
     }
@@ -984,7 +987,7 @@ void KatePluginSearchView::searchPlaceChanged()
 void KatePluginSearchView::matchesFound(const QUrl &url, const QList<KateSearchMatch> &searchMatches, KTextEditor::Document *doc)
 {
     if (!m_searchingTab) {
-        qWarning("BUG: A search tab should be set when search results arrive");
+        sonicWarning() << "BUG: A search tab should be set when search results arrive";
         return;
     }
 
@@ -1090,7 +1093,7 @@ void KatePluginSearchView::startSearch()
     }
     m_searchingTab = qobject_cast<Results *>(m_ui.resultWidget->currentWidget());
     if (!m_searchingTab) {
-        qWarning("BUG: Failed to find a search tab");
+        sonicWarning() << "BUG: Failed to find a search tab";
         return;
     }
 
@@ -1247,7 +1250,7 @@ void KatePluginSearchView::startSearch()
         // which is disabled in this case
         startDiskFileSearch(files, m_searchingTab->regExp, false, m_ui.sizeLimitSpinBox->value());
     } else {
-        qDebug("Case not handled: %d", m_ui.searchPlaceCombo->currentIndex());
+        sonicDebug() << "Case not handled:" << m_ui.searchPlaceCombo->currentIndex();
         Q_ASSERT_X(false, "KatePluginSearchView::startSearch", "case not handled");
     }
 }
@@ -1279,7 +1282,7 @@ void KatePluginSearchView::startSearchWhileTyping()
 
     m_searchingTab = qobject_cast<Results *>(m_ui.resultWidget->currentWidget());
     if (!m_searchingTab) {
-        qWarning("BUG: Failed to find a search tab");
+        sonicWarning() << "BUG: Failed to find a search tab";
         return;
     }
 
@@ -1549,7 +1552,7 @@ void KatePluginSearchView::replaceChecked()
 {
     Results *res = qobject_cast<Results *>(m_ui.resultWidget->currentWidget());
     if (!res) {
-        qWarning("BUG: Results tab not found");
+        sonicWarning() << "BUG: Results tab not found";
         return;
     }
 
@@ -1754,7 +1757,7 @@ void KatePluginSearchView::expandResults()
 {
     Results *currentTab = qobject_cast<Results *>(m_ui.resultWidget->currentWidget());
     if (!currentTab) {
-        qWarning("Results not found");
+        sonicWarning() << "Results not found";
         return;
     }
 
@@ -1774,7 +1777,7 @@ void KatePluginSearchView::itemSelected(const QModelIndex &item)
 {
     Results *currentTab = qobject_cast<Results *>(m_ui.resultWidget->currentWidget());
     if (!currentTab) {
-        qDebug("No result widget available");
+        sonicDebug() << "No result widget available";
         return;
     }
 
@@ -1813,7 +1816,7 @@ void KatePluginSearchView::itemSelected(const QModelIndex &item)
     }
 
     if (!doc) {
-        qWarning("Could not open %ls", qUtf16Printable(url.toString()));
+        sonicWarning() << "Could not open" << url;
         Q_ASSERT(false); // If we get here we have a bug
         return;
     }
@@ -1823,7 +1826,7 @@ void KatePluginSearchView::itemSelected(const QModelIndex &item)
 
     // any view active?
     if (!m_mainWindow->activeView()) {
-        qDebug("Could not activate view for: %ls", qUtf16Printable(url.toString()));
+        sonicDebug() << "Could not activate view for:" << url;
         Q_ASSERT(false);
         return;
     }
@@ -2147,7 +2150,7 @@ void KatePluginSearchView::tabCloseRequested(int index)
 {
     Results *res = qobject_cast<Results *>(m_ui.resultWidget->widget(index));
     if (!res) {
-        qWarning("BUG: Result tab not found");
+        sonicWarning() << "BUG: Result tab not found";
         return;
     }
 

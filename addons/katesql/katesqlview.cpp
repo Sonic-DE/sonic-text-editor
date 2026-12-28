@@ -31,6 +31,7 @@
 #include <KTextEditor/Plugin>
 #include <KTextEditor/View>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
 
 #include <QAction>
 #include <QActionGroup>
@@ -302,7 +303,7 @@ void KateSQLView::slotConnectionCreate()
     m_manager->createConnection(c);
 
     if (m_manager->storeCredentials(c) != KWalletConnectionResponse::Success) {
-        qDebug("Connection credentials not saved");
+        sonicDebug() << "Connection credentials not saved";
     }
 }
 
@@ -329,7 +330,7 @@ void KateSQLView::slotConnectionEdit()
     m_manager->createConnection(c);
 
     if (m_manager->storeCredentials(c) != KWalletConnectionResponse::Success) {
-        qDebug("Connection credentials not saved");
+        sonicDebug() << "Connection credentials not saved";
     }
 }
 

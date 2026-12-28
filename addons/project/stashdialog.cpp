@@ -16,6 +16,7 @@
 #include <KTextEditor/View>
 
 #include <KLocalizedString>
+#include <Sonic/Logging/Log>
 
 #include <drawing_utils.h>
 
@@ -134,7 +135,7 @@ QProcess *StashDialog::gitp(const QStringList &arguments)
 {
     auto git = new QProcess(m_gitWidget);
     if (!setupGitProcess(*git, m_gitPath, arguments)) {
-        qWarning("'git' not found");
+        sonicWarning() << "'git' not found";
     }
 
     connect(git, &QProcess::errorOccurred, m_gitWidget, [gitWidget = m_gitWidget, git](QProcess::ProcessError error) {
@@ -181,7 +182,7 @@ void StashDialog::getStashList()
     // only reads, it can go away with the dialog
     auto git = new QProcess(this);
     if (!setupGitProcess(*git, m_gitPath, {QStringLiteral("stash"), QStringLiteral("list")})) {
-        qWarning("'git' not found");
+        sonicWarning() << "'git' not found";
     }
 
     // Busy until stash list loads

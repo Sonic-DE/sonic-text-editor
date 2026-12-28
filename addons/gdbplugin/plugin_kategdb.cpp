@@ -39,7 +39,10 @@
 #include <ktexteditor/editor.h>
 #include <ktexteditor/view.h>
 
+#include <Sonic/Logging/Log>
 #include <ktexteditor_utils.h>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.debugger")
 
 K_PLUGIN_FACTORY_WITH_JSON(KatePluginGDBFactory, "kategdbplugin.json", registerPlugin<KatePluginGDB>();)
 
@@ -610,12 +613,12 @@ QString KatePluginGDBView::currentWord()
 {
     KTextEditor::View *kv = m_mainWin->activeView();
     if (!kv) {
-        qDebug("no KTextEditor::View");
+        sonicDebug() << "no KTextEditor::View";
         return {};
     }
 
     if (!kv->cursorPosition().isValid()) {
-        qDebug("cursor not valid!");
+        sonicDebug() << "cursor not valid!";
         return {};
     }
 
@@ -647,7 +650,7 @@ QString KatePluginGDBView::currentWord()
         endPos++;
     }
     if (startPos == endPos) {
-        qDebug("no word found!");
+        sonicDebug() << "no word found!";
         return {};
     }
 

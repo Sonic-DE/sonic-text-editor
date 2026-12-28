@@ -10,6 +10,7 @@
 #include <KSyntaxHighlighting/Theme>
 #include <KTextEditor/Document>
 #include <KTextEditor/InlineNote>
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QPainter>
@@ -97,10 +98,8 @@ QSize InlayHintNoteProvider::inlineNoteSize(const KTextEditor::InlineNote &note)
     const auto &hints = this->hints();
     auto it = binaryFind(hints, note.position());
     if (it == hints.end()) {
-        qWarning("%s %ls failed to find note in m_hints, Note.position: %ls",
-                 Q_FUNC_INFO,
-                 qUtf16Printable(note.view()->document()->documentName()),
-                 qUtf16Printable(note.position().toString()));
+        sonicWarning() << Q_FUNC_INFO << note.view()->document()->documentName()
+                       << "failed to find note in m_hints, Note.position:" << note.position().toString();
         return {};
     }
 

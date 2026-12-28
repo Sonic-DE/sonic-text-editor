@@ -28,6 +28,7 @@
 #include <KSharedConfig>
 #include <KToolBar>
 #include <KUrlNavigator>
+#include <Sonic/Logging/Log>
 
 #include <QAbstractItemView>
 #include <QAction>
@@ -217,7 +218,7 @@ KDirOperator::Action KateFileBrowser::actionFromName(const QString &name)
     } else if (name == QLatin1String("show hidden")) {
         return KDirOperator::ShowHiddenFiles;
     } else {
-        qWarning("Unknown KDirOperator action: %ls", qUtf16Printable(name));
+        sonicWarning() << "Unknown KDirOperator action:" << name;
     }
 
     return {};

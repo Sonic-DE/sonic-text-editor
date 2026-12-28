@@ -10,7 +10,7 @@
 
 #include <QDir>
 #include <QFileInfo>
-#include <QtCore/qlogging.h>
+#include <Sonic/Logging/Log>
 #include <algorithm> // std::count_if
 
 #include <KTextEditor/Document>
@@ -82,7 +82,7 @@ void MatchModel::setSearchState(MatchModel::SearchState searchState)
             } else if (m_matchFiles.at(i).doc) {
                 m_matchUnsavedFileIndexHash[m_matchFiles.at(i).doc] = i;
             } else {
-                qWarning("Trying to setSearchState for invalid doc");
+                sonicWarning() << "Trying to setSearchState for invalid doc";
                 Q_UNREACHABLE();
             }
         }
@@ -155,7 +155,7 @@ void MatchModel::addMatches(const QUrl &fileUrl, const QList<KateSearchMatch> &s
         } else if (doc) {
             m_matchUnsavedFileIndexHash.insert(doc, fileIndex);
         } else {
-            qWarning("Trying to insert invalid match, url is invalid, doc is null");
+            sonicWarning() << "Trying to insert invalid match, url is invalid, doc is null";
             Q_UNREACHABLE();
         }
 
@@ -183,7 +183,7 @@ void MatchModel::setMatchColors(const QString &foreground, const QString &backgr
 KateSearchMatch *MatchModel::matchFromIndex(const QModelIndex &matchIndex)
 {
     if (!isMatch(matchIndex)) {
-        qDebug("Not a valid match index");
+        sonicDebug() << "Not a valid match index";
         return nullptr;
     }
 
@@ -196,7 +196,7 @@ KateSearchMatch *MatchModel::matchFromIndex(const QModelIndex &matchIndex)
 KTextEditor::Range MatchModel::matchRange(const QModelIndex &matchIndex) const
 {
     if (!isMatch(matchIndex)) {
-        qDebug("Not a valid match index");
+        sonicDebug() << "Not a valid match index";
         return KTextEditor::Range();
     }
     int fileRow = matchIndex.internalId();
@@ -235,7 +235,7 @@ void MatchModel::updateMatchRanges(const QList<KTextEditor::MovingRange *> &rang
 
     if (ranges.size() != matches.size()) {
         // The sizes do not match so we cannot match the ranges easily.. abort
-        qDebug("%s, ranges.size: %lld != matches.size: %lld %ls %p", __func__, ranges.size(), matches.size(), qUtf16Printable(fileUrl.toString()), (void *)doc);
+        sonicDebug() << __func__ << "ranges.size:" << ranges.size() << "!= matches.size:" << matches.size() << fileUrl << (void *)doc;
         return;
     }
 
@@ -306,14 +306,14 @@ QRegularExpressionMatch MatchModel::rangeTextMatches(const QString &rangeText, Q
 bool MatchModel::replaceMatch(KTextEditor::Document *doc, const QModelIndex &matchIndex, const QRegularExpression &regExp, const QString &replaceString)
 {
     if (!doc) {
-        qDebug("No doc");
+        sonicDebug() << "No doc";
         return false;
     }
 
     Match *matchItem = matchFromIndex(matchIndex);
 
     if (!matchItem) {
-        qDebug("Not a valid index");
+        sonicDebug() << "Not a valid index";
         return false;
     }
 
@@ -327,7 +327,7 @@ bool MatchModel::replaceMatch(KTextEditor::Document *doc, const QModelIndex &mat
     QString matchLines = doc->text(matchItem->range);
     QRegularExpressionMatch match = rangeTextMatches(matchLines, regExp);
     if (match.capturedStart() != 0) {
-        qDebug("%ls Does not match %ls", qUtf16Printable(matchLines), qUtf16Printable(regExp.pattern()));
+        sonicDebug() << matchLines << "Does not match" << regExp.pattern();
         return false;
     }
 
@@ -351,17 +351,17 @@ bool MatchModel::replaceMatch(KTextEditor::Document *doc, const QModelIndex &mat
 bool MatchModel::replaceSingleMatch(KTextEditor::Document *doc, const QModelIndex &matchIndex, const QRegularExpression &regExp, const QString &replaceString)
 {
     if (!doc) {
-        qDebug("No doc");
+        sonicDebug() << "No doc";
         return false;
     }
 
     if (!isMatch(matchIndex)) {
-        qDebug("This should not be possible");
+        sonicDebug() << "This should not be possible";
         return false;
     }
 
     if (matchIndex.internalId() == InfoItemId || matchIndex.internalId() == FileItemId) {
-        qDebug("You cannot replace a file or the info item");
+        sonicDebug() << "You cannot replace a file or the info item";
         return false;
     }
 
@@ -430,17 +430,17 @@ void MatchModel::doReplaceNextMatch()
     }
 
     if (!doc) {
-        qDebug("Failed to open the document %ls %p", qUtf16Printable(matchFile.fileUrl.toString()), (void *)doc);
+        sonicDebug() << "Failed to open the document" << matchFile.fileUrl << (void *)doc;
         m_replaceFile++;
         QTimer::singleShot(0, this, &MatchModel::doReplaceNextMatch);
         return;
     }
 
     if (matchFile.fileUrl.isValid() && doc->url() != matchFile.fileUrl) {
-        qDebug("url differences %ls %ls", qUtf16Printable(matchFile.fileUrl.toString()), qUtf16Printable(doc->url().toString()));
+        sonicDebug() << "url differences" << matchFile.fileUrl << doc->url();
         matchFile.fileUrl = doc->url();
     } else if (matchFile.doc != doc) {
-        qDebug("doc differences %ls %ls", qUtf16Printable(matchFile.fileUrl.toString()), qUtf16Printable(doc->url().toString()));
+        sonicDebug() << "doc differences" << matchFile.fileUrl << doc->url();
         matchFile.doc = doc;
     }
 
@@ -982,7 +982,7 @@ QVariant MatchModel::data(const QModelIndex &index, int role) const
     }
 
     if (fileRow < 0 || fileRow >= m_matchFiles.size()) {
-        qDebug("Should be a file (or the info item in the near future) %d", fileRow);
+        sonicDebug() << "Should be a file (or the info item in the near future)" << fileRow;
         return {};
     }
 
@@ -999,7 +999,7 @@ QVariant MatchModel::data(const QModelIndex &index, int role) const
             return fileToPlainText(m_matchFiles[fileRow]);
         case LastMatchedRangeInFileRole:
             if (m_matchFiles[fileRow].matches.isEmpty()) {
-                qWarning("Unexpected empty matches for file!");
+                sonicWarning() << "Unexpected empty matches for file!";
                 return {};
             }
             return QVariant::fromValue(m_matchFiles[fileRow].matches.constLast().range);
@@ -1039,11 +1039,11 @@ QVariant MatchModel::data(const QModelIndex &index, int role) const
         case MatchItemRole:
             return QVariant::fromValue(match);
         case LastMatchedRangeInFileRole:
-            qWarning("Requested last matched line from a match item instead of file item1");
+            sonicWarning() << "Requested last matched line from a match item instead of file item1";
             return {};
         }
     } else {
-        qDebug("bad index");
+        sonicDebug() << "bad index";
         return {};
     }
 

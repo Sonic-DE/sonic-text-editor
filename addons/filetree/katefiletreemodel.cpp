@@ -17,6 +17,7 @@
 #include <KColorScheme>
 #include <KColorUtils>
 #include <KLocalizedString>
+#include <Sonic/Logging/Log>
 
 #include <KTextEditor/MainWindow>
 #include <ktexteditor/application.h>
@@ -895,7 +896,7 @@ void KateFileTreeModel::setListMode(bool lm)
 void KateFileTreeModel::documentOpened(KTextEditor::Document *doc)
 {
     if (m_docmap.contains(doc)) {
-        qWarning() << "Document already present in tree" << doc->documentName();
+        sonicWarning() << "Document already present in tree" << doc->documentName();
         return;
     }
 

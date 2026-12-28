@@ -10,6 +10,7 @@
 #include <KTextEditor/Document>
 #include <KTextEditor/MainWindow>
 #include <KTextEditor/View>
+#include <Sonic/Logging/Log>
 
 #include <QDir>
 #include <QJsonArray>
@@ -136,13 +137,13 @@ public:
         QDir manifest_path = topLevelObj.value(u"manifest_path").toString();
         manifest_path.cdUp();
         if (!manifest_path.exists()) {
-            qDebug("invalid uri");
+            sonicDebug() << "invalid uri";
             return {};
         }
 
         const auto message = topLevelObj.value(QLatin1String("message")).toObject();
         if (message.isEmpty()) {
-            qDebug("invalid message");
+            sonicDebug() << "invalid message";
             return {};
         }
 

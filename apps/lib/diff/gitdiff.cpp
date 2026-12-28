@@ -10,6 +10,8 @@
 #include <QString>
 #include <QUrl>
 
+#include <Sonic/Logging/Log>
+
 /* A class representing a diff hunk (a collection of localized changes) */
 class DiffHunk
 {
@@ -275,8 +277,8 @@ static std::vector<DiffHunk> parseHunks(VcsDiff &diff)
                     hunkLines << lines.next();
                 }
                 if (!CONFLICT_END_RE->match(lines.peekNext()).hasMatch()) {
-                    qWarning("Invalid diff format, end of file reached before conflict finished");
-                    qDebug("%ls", qUtf16Printable(diff.diff()));
+                    sonicWarning() << "Invalid diff format, end of file reached before conflict finished";
+                    sonicDebug().noquote() << diff.diff();
                     break;
                 }
             }
@@ -303,7 +305,7 @@ static std::vector<DiffHunk> parseHunks(VcsDiff &diff)
         if (ret.size() > 0 && ret.back().lines.size() > 0) {
             ret.back().lines.pop_back();
         } else {
-            qWarning("Failed to parse a diff, produced no hunks");
+            sonicWarning() << "Failed to parse a diff, produced no hunks";
         }
     }
 

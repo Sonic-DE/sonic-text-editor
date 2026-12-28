@@ -11,14 +11,12 @@
 
 #include <QApplication>
 #include <QCoreApplication>
-#include <QDebug>
 #include <QFile>
 #include <QIODevice>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
 #include <QKeyEvent>
-#include <QLoggingCategory>
 #include <QSaveFile>
 #include <QStandardPaths>
 
@@ -27,8 +25,9 @@
 
 #include <KTextEditor/Document>
 #include <KTextEditor/Editor>
+#include <Sonic/Logging/Log>
 
-Q_LOGGING_CATEGORY(KM_DBG, "kate.plugin.keyboardmacros", QtWarningMsg)
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.keyboardmacros")
 
 K_PLUGIN_FACTORY_WITH_JSON(KeyboardMacrosPluginFactory, "keyboardmacrosplugin.json", registerPlugin<KeyboardMacrosPlugin>();)
 
@@ -173,7 +172,7 @@ bool KeyboardMacrosPlugin::eventFilter(QObject *obj, QEvent *event)
 
         // otherwise we add the keyboard event to the macro
         KeyCombination kc(keyEvent);
-        qDebug(KM_DBG) << "key combination:" << kc;
+        sonicDebug() << "key combination:" << kc;
         m_tape.append(kc);
         return false;
     } else {
@@ -183,7 +182,7 @@ bool KeyboardMacrosPlugin::eventFilter(QObject *obj, QEvent *event)
 
 void KeyboardMacrosPlugin::focusObjectChanged(QObject *focusObject)
 {
-    qDebug(KM_DBG) << "focusObjectChanged:" << focusObject;
+    sonicDebug() << "focusObjectChanged:" << focusObject;
     QPointer<QWidget> focusWidget = qobject_cast<QWidget *>(focusObject);
     if (focusWidget.isNull()) {
         return;
@@ -198,7 +197,7 @@ void KeyboardMacrosPlugin::focusObjectChanged(QObject *focusObject)
 
 void KeyboardMacrosPlugin::applicationStateChanged(Qt::ApplicationState state)
 {
-    qDebug(KM_DBG) << "applicationStateChanged:" << state;
+    sonicDebug() << "applicationStateChanged:" << state;
     // somehow keeping our event filter on while the app is out of focus made Kate crash, we fix that here
     switch (state) {
     case Qt::ApplicationSuspended:
@@ -220,7 +219,7 @@ void KeyboardMacrosPlugin::applicationStateChanged(Qt::ApplicationState state)
 void KeyboardMacrosPlugin::record()
 {
     // start recording
-    qDebug(KM_DBG) << "start recording";
+    sonicDebug() << "start recording";
     // retrieve current record and play shortcuts
     m_recordActionShortcut = m_pluginViews.first()->recordActionShortcut();
     m_playActionShortcut = m_pluginViews.first()->playActionShortcut();
@@ -249,7 +248,7 @@ void KeyboardMacrosPlugin::cancel()
 void KeyboardMacrosPlugin::stop(bool save)
 {
     // stop recording
-    qDebug(KM_DBG) << (save ? "end" : "cancel") << "recording";
+    sonicDebug() << (save ? "end" : "cancel") << "recording";
     // uninstall our spy
     m_focusWidget->removeEventFilter(this);
     // update recording status
@@ -282,10 +281,10 @@ bool KeyboardMacrosPlugin::play(const QString &name)
     Macro macro;
     if (!name.isEmpty() && m_namedMacros.find(name) != m_namedMacros.end()) {
         macro = m_namedMacros[name];
-        qDebug(KM_DBG) << "playing macro:" << name;
+        sonicDebug() << "playing macro:" << name;
     } else if (name.isEmpty() && !m_macro.isEmpty()) {
         macro = m_macro;
-        qDebug(KM_DBG) << "playing macro!";
+        sonicDebug() << "playing macro!";
     } else {
         return false;
     }
@@ -317,7 +316,7 @@ bool KeyboardMacrosPlugin::save(const QString &name)
     if (m_macro.isEmpty()) {
         return false;
     }
-    qDebug(KM_DBG) << "saving macro:" << name;
+    sonicDebug() << "saving macro:" << name;
     m_namedMacros[name] = m_macro;
     // update GUI:
     for (auto &pluginView : m_pluginViews) {
@@ -334,7 +333,7 @@ bool KeyboardMacrosPlugin::load(const QString &name)
     if (it == m_namedMacros.end()) {
         return false;
     }
-    qDebug(KM_DBG) << "loading macro:" << name;
+    sonicDebug() << "loading macro:" << name;
     // clear current macro
     m_macro.clear();
     // load named macro
@@ -354,7 +353,7 @@ bool KeyboardMacrosPlugin::wipe(const QString &name)
     if (it == m_namedMacros.end()) {
         return false;
     }
-    qDebug(KM_DBG) << "wiping macro:" << name;
+    sonicDebug() << "wiping macro:" << name;
     m_namedMacros.erase(it);
     m_wipedMacros.insert(name);
     // update GUI

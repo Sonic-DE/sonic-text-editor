@@ -14,6 +14,7 @@
 #include <QJsonObject>
 #include <QJsonParseError>
 #include <QTimer>
+#include <Sonic/Logging/Log>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -191,7 +192,7 @@ static bool nodeExists(const QList<TargetModel::RootNode> &rootNodes, const Node
 
     const QList<TargetModel::Command> &commands = targets[node.targetSetRow].commands;
     if (node.commandRow >= commands.size()) {
-        qWarning() << "Command row out of bounds" << node;
+        sonicWarning() << "Command row out of bounds" << node;
         return false;
     }
     // The node is valid, not root and not a target-set and command-row is valid
@@ -367,7 +368,7 @@ void TargetModel::deleteItem(const QModelIndex &itemIndex)
 
     NodeInfo node = modelToNodeInfo(itemIndex);
     if (!nodeExists(m_rootNodes, node)) {
-        qDebug() << "Node does not exist:" << node;
+        sonicDebug() << "Node does not exist:" << node;
         return;
     }
 
@@ -436,7 +437,7 @@ void TargetModel::moveRowUp(const QModelIndex &itemIndex)
     }
     NodeInfo node = modelToNodeInfo(itemIndex);
     if (!nodeExists(m_rootNodes, node)) {
-        qDebug() << "Node does not exist:" << node;
+        sonicDebug() << "Node does not exist:" << node;
         return;
     }
     int row = itemIndex.row();
@@ -491,7 +492,7 @@ void TargetModel::moveRowDown(const QModelIndex &itemIndex)
     }
     NodeInfo node = modelToNodeInfo(itemIndex);
     if (!nodeExists(m_rootNodes, node)) {
-        qDebug() << "Node does not exist:" << node;
+        sonicDebug() << "Node does not exist:" << node;
         return;
     }
 
@@ -551,13 +552,13 @@ static QString toRitchText(const QString &str)
 QVariant TargetModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid()) {
-        qWarning("Invalid index");
+        sonicWarning() << "Invalid index";
         return {};
     }
 
     NodeInfo node = modelToNodeInfo(index);
     if (!nodeExists(m_rootNodes, node)) {
-        qDebug() << "Node does not exist:" << node;
+        sonicDebug() << "Node does not exist:" << node;
         return {};
     }
 
@@ -692,13 +693,13 @@ bool TargetModel::setData(const QModelIndex &itemIndex, const QVariant &value, i
         return false;
     }
     if (!itemIndex.isValid()) {
-        qWarning("Invalid index");
+        sonicWarning() << "Invalid index";
         return false;
     }
 
     NodeInfo node = modelToNodeInfo(itemIndex);
     if (!nodeExists(m_rootNodes, node)) {
-        qDebug() << "Node does not exist:" << node;
+        sonicDebug() << "Node does not exist:" << node;
         return false;
     }
 
@@ -780,7 +781,7 @@ int TargetModel::rowCount(const QModelIndex &parent) const
     NodeInfo node = modelToNodeInfo(parent);
     if (!nodeExists(m_rootNodes, node)) {
         // uncomment for debugging
-        // qDebug() << "Node does not exist:" << node << parent;
+        // sonicDebug() << "Node does not exist:" << node << parent;
         return 0;
     }
 
@@ -940,7 +941,7 @@ QJsonObject TargetModel::projectTargetsToJsonObj(const QString &projectBaseDir) 
 {
     const auto idx = projectRootIndex();
     if (!idx.isValid()) {
-        qWarning("Unexpected invalid project root node");
+        sonicWarning() << "Unexpected invalid project root node";
         return {};
     }
     const auto node = modelToNodeInfo(idx);
@@ -970,7 +971,7 @@ QModelIndex TargetModel::insertAfter(const QModelIndex &modelIndex, const QStrin
     QJsonParseError error;
     const QJsonDocument doc = QJsonDocument::fromJson(jsonStr.toUtf8(), &error);
     if (error.error != QJsonParseError::NoError) {
-        qWarning("Could not parse the provided Json");
+        sonicWarning() << "Could not parse the provided Json";
         return {};
     }
     return insertAfter(modelIndex, doc.object(), projectBaseDir);
@@ -984,7 +985,7 @@ QModelIndex TargetModel::insertAfter(const QModelIndex &modelIndex, const QJsonO
         for (const auto &set : sets) {
             currentIndex = insertAfter(currentIndex, set.toObject(), projectBaseDir);
             if (!currentIndex.isValid()) {
-                qWarning("Failed to insert targetset");
+                sonicWarning() << "Failed to insert targetset";
                 return {};
             }
         }
@@ -997,7 +998,7 @@ QModelIndex TargetModel::insertAfter(const QModelIndex &modelIndex, const QJsonO
         for (const auto target : targets) {
             currentIndex = insertAfter(currentIndex, target.toObject(), projectBaseDir);
             if (!currentIndex.isValid()) {
-                qWarning("Failed to insert target");
+                sonicWarning() << "Failed to insert target";
                 break;
             }
         }

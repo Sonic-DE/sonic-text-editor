@@ -10,6 +10,7 @@ target_link_libraries(
     KF6::TextEditor
     KF6::I18n
     Qt::Test
+    Sonic::Logging
      $<TARGET_OBJECTS:rainbowparens>
 )
 if(ENABLE_PCH)

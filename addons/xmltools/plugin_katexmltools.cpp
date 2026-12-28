@@ -90,6 +90,9 @@ TODO:
 #include <KPluginFactory>
 #include <KXMLGUIClient>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.xmltools")
 
 K_PLUGIN_FACTORY_WITH_JSON(PluginKateXMLToolsFactory, "katexmltools.json", registerPlugin<PluginKateXMLTools>();)
 
@@ -164,7 +167,7 @@ void PluginKateXMLToolsCompletionModel::slotDocumentDeleted(KTextEditor::Documen
     // Remove the document from m_DTDs, and also delete the PseudoDTD
     // if it becomes unused.
     if (m_docDtds.contains(doc)) {
-        qDebug("XMLTools:slotDocumentDeleted: documents: %lld, DTDs: %lld", m_docDtds.count(), m_dtds.count());
+        sonicDebug() << "XMLTools:slotDocumentDeleted: documents:" << m_docDtds.count() << "DTDs:" << m_dtds.count();
         PseudoDTD *dtd = m_docDtds.take(doc);
 
         if (m_docDtds.key(dtd)) {
@@ -187,7 +190,7 @@ void PluginKateXMLToolsCompletionModel::completionInvoked(KTextEditor::View *kv,
     Q_UNUSED(range)
     Q_UNUSED(invocationType)
 
-    qDebug("xml tools completionInvoked");
+    sonicDebug() << "xml tools completionInvoked";
 
     KTextEditor::Document *doc = kv->document();
     if (!m_docDtds[doc])
@@ -211,17 +214,17 @@ void PluginKateXMLToolsCompletionModel::completionInvoked(KTextEditor::View *kv,
     QString secondLeftCh = lineStr.mid(col - 2, 1);
 
     if (leftCh == QLatin1String("&")) {
-        qDebug("Getting entities");
+        sonicDebug() << "Getting entities";
         m_allowed = m_docDtds[doc]->entities(QString());
         m_mode = entities;
     } else if (leftCh == QLatin1String("<")) {
-        qDebug("*outside tag -> get elements");
+        sonicDebug() << "*outside tag -> get elements";
         QString parentElement = getParentElement(*kv, 1);
-        qDebug("parent: %ls", qUtf16Printable(parentElement));
+        sonicDebug() << "parent:" << parentElement;
         m_allowed = m_docDtds[doc]->allowedElements(parentElement);
         m_mode = elements;
     } else if (leftCh == QLatin1String("/") && secondLeftCh == QLatin1String("<")) {
-        qDebug("*close parent element");
+        sonicDebug() << "*close parent element";
         QString parentElement = getParentElement(*kv, 2);
 
         if (!parentElement.isEmpty()) {
@@ -237,11 +240,11 @@ void PluginKateXMLToolsCompletionModel::completionInvoked(KTextEditor::View *kv,
             currentAttribute = insideAttribute(*kv);
         }
 
-        qDebug("Tag: %ls", qUtf16Printable(currentElement));
-        qDebug("Attr: %ls", qUtf16Printable(currentAttribute));
+        sonicDebug() << "Tag:" << currentElement;
+        sonicDebug() << "Attr:" << currentAttribute;
 
         if (!currentElement.isEmpty() && !currentAttribute.isEmpty()) {
-            qDebug("*inside attribute -> get attribute values");
+            sonicDebug() << "*inside attribute -> get attribute values";
             m_allowed = m_docDtds[doc]->attributeValues(currentElement, currentAttribute);
             if (m_allowed.count() == 1
                 && (m_allowed[0] == QLatin1String("CDATA") || m_allowed[0] == QLatin1String("ID") || m_allowed[0] == QLatin1String("IDREF")
@@ -253,14 +256,14 @@ void PluginKateXMLToolsCompletionModel::completionInvoked(KTextEditor::View *kv,
                 m_mode = attributevalues;
             }
         } else if (!currentElement.isEmpty()) {
-            qDebug("*inside tag -> get attributes");
+            sonicDebug() << "*inside tag -> get attributes";
             m_allowed = m_docDtds[doc]->allowedAttributes(currentElement);
             m_mode = attributes;
         }
     }
 
     // qDebug() << "time elapsed (ms): " << t.elapsed();
-    qDebug("Allowed strings: %lld", m_allowed.count());
+    sonicDebug() << "Allowed strings:" << m_allowed.count();
 
     if (m_allowed.count() >= 1 && m_allowed[0] != QLatin1String("__EMPTY")) {
         m_allowed = sortQStringList(m_allowed);
@@ -370,7 +373,7 @@ void PluginKateXMLToolsCompletionModel::getDTD()
 
     KTextEditor::View *kv = KTextEditor::Editor::instance()->application()->activeMainWindow()->activeView();
     if (!kv) {
-        qDebug("Warning: no KTextEditor::View");
+        sonicDebug() << "Warning: no KTextEditor::View";
         return;
     }
 
@@ -399,8 +402,8 @@ void PluginKateXMLToolsCompletionModel::getDTD()
     if (match.hasMatch()) {
         topElement = match.captured(1);
         doctype = match.captured(2);
-        qDebug("Top element: %ls", qUtf16Printable(topElement));
-        qDebug("Doctype match: %ls", qUtf16Printable(doctype));
+        sonicDebug() << "Top element:" << topElement;
+        sonicDebug() << "Doctype match:" << doctype;
         // XHTML:
         if (doctype == QLatin1String("-//W3C//DTD XHTML 1.0 Transitional//EN")) {
             filename = QStringLiteral("xhtml1-transitional.dtd.xml");
@@ -430,7 +433,7 @@ void PluginKateXMLToolsCompletionModel::getDTD()
         filename = QStringLiteral("xslt-1.0.dtd.xml");
         doctype = QStringLiteral("XSLT 1.0");
     } else {
-        qDebug("No doctype found");
+        sonicDebug() << "No doctype found";
     }
 
     QUrl url;
@@ -468,7 +471,7 @@ void PluginKateXMLToolsCompletionModel::getDTD()
         connect(job, &KIO::TransferJob::result, this, &PluginKateXMLToolsCompletionModel::slotFinished);
         connect(job, &KIO::TransferJob::data, this, &PluginKateXMLToolsCompletionModel::slotData);
     }
-    qDebug("XMLTools::getDTD: Documents: %lld, DTDs: %lld", m_docDtds.count(), m_dtds.count());
+    sonicDebug() << "XMLTools::getDTD: Documents:" << m_docDtds.count() << "DTDs:" << m_dtds.count();
 }
 
 void PluginKateXMLToolsCompletionModel::slotFinished(KJob *job)
@@ -526,7 +529,7 @@ void PluginKateXMLToolsCompletionModel::slotInsertElement()
 
     KTextEditor::View *kv = KTextEditor::Editor::instance()->application()->activeMainWindow()->activeView();
     if (!kv) {
-        qDebug("Warning: no KTextEditor::View");
+        sonicDebug() << "Warning: no KTextEditor::View";
         return;
     }
 
@@ -600,7 +603,7 @@ void PluginKateXMLToolsCompletionModel::slotCloseElement()
 
     KTextEditor::View *kv = KTextEditor::Editor::instance()->application()->activeMainWindow()->activeView();
     if (!kv) {
-        qDebug("Warning: no KTextEditor::View");
+        sonicDebug() << "Warning: no KTextEditor::View";
         return;
     }
     QString parentElement = getParentElement(*kv, 0);
@@ -620,7 +623,7 @@ void PluginKateXMLToolsCompletionModel::executeCompletionItem(KTextEditor::View 
 
     QString text = data(index.sibling(index.row(), Name), Qt::DisplayRole).toString();
 
-    qDebug("executeCompletionItem text: %ls", qUtf16Printable(text));
+    sonicDebug() << "executeCompletionItem text:" << text;
 
     int line, col;
     view->cursorPosition().position(line, col);

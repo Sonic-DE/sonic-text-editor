@@ -11,7 +11,7 @@
 #include <QTextCursor>
 #include <QTextEdit>
 #include <QVBoxLayout>
-#include <QtCore/qlogging.h>
+#include <Sonic/Logging/Log>
 
 #include <KColorScheme>
 #include <KPluginFactory>
@@ -35,7 +35,7 @@ struct AppOutput::Private {
     {
         // qDebug() << text;
         if (!outputArea) {
-            qWarning("Can't output text to nullptr");
+            sonicWarning() << "Can't output text to nullptr";
             return;
         }
 
@@ -77,19 +77,19 @@ AppOutput::AppOutput(QWidget *parent)
     const QString konsolePart = QStringLiteral("kf6/parts/konsolepart");
     KPluginFactory *factory = KPluginFactory::loadFactory(konsolePart).plugin;
     if (!factory) {
-        qDebug("could not load the konsolepart factory");
+        sonicDebug() << "could not load the konsolepart factory";
     } else {
         d->part = factory->create<KParts::ReadOnlyPart>(this);
     }
 
     TerminalInterface *t = nullptr;
     if (!d->part) {
-        qDebug("could not create a konsole part");
+        sonicDebug() << "could not create a konsole part";
     } else {
         t = qobject_cast<TerminalInterface *>(d->part);
     }
     if (!t) {
-        qDebug("Failed to cast the TerminalInterface");
+        sonicDebug() << "Failed to cast the TerminalInterface";
     }
 
     auto *layout = new QVBoxLayout(this);

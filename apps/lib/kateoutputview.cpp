@@ -13,6 +13,7 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 #include <KTextEditor/Editor>
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QClipboard>
@@ -478,7 +479,7 @@ void KateOutputView::slotMessage(const QVariantMap &message)
             }
             c.block().setUserData(new BlockData(token));
         } else {
-            qWarning("%s unable to find valid block!", Q_FUNC_INFO);
+            sonicWarning() << Q_FUNC_INFO << "unable to find valid block!";
             m_textEdit->append(meta);
             auto blockData = new BlockData(token);
             m_textEdit->document()->lastBlock().setUserData(blockData);

@@ -11,17 +11,14 @@
 #include <QIcon>
 #include <QJsonArray>
 #include <QJsonDocument>
-#include <QLoggingCategory>
 #include <QTemporaryFile>
-#include <QtCore/qlogging.h>
 
 #include <KLocalizedString>
 #include <KTextEditor/Editor>
+#include <Sonic/Logging/Log>
 
 #include <hostprocess.h>
 #include <json_utils.h>
-
-Q_LOGGING_CATEGORY(FORMATTING, "kate.formatting", QtWarningMsg)
 
 [[nodiscard]] static QStringList readCommandFromJson(const QJsonObject &o)
 {
@@ -196,7 +193,7 @@ void FormatterRunner::run(KTextEditor::Document *doc)
         });
     }
 
-    qCDebug(FORMATTING, "executing: %ls %ls", qUtf16Printable(name), qUtf16Printable(args.join(QStringLiteral(" "))));
+    sonicDebug() << "executing:" << name << args;
     startHostProcess(*p, name, args);
 }
 
@@ -348,7 +345,7 @@ static Formatter makeFormatter(KTextEditor::Document *doc, const QJsonObject &co
 FormatterRunner *formatterForDoc(KTextEditor::Document *doc, const QJsonObject &config)
 {
     if (!doc) {
-        qWarning("Unexpected null doc");
+        sonicWarning() << "Unexpected null doc";
         return nullptr;
     }
 

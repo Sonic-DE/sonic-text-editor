@@ -8,7 +8,7 @@ SPDX-License-Identifier: LGPL-2.0-only
 
 #include "cachedsqlquerymodel.h"
 
-#include <QtCore/qlogging.h>
+#include <Sonic/Logging/Log>
 
 CachedSqlQueryModel::CachedSqlQueryModel(QObject *parent, int cacheCapacity)
     : QSqlQueryModel(parent)
@@ -79,7 +79,7 @@ void CachedSqlQueryModel::clear()
 
 void CachedSqlQueryModel::cacheRecords(int from, int to) const
 {
-    qDebug("caching records from %d to %d", from, to);
+    sonicDebug() << "caching records from" << from << "to" << to;
 
     for (int i = from; i <= to; ++i) {
         cache.insert(i, QSqlQueryModel::record(i));
@@ -98,7 +98,7 @@ int CachedSqlQueryModel::cacheCapacity() const
 
 void CachedSqlQueryModel::setCacheCapacity(int capacity)
 {
-    qDebug("cache capacity set to %d", capacity);
+    sonicDebug() << "cache capacity set to" << capacity;
 
     cache.setCapacity(capacity);
 }

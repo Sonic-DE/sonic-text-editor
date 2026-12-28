@@ -6,7 +6,7 @@
 #include "socketbus.h"
 #include "settings.h"
 
-#include <QtCore/qlogging.h>
+#include <Sonic/Logging/Log>
 
 namespace dap
 {
@@ -54,7 +54,7 @@ void SocketBus::onStateChanged(QAbstractSocket::SocketState socketState)
     } else {
         const bool errorOccurred = socket.error() != QAbstractSocket::SocketError::UnknownSocketError;
         if (errorOccurred) {
-            qWarning("Socket Error: %ls", qUtf16Printable(socket.errorString()));
+            sonicWarning() << "Socket Error:" << socket.errorString();
             Q_EMIT error(socket.errorString());
         }
         if (errorOccurred || (state() == State::Running)) {

@@ -7,11 +7,11 @@
 #include "lspclientserver.h"
 
 #include "hostprocess.h"
-#include "lspclient_debug.h"
 
 #include "ktexteditor_utils.h"
 
 #include <KSandbox>
+#include <Sonic/Logging/Log>
 
 #include <QCoreApplication>
 #include <QFileInfo>
@@ -81,7 +81,7 @@ static QUrl urlTransform(const QUrl &url, bool fromLocal)
     // this should always be around
     // if not, it means we missed a (call) spot
     if (!currentServer) {
-        qCWarning(LSPCLIENT) << "missing current server";
+        sonicWarning() << "missing current server";
         return url;
     }
     return currentServer->mapPath(url, fromLocal);
@@ -844,7 +844,7 @@ static QList<LSPLocation> parseDocumentLocation(const rapidjson::Value &result)
 static LSPCompletionItem parseCompletionItem(const rapidjson::Value &item)
 {
     if (!item.IsObject()) {
-        qCWarning(LSPCLIENT, "Unexpected, completion item is not an object");
+        sonicWarning() << "Unexpected, completion item is not an object";
         return {};
     }
 
@@ -920,7 +920,7 @@ static QList<LSPCompletionItem> parseDocumentCompletion(const rapidjson::Value &
     }
 
     if (!items->IsArray()) {
-        qCWarning(LSPCLIENT, "Unexpected, completion items is not an array");
+        sonicWarning() << "Unexpected, completion items is not an array";
         return ret;
     }
 
@@ -1494,7 +1494,7 @@ public:
             return url;
         }
         auto result = Utils::mapPath(*m, url, fromLocal);
-        qCDebug(LSPCLIENT) << "transform url" << fromLocal << url << "->" << result;
+        sonicDebug() << "transform url" << fromLocal << url << "->" << result;
         // use special scheme to mark unmappable remote file
         // unlikely, as some fallback should always have been added
         if (result.isEmpty() && !fromLocal && url.isLocalFile()) {
@@ -1545,8 +1545,8 @@ private:
         QJsonDocument json(ob);
         auto sjson = json.toJson();
 
-        qCInfo(LSPCLIENT, "calling %ls", qUtf16Printable(msg[QLatin1String(MEMBER_METHOD)].toString()));
-        qCDebug(LSPCLIENT, "sending message:\n%s", sjson.constData());
+        sonicInfo() << "calling" << msg[QLatin1String(MEMBER_METHOD)].toString();
+        sonicDebug() << "sending message:\n" << sjson.constData();
         // some simple parsers expect length header first
         auto hdr = QStringLiteral(CONTENT_LENGTH ": %1\r\n").arg(sjson.length());
         // write is async, so no blocking wait occurs here
@@ -1562,7 +1562,7 @@ private:
         if (m_state == State::Running) {
             return write(msg, h, eh);
         } else {
-            qCWarning(LSPCLIENT, "send for non-running server");
+            sonicWarning() << "send for non-running server";
         }
         return {};
     }
@@ -1576,7 +1576,7 @@ private:
         QByteArray &buffer = m_receive;
 
         while (true) {
-            qCDebug(LSPCLIENT, "buffer size %lld", buffer.length());
+            sonicDebug() << "buffer size" << buffer.length();
             auto header = QByteArray(CONTENT_LENGTH ":");
             int index = buffer.indexOf(header);
             if (index < 0) {
@@ -1598,14 +1598,14 @@ private:
             // FIXME perhaps detect if no reply for some time
             // then again possibly better left to user to restart in such case
             if (!ok) {
-                qCWarning(LSPCLIENT, "invalid %s", CONTENT_LENGTH);
+                sonicWarning() << "invalid" << CONTENT_LENGTH;
                 // flush and try to carry on to some next header
                 buffer.remove(0, msgstart);
                 continue;
             }
             // sanity check to avoid extensive buffering
             if (length > 1 << 29) {
-                qCWarning(LSPCLIENT, "excessive size");
+                sonicWarning() << "excessive size";
                 buffer.clear();
                 continue;
             }
@@ -1615,13 +1615,13 @@ private:
             // now onto payload
             auto payload = buffer.mid(msgstart, length);
             buffer.remove(0, msgstart + length);
-            qCInfo(LSPCLIENT, "got message payload size %d", length);
-            qCDebug(LSPCLIENT, "message payload:\n%s", payload.constData());
+            sonicInfo() << "got message payload size" << length;
+            sonicDebug() << "message payload:\n" << payload.constData();
 
             // check for and signal non-protocol out-of-band data
             if (payload.front() != '{' && !isblank(payload.front())) {
                 /* this does not make for valid json, so treat as extra */
-                qCInfo(LSPCLIENT) << "message is extra oob";
+                sonicInfo() << "message is extra oob";
                 Q_EMIT q->extraData(q, payload);
                 continue;
             }
@@ -1629,12 +1629,12 @@ private:
             rapidjson::Document doc;
             doc.ParseInsitu(payload.data());
             if (doc.HasParseError()) {
-                qWarning(LSPCLIENT) << "invalid response payload" << doc.GetParseError() << doc.GetErrorOffset();
+                sonicWarning() << "invalid response payload" << doc.GetParseError() << doc.GetErrorOffset();
                 continue;
             }
 
             if (!doc.IsObject()) {
-                qWarning(LSPCLIENT) << "invalid response payload: no JSON object";
+                sonicWarning() << "invalid response payload: no JSON object";
                 continue;
             }
 
@@ -1683,7 +1683,7 @@ private:
                 }
             } else {
                 // could have been canceled
-                qCDebug(LSPCLIENT, "unexpected reply id %d", msgid);
+                sonicDebug() << "unexpected reply id" << msgid;
             }
         }
     }
@@ -1739,7 +1739,7 @@ private:
     void shutdown()
     {
         if (m_state == State::Running) {
-            qCInfo(LSPCLIENT) << "shutting down" << m_server;
+            sonicInfo() << "shutting down" << m_server;
             // cancel all pending
             m_handlers.clear();
             // shutdown sequence
@@ -1915,11 +1915,11 @@ public:
         auto program = m_server.front();
         auto args = m_server;
         args.pop_front();
-        qCInfo(LSPCLIENT) << "starting" << m_server << "with root" << m_root;
+        sonicInfo() << "starting" << m_server << "with root" << m_root;
 
         // consider additional environment
         if (const auto &environment = m_config.environment; !environment.isEmpty()) {
-            qCInfo(LSPCLIENT) << "extra env" << environment;
+            sonicInfo() << "extra env" << environment;
             QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
             for (auto it = environment.begin(); it != environment.end(); ++it) {
                 env.insert(it.key(), it.value());
@@ -2213,7 +2213,7 @@ public:
         }
         auto methodParamsIt = msg.FindMember(MEMBER_PARAMS);
         if (methodParamsIt == msg.MemberEnd()) {
-            qWarning("Ignore because no 'params' member in notification %s", methodId->value.GetString());
+            sonicWarning() << "Ignore because no 'params' member in notification" << methodId->value.GetString();
             return;
         }
 
@@ -2233,7 +2233,7 @@ public:
         } else if (isObj && method == "$/progress") {
             Q_EMIT q->workDoneProgress(parseWorkDone(obj));
         } else {
-            qCWarning(LSPCLIENT, "discarding notification %s, params is object: %d", method.data(), isObj);
+            sonicWarning() << "discarding notification" << method.data() << "params is object:" << isObj;
         }
     }
 
@@ -2255,7 +2255,7 @@ public:
                 m_requests.remove(index);
                 write(init_response(response), nullptr, nullptr, msgid);
             } else {
-                qCWarning(LSPCLIENT) << "discarding response" << msgid;
+                sonicWarning() << "discarding response" << msgid;
             }
         };
         return h;
@@ -2344,7 +2344,7 @@ public:
             Q_EMIT q->showMessageRequest(parseMessage(params), v, nullResponse, handled);
         } else {
             write(init_error(LSPErrorCode::MethodNotFound, method), nullptr, nullptr, msgId);
-            qCWarning(LSPCLIENT, "discarding request %ls", qUtf16Printable(method));
+            sonicWarning() << "discarding request" << method;
         }
     }
 };

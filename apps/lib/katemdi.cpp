@@ -9,7 +9,6 @@
 
 #include "katemdi.h"
 #include "kateapp.h"
-#include "katedebug.h"
 
 #include <KAcceleratorManager>
 #include <KActionCollection>
@@ -22,6 +21,7 @@
 #include <KToolBar>
 #include <KWindowConfig>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QChildEvent>
@@ -1104,7 +1104,7 @@ bool Sidebar::eventFilter(QObject *obj, QEvent *ev)
         auto *e = static_cast<QContextMenuEvent *>(ev);
         auto *bt = qobject_cast<KMultiTabBarTab *>(obj);
         if (bt) {
-            // qCDebug(LOG_KATE, "Request for popup");
+            // sonicDebug() << "Request for popup";
 
             m_popupButton = bt->id();
 
@@ -1907,7 +1907,7 @@ KTextEditor::MainWindow::ToolViewPosition MainWindow::toolViewPosition(QWidget *
     if (auto tv = qobject_cast<ToolView *>(toolview)) {
         return static_cast<KTextEditor::MainWindow::ToolViewPosition>(tv->sidebar()->position());
     }
-    qCWarning(LOG_KATE, "Invalid, not a toolview");
+    sonicWarning() << "Invalid, not a toolview";
     return KTextEditor::MainWindow::ToolViewPosition::Bottom;
 }
 

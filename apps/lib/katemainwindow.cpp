@@ -12,10 +12,8 @@
 
 #include "diagnostics/diagnosticview.h"
 #include "filehistorywidget.h"
-#include "kate_timings_debug.h"
 #include "kateapp.h"
 #include "kateconfigdialog.h"
-#include "katedebug.h"
 #include "katedocmanager.h"
 #include "katefileactions.h"
 #include "katemwmodonhddialog.h"
@@ -61,6 +59,7 @@
 #include <KWindowSystem>
 #include <KXMLGUIFactory>
 #include <QStackedLayout>
+#include <Sonic/Logging/Log>
 
 #define HAVE_STYLE_MANAGER __has_include(<KStyleManager>)
 #if HAVE_STYLE_MANAGER
@@ -183,7 +182,7 @@ KateMainWindow::KateMainWindow(const KConfig *sconfig, const QString &sgroup, bo
     // merged after the Tools menu has been populated with the default actions
     setupDiagnosticsView(sconfig);
 
-    // qCDebug(LOG_KATE) << "****************************************************************************" << sconfig;
+    // sonicDebug() <<"****************************************************************************" << sconfig;
 
     // register mainwindow in app
     KateApp::self()->addMainWindow(this);
@@ -192,7 +191,7 @@ KateMainWindow::KateMainWindow(const KConfig *sconfig, const QString &sgroup, bo
     QElapsedTimer t;
     t.start();
     KateApp::self()->pluginManager()->enableAllPluginsGUI(this, sconfig);
-    qCDebug(LibKateTime, "All plugins loaded in %lld ms", t.elapsed());
+    sonicDebug() << "All plugins loaded in" << t.elapsed() << "ms";
 
     // caption update
     const auto documents = KateApp::self()->documentManager()->documentList();
@@ -266,7 +265,7 @@ KateMainWindow::~KateMainWindow()
                                       return KateApp::self()->documentVisibleInOtherWindows(doc, this);
                                   }),
                    docs.end());
-        qCDebug(LOG_KATE, "~KateMainWindow(): close all documents");
+        sonicDebug() << "~KateMainWindow(): close all documents";
         KateApp::self()->documentManager()->closeDocuments(docs, false);
     }
 
@@ -872,7 +871,7 @@ bool KateMainWindow::queryClose()
         // We are ready to quit, ignore signals now, BUG: 508494
         KateApp::setIgnoreSignals();
 
-        qCDebug(LOG_KATE, "%s save active session", __func__);
+        sonicDebug() << __func__ << "save active session";
         KateApp::self()->sessionManager()->saveActiveSession(true);
         return true;
     }
@@ -1594,7 +1593,7 @@ QObject *KateMainWindow::pluginView(const QString &name)
 bool KateMainWindow::addWidget(QWidget *widget)
 {
     if (!widget) {
-        qWarning("%s Unexpected null widget!", Q_FUNC_INFO);
+        sonicWarning() << Q_FUNC_INFO << "Unexpected null widget!";
         return false;
     }
 

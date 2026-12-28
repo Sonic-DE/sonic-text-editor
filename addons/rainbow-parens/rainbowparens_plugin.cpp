@@ -19,6 +19,9 @@
 #include <KSharedConfig>
 #include <KTextEditor/Document>
 #include <KTextEditor/View>
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.rainbowparens")
 
 K_PLUGIN_FACTORY_WITH_JSON(RainbowParenPluginFactory, "rainbowparens_plugin.json", registerPlugin<RainbowParenPlugin>();)
 
@@ -277,7 +280,7 @@ size_t rehighlight(KTextEditor::View *view,
     int start = view->firstDisplayedLine();
     int end = view->lastDisplayedLine();
     if (end < start) {
-        qWarning("RainbowParenPluginView: Unexpected end < start");
+        sonicWarning() << "RainbowParenPluginView: Unexpected end < start";
         return lastUserColorIdx;
     }
 

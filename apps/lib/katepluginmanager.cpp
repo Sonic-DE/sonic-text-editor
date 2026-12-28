@@ -17,9 +17,9 @@
 #include <KTextEditor/Plugin>
 #include <KTextEditor/SessionConfigInterface>
 
-#include "kate_timings_debug.h"
 #include <QElapsedTimer>
 #include <QFileInfo>
+#include <Sonic/Logging/Log>
 #include <memory_resource>
 #include <unordered_set>
 
@@ -189,7 +189,7 @@ void KatePluginManager::enableAllPluginsGUI(KateMainWindow *win, const KConfig *
         if (pluginInfo.plugin) {
             t.restart();
             enablePluginGUI(&pluginInfo, win, config);
-            qCDebug(LibKateTime, "-> %s load in %lld ms", qPrintable(pluginInfo.saveName()), t.elapsed());
+            sonicDebug() << "->" << pluginInfo.saveName() << "load in" << t.elapsed() << "ms";
         }
     }
 }

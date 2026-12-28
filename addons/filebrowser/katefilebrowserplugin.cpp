@@ -15,10 +15,13 @@
 
 #include <KLocalizedString>
 #include <KPluginFactory>
+#include <Sonic/Logging/Log>
 
 #include <QIcon>
 #include <QKeyEvent>
 // END Includes
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.filebrowser")
 
 K_PLUGIN_FACTORY_WITH_JSON(KateFileBrowserPluginFactory, "katefilebrowserplugin.json", registerPlugin<KateFileBrowserPlugin>();)
 

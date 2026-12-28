@@ -12,7 +12,6 @@
 
 #include <QDir>
 #include <QFileInfo>
-#include <QLoggingCategory>
 #include <QObject>
 #include <QPointer>
 
@@ -23,6 +22,7 @@
 #include <KTextEditor/Editor>
 #include <KTextEditor/View>
 #include <KXMLGUIFactory>
+#include <Sonic/Logging/Log>
 
 namespace
 {
@@ -36,7 +36,7 @@ void killProcess(QPointer<QProcess> &process)
 }
 
 K_PLUGIN_FACTORY_WITH_JSON(GitDecorationsPluginFactory, "gitdecorationsplugin.json", registerPlugin<GitDecorationsPlugin>();)
-Q_LOGGING_CATEGORY(gitDecorationsLog, "gitdecorations", QtWarningMsg)
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.gitdecorations")
 
 GitDecorationsPlugin::GitDecorationsPlugin(QObject *parent)
     : KTextEditor::Plugin(parent)
@@ -205,7 +205,7 @@ void GitDecorationsPlugin::trackRepository(const QString &repoBasePath)
 
     QString gitPath = QDir(repoBasePath).filePath(QStringLiteral(".git"));
     if (!repoContext->watcher.addPath(gitPath)) {
-        qCWarning(gitDecorationsLog, "Cannot add path to watcher: %ls", qUtf16Printable(gitPath));
+        sonicWarning() << "Cannot add path to watcher:" << gitPath;
         return;
     }
 
@@ -255,7 +255,7 @@ void GitDecorationsPlugin::refreshRepositoryHead(const QString &repoBasePath)
 
     auto *headProcess = new QProcess(this);
     if (!setupGitProcess(*headProcess, repoBasePath, {QStringLiteral("rev-parse"), QStringLiteral("HEAD")})) {
-        qCWarning(gitDecorationsLog, "Git rev-parse process setup failed");
+        sonicWarning() << "Git rev-parse process setup failed";
         headProcess->deleteLater();
         return;
     }
@@ -263,11 +263,7 @@ void GitDecorationsPlugin::refreshRepositoryHead(const QString &repoBasePath)
     context->headProcess = headProcess;
     connect(headProcess, &QProcess::finished, this, [this, headProcess, repoBasePath](int exitCode, QProcess::ExitStatus exitStatus) {
         if (exitStatus != QProcess::NormalExit || exitCode != 0) {
-            qCWarning(gitDecorationsLog,
-                      "Git rev-parse process failed for %ls with exit code %d. %ls",
-                      qUtf16Printable(repoBasePath),
-                      exitCode,
-                      qUtf16Printable(headProcess->errorString()));
+            sonicWarning() << "Git rev-parse process failed for" << repoBasePath << "with exit code" << exitCode << headProcess->errorString();
             headProcess->deleteLater();
             return;
         }
@@ -301,7 +297,7 @@ void GitDecorationsPlugin::refreshRepositoryHead(const QString &repoBasePath)
         headProcess->deleteLater();
     });
 
-    qCDebug(gitDecorationsLog, "Starting git rev-parse HEAD process for: %ls", qUtf16Printable(repoBasePath));
+    sonicDebug() << "Starting git rev-parse HEAD process for:" << repoBasePath;
     startHostProcess(*headProcess);
 }
 
@@ -320,7 +316,7 @@ void GitDecorationsPlugin::annotateDocument(KTextEditor::Document *document)
     auto *diffProcess = new QProcess(this);
     const QString relativePath = QDir(context.repoBasePath).relativeFilePath(document->url().toLocalFile());
     if (!setupGitProcess(*diffProcess, context.repoBasePath, {QStringLiteral("diff"), QStringLiteral("HEAD"), QStringLiteral("--"), relativePath})) {
-        qCWarning(gitDecorationsLog, "Git diff process setup failed");
+        sonicWarning() << "Git diff process setup failed";
         diffProcess->deleteLater();
         return;
     }
@@ -331,11 +327,7 @@ void GitDecorationsPlugin::annotateDocument(KTextEditor::Document *document)
 
     connect(diffProcess, &QProcess::finished, this, [this, diffProcess, targetDocument, targetUrl](int exitCode, QProcess::ExitStatus exitStatus) {
         if (exitStatus != QProcess::NormalExit || exitCode != 0) {
-            qCWarning(gitDecorationsLog,
-                      "Git diff process failed for %ls with exit code %d. %ls",
-                      qUtf16Printable(targetUrl.toLocalFile()),
-                      exitCode,
-                      qUtf16Printable(diffProcess->errorString()));
+            sonicWarning() << "Git diff process failed for" << targetUrl.toLocalFile() << "with exit code" << exitCode << diffProcess->errorString();
             diffProcess->deleteLater();
             return;
         }
@@ -360,7 +352,7 @@ void GitDecorationsPlugin::annotateDocument(KTextEditor::Document *document)
 
         // Don't take over someone else's annotation model
         if (annotationModel && !gitAnnotationModel) {
-            qCWarning(gitDecorationsLog, "Document has already an annotation model: %ls", qUtf16Printable(targetUrl.toLocalFile()));
+            sonicWarning() << "Document has already an annotation model:" << targetUrl.toLocalFile();
             diffProcess->deleteLater();
             return;
         }
@@ -382,7 +374,7 @@ void GitDecorationsPlugin::annotateDocument(KTextEditor::Document *document)
         diffProcess->deleteLater();
     });
 
-    qCDebug(gitDecorationsLog, "Starting git diff HEAD process for: %ls", qUtf16Printable(document->url().toLocalFile()));
+    sonicDebug() << "Starting git diff HEAD process for:" << document->url().toLocalFile();
     startHostProcess(*diffProcess);
 }
 

@@ -38,6 +38,7 @@
 #include <KTextEditor/Application>
 #include <KTextEditor/Editor>
 #include <KTextEditor/MainWindow>
+#include <Sonic/Logging/Log>
 
 #include <optional>
 
@@ -313,13 +314,13 @@ static void parseNumStat(const QByteArray &raw, std::vector<GitFileItem> *items)
         if (cols[2].empty()) {
             it++; // skip this
             if (it == splitter.end()) {
-                qWarning() << "Unexpected EOF when parsing numstat";
+                sonicWarning() << "Unexpected EOF when parsing numstat";
                 break;
             }
             auto oldFileName = (*it).toByteArray().trimmed();
             it++;
             if (it == splitter.end()) {
-                qWarning() << "Unexpected EOF when parsing numstat";
+                sonicWarning() << "Unexpected EOF when parsing numstat";
                 break;
             }
             auto file = (*it).toByteArray().trimmed();
@@ -637,7 +638,7 @@ void CommitView::openCommit(const QString &hash, const QString &path, KTextEdito
 {
     QFileInfo fi(path);
     if (!fi.exists()) {
-        qWarning("Unexpected non-existent file: %ls", qUtf16Printable(path));
+        sonicWarning() << "Unexpected non-existent file:" << path;
         return;
     }
 

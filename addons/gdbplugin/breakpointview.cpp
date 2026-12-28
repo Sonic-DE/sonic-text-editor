@@ -16,13 +16,13 @@
 #include <QInputDialog>
 #include <QJsonArray>
 #include <QJsonDocument>
-#include <QLoggingCategory>
 #include <QMenu>
 #include <QMouseEvent>
 #include <QStyledItemDelegate>
 #include <QTreeView>
 #include <QVBoxLayout>
 
+#include <Sonic/Logging/Log>
 #include <ktexteditor_utils.h>
 
 #include <memory_resource>
@@ -30,8 +30,6 @@
 
 namespace
 {
-Q_LOGGING_CATEGORY(kateBreakpoint, "kate-breakpoint", QtWarningMsg)
-
 // TODO:
 // - red dot remains after run to cursor
 // - save/restore exception breakpoint filters
@@ -338,7 +336,7 @@ public:
                 case ExceptionBreakpointItem:
                     return !m_exceptionBreakpoints.empty();
                 }
-                qCWarning(kateBreakpoint, "Invalid top level item: %d", parent.row());
+                sonicWarning() << "Invalid top level item:" << parent.row();
                 Q_ASSERT(false);
             } else {
                 return false;
@@ -382,7 +380,7 @@ public:
             const int col = index.column();
             if (rootIndex == LineBreakpointsItem) {
                 if (row >= m_lineBreakpoints.size()) {
-                    qCWarning(kateBreakpoint, "Invalid row: %d", row);
+                    sonicWarning() << "Invalid row:" << row;
                     return {};
                 }
                 const auto &item = m_lineBreakpoints[row].breakpoint;
@@ -412,7 +410,7 @@ public:
                 }
             } else if (rootIndex == FunctionBreakpointItem) {
                 if (row >= m_funcBreakpoints.size()) {
-                    qCWarning(kateBreakpoint, "Invalid row (function breakpoint): %d", row);
+                    sonicWarning() << "Invalid row (function breakpoint):" << row;
                     return {};
                 }
 
@@ -579,7 +577,7 @@ public:
 
     void fileBreakpointsSet(const QUrl &url, QList<dap::Breakpoint> newDapBreakpoints)
     {
-        qCDebug(kateBreakpoint, "file breakpoints set");
+        sonicDebug() << "file breakpoints set";
 
         std::byte memory[sizeof(FileBreakpoint) * 30];
         std::pmr::monotonic_buffer_resource allocator(memory, sizeof(memory));
@@ -687,11 +685,7 @@ public:
 
     void onBreakpointEvent(const dap::Breakpoint &bp, BackendInterface::BreakpointEventKind kind)
     {
-        qCDebug(kateBreakpoint,
-                "Breakpoint event, kind: %d, breakpoint: %ls:%d",
-                (int)kind,
-                qUtf16Printable(bp.source.value_or(dap::Source{}).name),
-                bp.line.value_or(-1));
+        sonicDebug() << "Breakpoint event, kind:" << (int)kind << "breakpoint:" << bp.source.value_or(dap::Source{}).name << bp.line.value_or(-1);
 
         switch (kind) {
         case BackendInterface::New:
@@ -709,7 +703,7 @@ public:
     void addNewBreakpoint(const dap::Breakpoint &bp)
     {
         if (!bp.source) {
-            qCWarning(kateBreakpoint, "new breakpoint: ignoring because no source set");
+            sonicWarning() << "new breakpoint: ignoring because no source set";
             return;
         }
 
@@ -788,7 +782,7 @@ public:
                 // beginMoveRows api is garbage, when moving items to a higher pos, we need to +1
                 auto dest = newPos > oldPos ? newPos + 1 : newPos;
                 beginMoveRows(parent, oldPos, oldPos, parent, dest);
-                qCDebug(kateBreakpoint, "onBreakpointChanged: oldPos %lld, newPos: %lld, total: %lld", oldPos, newPos, m_lineBreakpoints.size());
+                sonicDebug() << "onBreakpointChanged: oldPos:" << oldPos << "newPos:" << newPos << "total:" << m_lineBreakpoints.size();
                 m_lineBreakpoints.move(oldPos, newPos);
                 m_lineBreakpoints[newPos].breakpoint = newBp;
                 endMoveRows();
@@ -809,7 +803,7 @@ public:
             const auto updateBP = index(row, 0, parent);
             Q_EMIT dataChanged(updateBP, updateBP);
         } else {
-            qCWarning(kateBreakpoint, "Unknown breakpoint update event");
+            sonicWarning() << "Unknown breakpoint update event";
         }
     }
 
@@ -827,7 +821,7 @@ public:
                                    });
             it != m_lineBreakpoints.end()) {
             if (it == m_lineBreakpoints.end()) {
-                qCWarning(kateBreakpoint, "breakpoint-remove: Unexpected didn't find a breakpoint in the model for id: %d", id);
+                sonicWarning() << "breakpoint-remove: Unexpected didn't find a breakpoint in the model for id:" << id;
                 return;
             }
 
@@ -854,7 +848,7 @@ public:
             m_funcBreakpoints.remove(row);
             endRemoveRows();
         } else {
-            qCWarning(kateBreakpoint, "Unknown breakpoint remove event");
+            sonicWarning() << "Unknown breakpoint remove event";
         }
     }
 
@@ -1033,11 +1027,11 @@ public:
 
     void onFunctionBreakpointsSet(const QList<dap::FunctionBreakpoint> &requestedBreakpoints, const QList<dap::Breakpoint> &response)
     {
-        qCDebug(kateBreakpoint, "function breakpoints set, requested: %lld, response: %lld", requestedBreakpoints.size(), response.size());
+        sonicDebug() << "function breakpoints set, requested:" << requestedBreakpoints.size() << "response:" << response.size();
 
         const auto parent = index(FunctionBreakpointItem, 0, {});
         if (requestedBreakpoints.size() != response.size()) {
-            qCWarning(kateBreakpoint, "Unexpected response and requested function breakpoints not equal");
+            sonicWarning() << "Unexpected response and requested function breakpoints not equal";
             return;
         }
 
@@ -1372,7 +1366,7 @@ BreakpointView::BreakpointView(KTextEditor::MainWindow *mainWindow, BackendInter
 
 void BreakpointView::toggleBreakpoint()
 {
-    // qCDebug(kateBreakpoint, "%s", __FUNCTION__);
+    // sonicDebug() << __FUNCTION__;
 
     if (m_backend->debuggerRunning() && !m_backend->canContinue()) {
         m_backend->slotInterrupt();
@@ -1398,7 +1392,7 @@ void BreakpointView::toggleBreakpoint()
 
 void BreakpointView::slotBreakpointsSet(const QUrl &file, const QList<dap::Breakpoint> &breakpoints)
 {
-    qCDebug(kateBreakpoint, "%s %ls numBreakpoints: %lld", __FUNCTION__, qUtf16Printable(file.fileName()), breakpoints.size());
+    sonicDebug() << __FUNCTION__ << file.fileName() << "numBreakpoints:" << breakpoints.size();
     auto app = KTextEditor::Editor::instance()->application();
     if (auto doc = app->findUrl(file)) {
         disconnect(doc, &KTextEditor::Document::markChanged, this, &BreakpointView::updateBreakpoints);
@@ -1409,7 +1403,7 @@ void BreakpointView::slotBreakpointsSet(const QUrl &file, const QList<dap::Break
                 const auto mark = doc->mark(line);
                 if ((mark & KTextEditor::Document::BreakpointActive) == 0) {
                     doc->addMark(line, KTextEditor::Document::BreakpointActive);
-                    qCDebug(kateBreakpoint) << "add mark" << line;
+                    sonicDebug() << "add mark" << line;
                 }
             }
         }
@@ -1422,7 +1416,7 @@ void BreakpointView::slotBreakpointsSet(const QUrl &file, const QList<dap::Break
                 });
                 if (it == breakpoints.end()) {
                     doc->removeMark(line, KTextEditor::Document::BreakpointActive);
-                    qCDebug(kateBreakpoint) << "remove mark" << line;
+                    sonicDebug() << "remove mark" << line;
                 }
             }
         }
@@ -1435,7 +1429,7 @@ void BreakpointView::slotBreakpointsSet(const QUrl &file, const QList<dap::Break
 
 void BreakpointView::clearLineBreakpoints()
 {
-    qCDebug(kateBreakpoint, "%s", __FUNCTION__);
+    sonicDebug() << __FUNCTION__;
 
     if (m_backend->debuggerRunning()) {
         auto allBreakpoints = m_breakpointModel->allBreakpoints();
@@ -1486,11 +1480,11 @@ void BreakpointView::onStoppedAtLine(const QUrl &url, int line)
     case OneShot::None:
         break;
     case OneShot::Remove:
-        qCDebug(kateBreakpoint, "run-to-cursor, removing one-shot breakpoint");
+        sonicDebug() << "run-to-cursor, removing one-shot breakpoint";
         setBreakpoint(url, dap::SourceBreakpoint(line), std::nullopt);
         break;
     case OneShot::Disable:
-        qCDebug(kateBreakpoint, "run-to-cursor, disabling the breakpoint again");
+        sonicDebug() << "run-to-cursor, disabling the breakpoint again";
         m_breakpointModel->disableOneShotBreakpoint(url, line);
         break;
     }
@@ -1601,7 +1595,7 @@ void BreakpointView::onListBreakpointsRequested()
 
 void BreakpointView::runToPosition(const QUrl &url, int line)
 {
-    qCDebug(kateBreakpoint, "run-to-cursor: %ls:%d", qUtf16Printable(url.toString()), line);
+    sonicDebug() << "run-to-cursor:" << url << line;
     setBreakpoint(url, dap::SourceBreakpoint(line), std::nullopt, /*isOneShot=*/true);
     if (m_backend->canContinue()) {
         m_backend->slotContinue();

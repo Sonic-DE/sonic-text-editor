@@ -9,7 +9,6 @@
 #include "katesessionmanagedialog.h"
 
 #include "kateapp.h"
-#include "katedebug.h"
 #include "katemainwindow.h"
 #include "katepluginmanager.h"
 #include "katestashmanager.h"
@@ -25,6 +24,7 @@
 #include <KService>
 #include <KSharedConfig>
 #include <KShell>
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QCryptographicHash>
@@ -85,7 +85,7 @@ KateSessionManager::KateSessionManager(QObject *parent, const QString &sessionsD
     connect(dm, &KateDocManager::documentDeleted, &m_sessionSaveTimer, startTimer);
     m_sessionSaveTimer.callOnTimeout(this, [this] {
         if (m_sessionSaveTimerBlocked == 0) {
-            qCDebug(LOG_KATE, "SessionAutoSave triggered");
+            sonicDebug() << "SessionAutoSave triggered";
             saveActiveSession(true, /*isAutoSave=*/true);
         }
     });
@@ -99,7 +99,7 @@ KateSessionManager::~KateSessionManager()
 
 void KateSessionManager::updateSessionList()
 {
-    qCDebug(LOG_KATE, "%s", Q_FUNC_INFO);
+    sonicDebug() << Q_FUNC_INFO;
 
     const QStringList list = getAllSessionsInDir(m_sessionsDir);
     bool changed = false;
@@ -132,7 +132,7 @@ bool KateSessionManager::activateSession(KateSession::Ptr session, const bool cl
     if (activeSession() == session) {
         return true;
     }
-    qCDebug(LOG_KATE, "%s name: %ls, closeAndSaveLast: %d, loadNew: %d", __func__, qUtf16Printable(session->name()), closeAndSaveLast, loadNew);
+    sonicDebug() << __func__ << "name:" << session->name() << "closeAndSaveLast:" << closeAndSaveLast << "loadNew:" << loadNew;
 
     // we want no auto saving during session switches
     AutoSaveBlocker blocker(this);
@@ -180,7 +180,7 @@ bool KateSessionManager::activateSession(KateSession::Ptr session, const bool cl
         }
 
         // save last session or not?
-        qCDebug(LOG_KATE, "%s: save active session", __func__);
+        sonicDebug() << __func__ << "save active session";
         saveActiveSession();
 
         // really close last
@@ -189,7 +189,7 @@ bool KateSessionManager::activateSession(KateSession::Ptr session, const bool cl
         // even when we have stashing enabled.
         if (!KateApp::self()->documentManager()->closeAllDocuments(/*closeUrl=*/false)) {
             // can still fail for modified files, bug 466553
-            qCDebug(LOG_KATE, "%s: failed to close all docs", __func__);
+            sonicDebug() << __func__ << "failed to close all docs";
             return false;
         }
     }
@@ -210,7 +210,7 @@ bool KateSessionManager::activateSession(KateSession::Ptr session, const bool cl
 
 void KateSessionManager::loadSession(const KateSession::Ptr &session) const
 {
-    qCDebug(LOG_KATE, "%s: name: %ls", __func__, qUtf16Printable(session->name()));
+    sonicDebug() << __func__ << "name:" << session->name();
 
     // open the new session
     KSharedConfigPtr sharedConfig = KSharedConfig::openConfig();
@@ -279,7 +279,7 @@ void KateSessionManager::loadSession(const KateSession::Ptr &session) const
 
 bool KateSessionManager::activateSession(const QString &name, const bool closeAndSaveLast, const bool loadNew)
 {
-    qCDebug(LOG_KATE, "%s: name: %ls, closeAndSaveLast: %d, loadNew: %d", __func__, qUtf16Printable(name), closeAndSaveLast, loadNew);
+    sonicDebug() << __func__ << "name:" << name << "closeAndSaveLast:" << closeAndSaveLast << "loadNew:" << loadNew;
     return activateSession(giveSession(name), closeAndSaveLast, loadNew);
 }
 
@@ -298,7 +298,7 @@ KateSession::Ptr KateSessionManager::giveSession(const QString &name)
         return m_sessions.value(name);
     }
 
-    qCDebug(LOG_KATE, "%s: name: %ls", __func__, qUtf16Printable(name));
+    sonicDebug() << __func__ << "name:" << name;
 
     KateSession::Ptr s = KateSession::create(sessionFileForName(name), name);
     saveSessionTo(s->config(), /*isAutoSave=*/false);
@@ -399,11 +399,11 @@ QString KateSessionManager::renameSession(KateSession::Ptr session, const QStrin
 
 void KateSessionManager::saveSessionTo(KConfig *sc, bool isAutoSave)
 {
-    qCDebug(LOG_KATE, "%s: isAutoSave: %d, mainWindowsCount: %d", __func__, isAutoSave, KateApp::self()->mainWindowsCount());
+    sonicDebug() << __func__ << "isAutoSave:" << isAutoSave << "mainWindowsCount:" << KateApp::self()->mainWindowsCount();
     if (!isAutoSave) {
         // Clear the session file to avoid to accumulate outdated entries
         const QStringList groupList = sc->groupList();
-        qCDebug(LOG_KATE, "%s: clearing KConfigGroups", __func__);
+        sonicDebug() << __func__ << "clearing KConfigGroups";
         for (const auto &group : groupList) {
             // Don't delete groups for loaded documents that have
             // ViewSpace config in session but do not have any views.
@@ -460,7 +460,7 @@ void KateSessionManager::saveSessionTo(KConfig *sc, bool isAutoSave)
         _commit(fileToSync.handle());
 #endif
     }
-    qCDebug(LOG_KATE, "%s sessionSaved", __func__);
+    sonicDebug() << __func__ << "sessionSaved";
 }
 
 bool KateSessionManager::saveActiveSession(bool rememberAsLast, bool isAutoSave)
@@ -468,7 +468,7 @@ bool KateSessionManager::saveActiveSession(bool rememberAsLast, bool isAutoSave)
     if (!activeSession()) {
         return false;
     }
-    qCDebug(LOG_KATE, "%s session: %ls, rememberAsLast: %d isAutoSave: %d", __func__, qUtf16Printable(activeSession()->name()), rememberAsLast, isAutoSave);
+    sonicDebug() << __func__ << "session:" << activeSession()->name() << "rememberAsLast:" << rememberAsLast << "isAutoSave:" << isAutoSave;
 
     KConfig *sc = activeSession()->config();
 
@@ -515,7 +515,7 @@ void KateSessionManager::sessionSave()
     if (activeSession() && activeSession()->isAnonymous()) {
         sessionSaveAs();
     } else {
-        qCDebug(LOG_KATE, "%s", __func__);
+        sonicDebug() << __func__;
         saveActiveSession();
     }
 }
@@ -532,7 +532,7 @@ void KateSessionManager::sessionSaveAs()
 
     KateSession::Ptr ns = KateSession::createFrom(activeSession(), sessionFileForName(newName), newName);
     m_activeSession = ns;
-    qCDebug(LOG_KATE, "%s", __func__);
+    sonicDebug() << __func__;
     saveActiveSession();
 
     Q_EMIT sessionChanged();
@@ -656,7 +656,7 @@ KateSessionList KateSessionManager::sessionList()
 
 void KateSessionManager::updateJumpListActions()
 {
-    qCDebug(LOG_KATE, "%s", Q_FUNC_INFO);
+    sonicDebug() << Q_FUNC_INFO;
 
     // Let's get a list of all session we have atm
     QStringList sessionList = getAllSessionsInDir(m_sessionsDir);

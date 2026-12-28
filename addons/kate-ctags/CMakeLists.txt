@@ -4,15 +4,6 @@ target_link_libraries(katectagsplugin PRIVATE kateprivate KF6::I18n KF6::TextEdi
 
 ki18n_wrap_ui(katectagsplugin kate_ctags.ui CTagsGlobalConfig.ui)
 
-include(ECMQtDeclareLoggingCategory)
-ecm_qt_declare_logging_category(
-  DEBUG_SOURCES
-  HEADER kate_ctags_debug.h
-  IDENTIFIER KTECTAGS
-  CATEGORY_NAME "katectagsplugin"
-)
-target_sources(katectagsplugin PRIVATE ${DEBUG_SOURCES})
-
 target_sources(
   katectagsplugin
   PRIVATE

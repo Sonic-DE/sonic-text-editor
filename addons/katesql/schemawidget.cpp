@@ -18,6 +18,7 @@
 #include <KTextEditor/Editor>
 #include <KTextEditor/MainWindow>
 #include <KTextEditor/View>
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QDrag>
@@ -449,7 +450,7 @@ void SchemaWidget::pasteStatementIntoActiveView(const QString &statement)
 {
     KTextEditor::MainWindow *mw = KTextEditor::Editor::instance()->application()->activeMainWindow();
     KTextEditor::View *kv = mw->activeView();
-    qDebug("Generated statement: %ls", qUtf16Printable(statement));
+    sonicDebug() << "Generated statement:" << statement;
 
     if (!kv) {
         return;

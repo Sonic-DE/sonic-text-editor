@@ -21,6 +21,7 @@
 
 #include <KColorScheme>
 #include <KRandom>
+#include <Sonic/Logging/Log>
 
 #ifndef Q_OS_WIN
 #include <fcntl.h>
@@ -92,7 +93,7 @@ void IOView::createFifos()
 
     m_stdoutD.setFileName(m_stdoutFifo);
     if (!m_stdoutD.open(QIODevice::ReadWrite)) {
-        qWarning("failed to open m_stdoutD");
+        sonicWarning() << "failed to open m_stdoutD";
     }
 
     m_stdout.setFileName(m_stdoutFifo);
@@ -110,7 +111,7 @@ void IOView::createFifos()
 
     m_stderrD.setFileName(m_stderrFifo);
     if (!m_stderrD.open(QIODevice::ReadWrite)) {
-        qWarning("failed to open m_stderrD");
+        sonicWarning() << "failed to open m_stderrD";
     }
 
     m_stderr.setFileName(m_stderrFifo);

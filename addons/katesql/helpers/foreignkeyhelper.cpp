@@ -6,12 +6,12 @@
 
 #include "foreignkeyhelper.h"
 
-#include <QDebug>
 #include <QSqlDatabase>
 #include <QSqlDriver>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QSqlRecord>
+#include <Sonic/Logging/Log>
 
 DatabaseForeignKeys ForeignKeyHelper::getForeignKeys(const QSqlDatabase &db)
 {
@@ -54,7 +54,7 @@ DatabaseForeignKeys ForeignKeyHelper::getSQLiteForeignKeys(const QSqlDatabase &d
         QSqlQuery fkQuery(db);
         const QString escapedTable = QString(table).replace(QLatin1Char('\''), QStringLiteral("''"));
         if (!fkQuery.exec(QStringLiteral("PRAGMA foreign_key_list('%1')").arg(escapedTable))) {
-            qWarning() << "ForeignKeyHelper::getSQLiteForeignKeys: PRAGMA failed for table" << table << ":" << fkQuery.lastError().text();
+            sonicWarning() << "ForeignKeyHelper::getSQLiteForeignKeys: PRAGMA failed for table" << table << ":" << fkQuery.lastError().text();
             continue;
         }
 
@@ -99,7 +99,7 @@ DatabaseForeignKeys ForeignKeyHelper::getPostgreSQLForeignKeys(const QSqlDatabas
 
     QSqlQuery q(db);
     if (!q.exec(query)) {
-        qWarning() << "ForeignKeyHelper::getPostgreSQLForeignKeys: query failed:" << q.lastError().text();
+        sonicWarning() << "ForeignKeyHelper::getPostgreSQLForeignKeys: query failed:" << q.lastError().text();
         return result;
     }
 
@@ -134,7 +134,7 @@ DatabaseForeignKeys ForeignKeyHelper::getMySqlServerForeignKeys(const QSqlDataba
 
     QSqlQuery q(db);
     if (!q.exec(query)) {
-        qWarning() << "ForeignKeyHelper::getMySqlServerForeignKeys: query failed:" << q.lastError().text();
+        sonicWarning() << "ForeignKeyHelper::getMySqlServerForeignKeys: query failed:" << q.lastError().text();
         return result;
     }
 

@@ -17,6 +17,7 @@ SPDX-License-Identifier: LGPL-2.0-only
 #include <QModelIndex>
 #include <QSqlTableModel>
 #include <QVariant>
+#include <Sonic/Logging/Log>
 #include <algorithm>
 
 // During the import we assume that the data array is an array with the same number of columns in each row
@@ -461,6 +462,6 @@ void inline DataOutputImportExportHelpers::setData(QAbstractItemModel *model, co
     }
 
     if (!model->setData(index, value)) {
-        qWarning("Failed to set data at row %d, column %d", row, col);
+        sonicWarning() << "Failed to set data at row" << row << "column" << col;
     }
 }

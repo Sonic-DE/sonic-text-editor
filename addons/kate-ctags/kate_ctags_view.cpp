@@ -20,7 +20,6 @@
  */
 
 #include "kate_ctags_view.h"
-#include "kate_ctags_debug.h"
 #include "kate_ctags_plugin.h"
 
 #include "hostprocess.h"
@@ -39,6 +38,7 @@
 #include <QDialogButtonBox>
 #include <QStandardPaths>
 
+#include <Sonic/Logging/Log>
 #include <ktexteditor_utils.h>
 
 QString defaultCtagsCommand()
@@ -317,7 +317,7 @@ void KateCTagsView::gotoDeclaration()
 /******************************************************************/
 void KateCTagsView::gotoResults(const QString &word, const Tags::TagList &list)
 {
-    // qCDebug(KTECTAGS) << "found" << list.count() << word << types;
+    // sonicDebug() <<"found" << list.count() << word << types;
     setNewLookupText(word);
 
     if (list.count() < 1) {
@@ -395,7 +395,7 @@ QString KateCTagsView::currentWord()
 {
     KTextEditor::View *kv = m_mWin->activeView();
     if (!kv) {
-        qCDebug(KTECTAGS, "no KTextEditor::View");
+        sonicDebug() << "no KTextEditor::View";
         return {};
     }
 
@@ -404,7 +404,7 @@ QString KateCTagsView::currentWord()
     }
 
     if (!kv->cursorPosition().isValid()) {
-        qCDebug(KTECTAGS, "cursor not valid!");
+        sonicDebug() << "cursor not valid!";
         return {};
     }
 
@@ -424,7 +424,7 @@ QString KateCTagsView::currentWord()
         endPos++;
     }
     if (startPos == endPos) {
-        qCDebug(KTECTAGS, "no word found!");
+        sonicDebug() << "no word found!";
         return {};
     }
 
@@ -438,7 +438,7 @@ QString KateCTagsView::currentWord()
         linestr.remove(0, 1);
     }
 
-    // qCDebug(KTECTAGS) << linestr;
+    // sonicDebug() <<linestr;
     return linestr;
 }
 
@@ -485,7 +485,7 @@ void KateCTagsView::jumpToTag(const QString &file, const QString &pattern, const
 
     // open/activate the new file
     QFileInfo fInfo(m_ctagsFile.dir(), file);
-    // qCDebug(KTECTAGS) << pattern << file << fInfo.absoluteFilePath();
+    // sonicDebug() <<pattern << file << fInfo.absoluteFilePath();
     m_mWin->openUrl(QUrl::fromLocalFile(fInfo.absoluteFilePath()));
 
     // any view active?

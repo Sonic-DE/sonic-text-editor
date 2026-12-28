@@ -1,5 +1,6 @@
 function (kate_add_plugin name)
 kcoreaddons_add_plugin(${name} INSTALL_NAMESPACE "kf6/ktexteditor")
+target_link_libraries(${name} PRIVATE Sonic::Logging)
 endfunction()
 
 ecm_optional_add_subdirectory(close-except-like) # Close all documents except this one (or similar).

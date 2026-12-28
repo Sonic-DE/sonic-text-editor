@@ -65,7 +65,10 @@
 #include <ktexteditor/editor.h>
 
 #include <QRegularExpression>
+#include <Sonic/Logging/Log>
 #include <kxmlguifactory.h>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.xmlcheck")
 
 K_PLUGIN_FACTORY_WITH_JSON(PluginKateXMLCheckFactory, "katexmlcheck.json", registerPlugin<PluginKateXMLCheck>();)
 
@@ -126,7 +129,7 @@ void PluginKateXMLCheckView::slotProcExited(int exitCode, QProcess::ExitStatus e
         return;
     }
 
-    qDebug("slotProcExited()");
+    sonicDebug() << "slotProcExited()";
     QApplication::restoreOverrideCursor();
     delete m_tmp_file;
     QString proc_stderr = QString::fromLocal8Bit(m_proc.readAllStandardError());
@@ -206,12 +209,12 @@ void PluginKateXMLCheckView::slotProcExited(int exitCode, QProcess::ExitStatus e
 
 void PluginKateXMLCheckView::slotUpdate()
 {
-    qDebug("slotUpdate() (not implemented yet)");
+    sonicDebug() << "slotUpdate() (not implemented yet)";
 }
 
 bool PluginKateXMLCheckView::slotValidate()
 {
-    qDebug("slotValidate()");
+    sonicDebug() << "slotValidate()";
 
     m_validating = false;
     m_dtdname = QLatin1String("");
@@ -223,7 +226,7 @@ bool PluginKateXMLCheckView::slotValidate()
     delete m_tmp_file;
     m_tmp_file = new QTemporaryFile();
     if (!m_tmp_file->open()) {
-        qDebug("Error (slotValidate()): could not create '%ls': %ls", qUtf16Printable(m_tmp_file->fileName()), qUtf16Printable(m_tmp_file->errorString()));
+        sonicDebug() << "Error (slotValidate()): could not create" << m_tmp_file->fileName() << m_tmp_file->errorString();
         const QString msg = i18n("<b>Error:</b> Could not create temporary file '%1'.", m_tmp_file->fileName());
         Utils::showMessage(msg, {}, i18n("XMLCheck"), MessageType::Error, m_mainWindow);
         delete m_tmp_file;
@@ -282,7 +285,7 @@ bool PluginKateXMLCheckView::slotValidate()
     path.replace(u':', QLatin1String("%3A"));
     // because of such inconvenience with xmllint and paths, maybe switch to xmlstarlet?
 
-    qDebug("path=%ls", qUtf16Printable(path));
+    sonicDebug() << "path:" << path;
 
     if (!path.isEmpty()) {
         args << QStringLiteral("--path") << path;
@@ -318,12 +321,12 @@ bool PluginKateXMLCheckView::slotValidate()
         args << QStringLiteral("--valid");
     }
     args << m_tmp_file->fileName();
-    qDebug("m_tmp_file->fileName()=%ls", qUtf16Printable(m_tmp_file->fileName()));
+    sonicDebug() << "m_tmp_file->fileName():" << m_tmp_file->fileName();
 
     startHostProcess(m_proc, exe, args);
-    qDebug("m_proc.program():%ls", qUtf16Printable(m_proc.program())); // I want to see parameters
-    qDebug("args=%ls", qUtf16Printable(args.join(u'\n')));
-    qDebug("exit code: %d", m_proc.exitCode());
+    sonicDebug() << "m_proc.program():" << m_proc.program(); // I want to see parameters
+    sonicDebug() << "args:" << args;
+    sonicDebug() << "exit code:" << m_proc.exitCode();
     if (!m_proc.waitForStarted(-1)) {
         const QString msg = i18n(
             "<b>Error:</b> Failed to execute xmllint. Please make "

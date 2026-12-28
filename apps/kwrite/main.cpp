@@ -10,6 +10,7 @@
 
 #include <KAboutData>
 #include <KLocalizedString>
+#include <Sonic/Logging/Logging>
 
 #ifdef WITH_DBUS
 #include <KDBusService>
@@ -21,12 +22,16 @@
 #include <QStandardPaths>
 #include <QTimer>
 
+SONIC_LOGGING_COMPONENT("org.sonicde.kwrite")
+
 int main(int argc, char **argv)
 {
     /**
      * Do all needed pre-application init steps, shared between Kate and KWrite
      */
     KateApp::initPreApplicationCreation(false /* never detach */);
+
+    Sonic::Logging::install();
 
     /**
      * Create application first

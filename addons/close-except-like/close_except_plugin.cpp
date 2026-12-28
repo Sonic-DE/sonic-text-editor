@@ -36,7 +36,10 @@
 #include <KXMLGUIFactory>
 #include <QFileInfo>
 #include <QUrl>
+#include <Sonic/Logging/Log>
 #include <kio/global.h>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.closeexcept")
 
 K_PLUGIN_FACTORY_WITH_JSON(CloseExceptPluginFactory, "katecloseexceptplugin.json", registerPlugin<kate::CloseExceptPlugin>();)
 

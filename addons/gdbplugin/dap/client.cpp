@@ -6,7 +6,6 @@
 #include "client.h"
 #include "bus.h"
 #include "dap/bus_selector.h"
-#include "dapclient_debug.h"
 #include "messages.h"
 
 #include <QByteArray>
@@ -16,6 +15,7 @@
 #include <QJsonObject>
 
 #include <KLocalizedString>
+#include <Sonic/Logging/Log>
 
 #include <limits>
 
@@ -155,7 +155,7 @@ void Client::processProtocolMessage(const QJsonObject &msg)
     } else if (DAP_REQUEST == type) {
         processReverseRequest(msg);
     } else {
-        qCWarning(DAPCLIENT, "unknown, empty or unexpected ProtocolMessage::%ls (%ls)", qUtf16Printable(DAP_TYPE), qUtf16Printable(type));
+        sonicWarning() << "unknown, empty or unexpected ProtocolMessage::" << DAP_TYPE << type;
     }
 }
 
@@ -177,7 +177,7 @@ void Client::processResponse(const QJsonObject &msg)
     const Response response(msg);
     // check sequence
     if ((response.request_seq < 0) || !m_requests.contains(response.request_seq)) {
-        qCWarning(DAPCLIENT, "unexpected requested seq in response");
+        sonicWarning() << "unexpected requested seq in response";
         return;
     }
 
@@ -185,10 +185,10 @@ void Client::processResponse(const QJsonObject &msg)
 
     // check response
     if (response.command != request.command) {
-        qCWarning(DAPCLIENT, "unexpected command in response: %ls (expected: %ls)", qUtf16Printable(response.command), qUtf16Printable(request.command));
+        sonicWarning() << "unexpected command in response:" << response.command << "expected:" << request.command;
     }
     if (response.isCancelled()) {
-        qCWarning(DAPCLIENT, "request cancelled: %ls", qUtf16Printable(response.command));
+        sonicWarning() << "request cancelled:" << response.command;
     }
 
     if (!response.success) {
@@ -203,7 +203,7 @@ void Client::processReverseRequest(const QJsonObject &msg)
     if (!msg.contains(DAP_SEQ) || command != DAP_RUN_IN_TERMINAL) {
         // error response
         write(makeResponse(msg, false));
-        qCWarning(DAPCLIENT, "unexpected '%ls' reverse request", qUtf16Printable(command));
+        sonicWarning() << "unexpected reverse request" << command;
         if (command == QLatin1String("startDebugging")) {
             Q_EMIT outputProduced(dap::Output(i18n("the incompatible server did not honor the specification"), dap::Output::Category::Important));
             setState(State::Failed);
@@ -216,15 +216,15 @@ void Client::processReverseRequest(const QJsonObject &msg)
 void Client::processResponseInitialize(const Response &response, const QJsonValue &)
 {
     if (m_state != State::Initializing) {
-        qCWarning(DAPCLIENT, "unexpected initialize response");
+        sonicWarning() << "unexpected initialize response";
         setState(State::None);
         return;
     }
 
     if (!response.success && response.isCancelled()) {
-        qCWarning(DAPCLIENT, "InitializeResponse error: %ls", qUtf16Printable(response.message));
+        sonicWarning() << "InitializeResponse error:" << response.message;
         if (response.errorBody) {
-            qCWarning(DAPCLIENT, "error %d %ls", response.errorBody->id, qUtf16Printable(response.errorBody->format));
+            sonicWarning() << "error" << response.errorBody->id << response.errorBody->format;
         }
         setState(State::None);
         return;
@@ -244,7 +244,7 @@ void Client::processEvent(const QJsonObject &msg)
 
     if (QLatin1String("initialized") == event) {
         if ((m_state != State::Initializing)) {
-            qCWarning(DAPCLIENT, "unexpected initialized event");
+            sonicWarning() << "unexpected initialized event";
             return;
         }
         setState(State::Initialized);
@@ -268,7 +268,7 @@ void Client::processEvent(const QJsonObject &msg)
     } else if (DAP_BREAKPOINT == event) {
         Q_EMIT breakpointChanged(BreakpointEvent(body, *m_msgContext));
     } else {
-        qCWarning(DAPCLIENT, "unsupported event: %ls", qUtf16Printable(event));
+        sonicWarning() << "unsupported event:" << event;
     }
 }
 
@@ -429,7 +429,7 @@ void Client::processResponseSetFunctionBreakpoints(const Response &response, con
         const auto responseArray = resp[DAP_BREAKPOINTS].toArray();
 
         if (responseArray.size() != array.size()) {
-            qWarning() << "Invalid response for function breakpoints, backend didn't return enough breakpoints";
+            sonicWarning() << "Invalid response for function breakpoints, backend didn't return enough breakpoints";
             return;
         }
 
@@ -524,7 +524,7 @@ void Client::write(const QJsonObject &msg)
 {
     const auto payload = QJsonDocument(msg).toJson();
 
-    qCDebug(DAPCLIENT, " --> %s", payload.data());
+    sonicDebug() << "-->" << payload.constData();
 
     // write header
     m_bus->write(DAP_TPL_HEADER_FIELD.arg(QLatin1String(DAP_CONTENT_LENGTH)).arg(payload.size()).toLatin1());
@@ -587,7 +587,7 @@ void Client::requestInitialize()
 void Client::requestConfigurationDone()
 {
     if (m_state != State::Initialized) {
-        qCWarning(DAPCLIENT, "trying to configure in an unexpected status");
+        sonicWarning() << "trying to configure in an unexpected status";
         return;
     }
 
@@ -796,7 +796,7 @@ void Client::requestGotoTargets(const Source &source, const int line, const std:
 void Client::requestLaunchCommand()
 {
     if (m_state != State::Initializing) {
-        qCWarning(DAPCLIENT, "trying to launch in an unexpected state");
+        sonicWarning() << "trying to launch in an unexpected state";
         return;
     }
     if (m_launchCommand.isNull() || m_launchCommand.isEmpty())
@@ -858,7 +858,7 @@ QString Client::extractCommand(const QJsonObject &launchRequest)
 {
     const auto &command = launchRequest[DAP_COMMAND].toString();
     if ((command != DAP_LAUNCH) && (command != DAP_ATTACH)) {
-        qCWarning(DAPCLIENT, "unsupported request command: %ls", qUtf16Printable(command));
+        sonicWarning() << "unsupported request command:" << command;
         return {};
     }
     return command;
@@ -869,9 +869,9 @@ void Client::processExtraData(const QByteArray &data)
     auto ctx = static_cast<ClientMessageContext *>(m_msgContext.get());
     auto mapping = ctx->pathMap;
     Q_ASSERT(mapping);
-    qCInfo(DAPCLIENT) << "process extra data" << data;
+    sonicInfo() << "process extra data" << data;
     bool ok = Utils::updateMapping(*mapping, data);
-    qCInfo(DAPCLIENT) << "map updated" << ok << "now;\n" << *mapping;
+    sonicInfo() << "map updated" << ok << "now;\n" << *mapping;
 }
 
 void Client::read()
@@ -894,11 +894,11 @@ void Client::read()
         QJsonParseError jsonError;
         const auto message = QJsonDocument::fromJson(data, &jsonError);
         if ((jsonError.error != QJsonParseError::NoError) || message.isNull() || !message.isObject()) {
-            qCWarning(DAPCLIENT, "JSON bad format: %ls", qUtf16Printable(jsonError.errorString()));
+            sonicWarning() << "JSON bad format:" << jsonError.errorString();
             continue;
         }
 
-        qCDebug(DAPCLIENT, "<-- %s", message.toJson().constData());
+        sonicDebug() << "<--" << message.toJson().constData();
 
         // process message
         processProtocolMessage(message.object());
@@ -956,7 +956,7 @@ std::optional<Client::HeaderInfo> Client::MessageParser::readHeader()
         if (header.size() == 0) {
             if (length < 0) {
                 // unexpected end of header
-                qCWarning(DAPCLIENT, "unexpected end of header block");
+                sonicWarning() << "unexpected end of header block";
                 discardExploredBuffer();
                 continue;
             }
@@ -966,7 +966,7 @@ std::optional<Client::HeaderInfo> Client::MessageParser::readHeader()
         // parse field
         const int sep = header.indexOf(":");
         if (sep < 0) {
-            qCWarning(DAPCLIENT, "cannot parse header field: %s", header.constData());
+            sonicWarning() << "cannot parse header field:" << header;
             discardExploredBuffer();
             continue; // CONTINUE HEADER
         }
@@ -976,7 +976,7 @@ std::optional<Client::HeaderInfo> Client::MessageParser::readHeader()
             bool ok = false;
             length = header.mid(sep + 1, header.size() - sep).toInt(&ok);
             if (!ok) {
-                qCWarning(DAPCLIENT, "invalid value: %s", header.constData());
+                sonicWarning() << "invalid value:" << header;
                 discardExploredBuffer();
                 continue; // CONTINUE HEADER
             }
@@ -996,7 +996,7 @@ void Client::start()
     m_launched = false;
     m_configured = false;
     if (m_state != State::None) {
-        qCWarning(DAPCLIENT, "trying to re-start has no effect");
+        sonicWarning() << "trying to re-start has no effect";
         return;
     }
     requestInitialize();

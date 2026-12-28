@@ -18,6 +18,7 @@
 #include "snippetstore.h"
 
 #include <KLocalizedString>
+#include <Sonic/Logging/Log>
 
 SnippetCompletionModel::SnippetCompletionModel()
     : KTextEditor::CodeCompletionModel(nullptr)
@@ -74,7 +75,7 @@ void SnippetCompletionModel::initData(KTextEditor::View *view)
     QString posMode = view->document()->highlightingModeAt(view->cursorPosition());
     QString docMode = view->document()->highlightingMode();
     if (docMode.isEmpty() && posMode.isEmpty()) {
-        qWarning("SnippetCompletionModel::initData Unexpected empty modes");
+        sonicWarning() << "SnippetCompletionModel::initData Unexpected empty modes";
         return;
     }
 

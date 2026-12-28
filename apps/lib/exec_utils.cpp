@@ -17,7 +17,7 @@
 #include "exec_io_utils.h"
 #include "json_utils.h"
 
-#include "kate_exec_debug.h"
+#include <Sonic/Logging/Log>
 
 static constexpr inline auto M_HOSTNAME = QLatin1String("hostname");
 static constexpr inline auto M_PREFIX = QLatin1String("prefix");
@@ -104,10 +104,9 @@ bool updateMapping(PathMapping &mapping, const QByteArray &data)
     auto payload = data.mid(index);
     QJsonParseError error;
     auto json = QJsonDocument::fromJson(payload, &error);
-    qDebug() << "payload" << payload;
+    sonicDebug() << "payload" << payload;
     if (error.error != QJsonParseError::NoError) {
-        qDebug() << "payload parse failed" << error.errorString();
-        qCWarning(LibKateExec) << "payload parse failed" << error.errorString();
+        sonicWarning() << "payload parse failed" << error.errorString();
         return false;
     }
 

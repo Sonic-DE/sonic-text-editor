@@ -6,6 +6,7 @@
 #include "gitblameparser.h"
 
 #include <KLocalizedString>
+#include <Sonic/Logging/Log>
 
 #include <QDateTime>
 
@@ -80,7 +81,7 @@ bool KateGitBlameParser::parseGitBlame(const QByteArray &blame)
         int hashEnd = out.indexOf(' ', start);
         constexpr int hashLen = 40;
         if (hashEnd == -1 || (hashEnd - start) != hashLen) {
-            qWarning() << "Not a proper hash:" << out.mid(start, hashEnd - start);
+            sonicWarning() << "Not a proper hash:" << out.mid(start, hashEnd - start);
             return false;
         }
         QByteArrayView hash = out.mid(start, hashEnd - start);
@@ -91,7 +92,7 @@ bool KateGitBlameParser::parseGitBlame(const QByteArray &blame)
         // we don't care about line no etc here
         start = out.indexOf('\n', hashEnd);
         if (start == -1) {
-            qWarning("Git blame: Invalid blame output : No new line");
+            sonicWarning() << "Git blame: Invalid blame output : No new line";
             return false;
         }
         start++;
@@ -128,7 +129,7 @@ bool KateGitBlameParser::parseGitBlame(const QByteArray &blame)
         constexpr int authorTimeLen = (int)sizeof("author-time");
         start = out.indexOf("author-time ", start);
         if (start == -1) {
-            qWarning("Invalid commit while git-blameing");
+            sonicWarning() << "Invalid commit while git-blameing";
             return false;
         }
         start += authorTimeLen;

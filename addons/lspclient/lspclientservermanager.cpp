@@ -12,7 +12,6 @@
 
 #include "hostprocess.h"
 #include "ktexteditor_utils.h"
-#include "lspclient_debug.h"
 
 #include <KLocalizedString>
 #include <KTextEditor/Application>
@@ -20,6 +19,7 @@
 #include <KTextEditor/Editor>
 #include <KTextEditor/MainWindow>
 #include <KTextEditor/View>
+#include <Sonic/Logging/Log>
 
 #include <QDir>
 #include <QFileInfo>
@@ -725,7 +725,7 @@ private:
 
     void onExtraData(LSPClientServer *server, QByteArray data)
     {
-        qCDebug(LSPCLIENT) << "extradata" << data;
+        sonicDebug() << "extradata" << data;
 
         // if path mapping is enabled ...
         auto mapping = server->pathMapping();
@@ -734,7 +734,7 @@ private:
 
         // ... then it could be introspected path mapping
         bool ok = Utils::updateMapping(*mapping, data);
-        qCInfo(LSPCLIENT) << "map updated" << ok << "now;\n" << *mapping;
+        sonicInfo() << "map updated" << ok << "now;\n" << *mapping;
     }
 
     // try to start the matching lsp sever for the given view/document
@@ -750,7 +750,7 @@ private:
         }
 
         if (m_plugin->m_alwaysDisabledLanguages.contains(langId)) {
-            qCInfo(LSPCLIENT) << "skipping always disabled language ID" << langId;
+            sonicInfo() << "skipping always disabled language ID" << langId;
             return {};
         }
 
@@ -770,7 +770,7 @@ private:
         auto realLangId = langId;
         QSet<QString> used;
         while (true) {
-            qCInfo(LSPCLIENT) << "language id " << langId;
+            sonicInfo() << "language id " << langId;
             used << langId;
             config = initialServerConfig.value(QStringLiteral("servers")).toObject().value(langId);
             if (config.isObject()) {
@@ -1441,7 +1441,7 @@ private:
         auto props = getProjectNameDir(project);
         auto &name = props.first;
         auto &baseDir = props.second;
-        qCInfo(LSPCLIENT) << "update workspace" << added << baseDir << name;
+        sonicInfo() << "update workspace" << added << baseDir << name;
         for (const auto &u : std::as_const(m_servers)) {
             for (const auto &si : u) {
                 if (auto server = si.server) {

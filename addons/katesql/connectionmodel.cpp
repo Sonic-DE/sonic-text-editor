@@ -10,7 +10,7 @@
 #include <QFontDatabase>
 #include <QFontMetrics>
 #include <QSize>
-#include <QtCore/qlogging.h>
+#include <Sonic/Logging/Log>
 
 ConnectionModel::ConnectionModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -62,7 +62,7 @@ QVariant ConnectionModel::data(const QModelIndex &index, int role) const
 int ConnectionModel::addConnection(const Connection &conn)
 {
     if (indexOf(conn.name) != -1) {
-        qDebug("a connection named %ls already exists!", qUtf16Printable(conn.name));
+        sonicDebug() << "a connection with this name already exists:" << conn.name;
         return -1;
     }
 

@@ -60,6 +60,8 @@ find_package(KF6 ${KF6_DEP_VERSION}
         DocTools
 )
 
+find_package(SonicLogging ${KF6_DEP_VERSION} CONFIG REQUIRED)
+
 if (NOT WIN32 AND NOT HAIKU)
     find_package(Intl)
     set_package_properties(Intl PROPERTIES TYPE REQUIRED

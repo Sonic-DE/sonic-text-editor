@@ -10,6 +10,7 @@
 
 #include <KTextEditor/Document>
 #include <KTextEditor/View>
+#include <Sonic/Logging/Log>
 
 #include <ktexteditor_utils.h>
 
@@ -199,7 +200,7 @@ void SemanticHighlighter::highlight(KTextEditor::View *view, const SemanticToken
     auto &data = semanticData.tokens;
 
     if (data.size() % 5 != 0) {
-        qWarning("Bad data for doc: %ls skipping", qUtf16Printable(doc->url().toString()));
+        sonicWarning() << "Skipping bad data for doc:" << doc->url();
         return;
     }
 

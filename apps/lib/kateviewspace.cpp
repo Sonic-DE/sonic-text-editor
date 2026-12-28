@@ -24,6 +24,7 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 #include <KTextEditor/Editor>
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QGridLayout>
@@ -485,7 +486,7 @@ bool KateViewSpace::showView(DocOrWidget docOrWidget)
         if (!docOrWidget.widget()) {
             return false;
         } else if (docOrWidget.widget() && !m_registeredDocuments.contains(docOrWidget)) {
-            qWarning("Unexpected unregistered widget %p, please add it first", (void *)docOrWidget.widget());
+            sonicWarning() << "Unexpected unregistered widget, please add it first:" << (void *)docOrWidget.widget();
             return false;
         }
     }
@@ -737,7 +738,7 @@ QWidget *KateViewSpace::takeView(DocOrWidget docOrWidget)
     if (docOrWidget.doc()) {
         auto it = m_docToView.find(docOrWidget.doc());
         if (it == m_docToView.end()) {
-            qWarning("Unexpected unable to find a view for %p", (void *)docOrWidget.qobject());
+            sonicWarning() << "Unexpected unable to find a view for" << (void *)docOrWidget.qobject();
             return nullptr;
         }
         ret = it->second;
@@ -752,7 +753,7 @@ QWidget *KateViewSpace::takeView(DocOrWidget docOrWidget)
         m_tabBar->removeDocument(docOrWidget);
         ret = docOrWidget.widget();
     } else {
-        qWarning("Unexpected docOrWidget: %p", (void *)docOrWidget.qobject());
+        sonicWarning() << "Unexpected docOrWidget:" << (void *)docOrWidget.qobject();
         ret = nullptr;
         Q_UNREACHABLE();
     }

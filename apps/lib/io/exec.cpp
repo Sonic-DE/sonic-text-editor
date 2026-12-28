@@ -8,16 +8,17 @@
 
 #include <QCoreApplication>
 #include <QFileInfo>
-#include <QLoggingCategory>
 #include <QProcess>
 #include <QTimer>
 #include <QUrl>
 
 #include <KLocalizedString>
+#include <Sonic/Logging/Logging>
 
 #include "../exec_io_utils.h"
 
-Q_LOGGING_CATEGORY(KIO_KATEEXEC, "kio_kateexec", QtWarningMsg)
+SONIC_LOGGING_COMPONENT("org.sonicde.kate.kio.exec")
+SONIC_LOGGING_AUTO_INSTALL()
 
 // Pseudo plugin class to embed meta data
 class KIOPluginForMetaData : public QObject
@@ -48,7 +49,7 @@ public:
 
     KIO::WorkerResult exec(QProcess &process, QString program, const QStringList &args, KIO::Error error, const QUrl &url)
     {
-        qCDebug(KIO_KATEEXEC) << program << args;
+        sonicDebug() << program << args;
         process.setProcessChannelMode(QProcess::ForwardedErrorChannel);
         process.start(program, args);
 

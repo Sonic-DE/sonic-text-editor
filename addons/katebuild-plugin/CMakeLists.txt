@@ -4,14 +4,6 @@ target_link_libraries(katebuildplugin PRIVATE KF6::I18n KF6::TextEditor katepriv
 
 ki18n_wrap_ui(katebuildplugin build.ui buildconfigwidget.ui)
 
-include(ECMQtDeclareLoggingCategory)
-ecm_qt_declare_logging_category(
-  DEBUG_SOURCES
-  HEADER kate_buildplugin_debug.h
-  IDENTIFIER KTEBUILD
-  CATEGORY_NAME "katebuildplugin"
-)
-
 target_sources(
   katebuildplugin
   PRIVATE
@@ -26,7 +18,6 @@ target_sources(
     StatusOverlay.cpp
     plugin.qrc
     qcmakefileapi.cpp
-    ${DEBUG_SOURCES}
 )
 
 if (ENABLE_PCH)

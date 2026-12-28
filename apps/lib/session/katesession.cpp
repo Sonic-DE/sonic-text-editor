@@ -6,10 +6,9 @@
 
 #include "katesession.h"
 
-#include "katedebug.h"
-
 #include <KConfig>
 #include <KConfigGroup>
+#include <Sonic/Logging/Log>
 
 #include <QCollator>
 #include <QFile>
@@ -28,7 +27,7 @@ KateSession::KateSession(const QString &file, const QString &name, const bool an
     if (_config) { // copy data from config instead
         m_config.reset(_config->copyTo(m_file));
     } else if (!QFile::exists(m_file)) { // given file exists, use it to load some stuff
-        qCDebug(LOG_KATE, "Warning, session file not found: %ls", qUtf16Printable(m_file));
+        sonicDebug() << "Warning, session file not found:" << m_file;
         return;
     }
 
