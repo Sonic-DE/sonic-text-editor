@@ -4,7 +4,6 @@
 *.orig
 *.out
 CMakeLists.txt.user*
-/.clang-format
 /.idea
 /.zed
 
@@ -30,6 +29,7 @@ CMakeLists.txt.user*
 /.cmake/
 /.cache/
 /compile_commands.json
+.ccls-cache
 /cmake-build*
 .vscode/
 .flatpak/
