@@ -43,6 +43,8 @@ include(FindIntl)
 # Required here so that the version comparison below works
 find_package(Qt6Widgets ${QT_MIN_VERSION} CONFIG REQUIRED)
 find_package(Qt6Concurrent ${QT_MIN_VERSION} CONFIG REQUIRED)
+find_package(Qt6Network ${QT_MIN_VERSION} CONFIG REQUIRED)
+find_package(KDSingleApplication-qt6 REQUIRED)
 
 if (Qt6Gui_VERSION VERSION_GREATER_EQUAL "6.10.0")
    find_package(Qt6GuiPrivate ${QT_MIN_VERSION} REQUIRED NO_MODULE)
