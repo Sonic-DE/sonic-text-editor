@@ -25,6 +25,9 @@
 #include <QElapsedTimer>
 #include <QIcon>
 #include <QJsonDocument>
+#include <QJsonObject>
+#include <QLocalServer>
+#include <QLocalSocket>
 #include <QRegularExpression>
 #include <QSessionManager>
 #include <QStandardPaths>
@@ -50,11 +53,7 @@
 #include <QDBusReply>
 #endif
 
-#include "SingleApplication/SingleApplication"
-
-#ifdef Q_OS_WIN
-#include <windows.h>
-#endif
+#include <KDSingleApplication>
 
 SONIC_LOGGING_COMPONENT("org.sonicde.kate")
 
@@ -283,7 +282,7 @@ int main(int argc, char **argv)
      * use dbus, if available for linux and co.
      * allows for reuse of running Kate instances
      */
-    if (const auto sessionBusInterface = QDBusConnection::sessionBus().interface()) {
+    if (const auto sessionBusInterface = QDBusConnection::sessionBus().isConnected() ? QDBusConnection::sessionBus().interface() : nullptr) {
         // we have dbus, don't try single application
         dbusNotThere = false;
 
@@ -537,18 +536,15 @@ int main(int argc, char **argv)
 #endif
 
     /**
-     * if we had no DBus session bus, we can try to use the SingleApplication communication.
+     * if we had no DBus session bus, we can try to use KDSingleApplication communication.
      * only try to reuse existing kate instances if not already forbidden by arguments
      */
-    std::unique_ptr<SingleApplication> singleApplicationInstance;
+    std::unique_ptr<KDSingleApplication> singleApplicationInstance;
     if (dbusNotThere) {
-        singleApplicationInstance = std::make_unique<SingleApplication>(argc, argv, true);
-        if (!force_new && singleApplicationInstance->isSecondary()) {
-#if defined(Q_OS_WIN)
-            // allow primary instance to raise its window
-            AllowSetForegroundWindow(singleApplicationInstance->primaryPid());
-#endif
-
+        singleApplicationInstance = std::make_unique<KDSingleApplication>(
+            QStringLiteral("org.kde.kate"),
+            KDSingleApplication::Option::IncludeUsernameInSocketName);
+        if (!force_new && !singleApplicationInstance->isPrimaryInstance()) {
             // support +xyz line number as first argument
             KTextEditor::Cursor firstLineNumberArgument = UrlInfo::parseLineNumberArgumentAndRemoveIt(urls);
 
@@ -587,12 +583,56 @@ int main(int argc, char **argv)
             // add activation token
             message[QStringLiteral("activationToken")] = activationToken();
 
+            // When --block is requested without D-Bus, open a user-private local server so the
+            // primary instance can hold a connection until it exits (BlockUntilPrimaryExit).
+            QLocalServer waiterServer;
+            bool waiterReady = false;
+            if (needToBlock) {
+                const QString waiterName = QStringLiteral("kate-block-waiter-%1").arg(QCoreApplication::applicationPid());
+                QLocalServer::removeServer(waiterName);
+                waiterServer.setSocketOptions(QLocalServer::UserAccessOption);
+                waiterReady = waiterServer.listen(waiterName);
+                if (waiterReady) {
+                    message[QStringLiteral("blockWaiter")] = waiterServer.fullServerName();
+                }
+            }
+
             /**
-             * try to send message, return success
+             * try to send message, return failure if primary did not receive it
              */
-            return !singleApplicationInstance->sendMessage(QJsonDocument::fromVariant(QVariant(message)).toJson(),
-                                                           1000,
-                                                           needToBlock ? SingleApplication::BlockUntilPrimaryExit : SingleApplication::NonBlocking);
+            if (!singleApplicationInstance->sendMessageWithTimeout(QJsonDocument::fromVariant(QVariant(message)).toJson(), 1000)) {
+                return 1;
+            }
+
+            if (needToBlock && waiterReady) {
+                QObject::connect(
+                    qApp,
+                    &QGuiApplication::saveStateRequest,
+                    qApp,
+                    [](QSessionManager& session) {
+                        session.setRestartHint(QSessionManager::RestartNever);
+                    },
+                    Qt::DirectConnection);
+
+                QTimer connectTimeout;
+                connectTimeout.setSingleShot(true);
+                QObject::connect(&connectTimeout, &QTimer::timeout, qApp, &QCoreApplication::quit);
+                connectTimeout.start(2000);
+
+                QObject::connect(&waiterServer, &QLocalServer::newConnection, qApp, [&waiterServer, &connectTimeout]() {
+                    connectTimeout.stop();
+                    while (QLocalSocket* sock = waiterServer.nextPendingConnection()) {
+                        QObject::connect(sock, &QLocalSocket::disconnected, qApp, &QCoreApplication::quit);
+                        if (sock->state() == QLocalSocket::UnconnectedState) {
+                            qApp->quit();
+                        }
+                    }
+                });
+
+                return QApplication::exec();
+            }
+
+            return 0;
         }
     }
 
@@ -627,8 +667,20 @@ int main(int argc, char **argv)
     /**
      * listen to single application messages if no DBus
      */
-    if (singleApplicationInstance) {
-        QObject::connect(singleApplicationInstance.get(), &SingleApplication::receivedMessage, &kateApp, &KateApp::remoteMessageReceived);
+    if (singleApplicationInstance && singleApplicationInstance->isPrimaryInstance()) {
+        QObject::connect(singleApplicationInstance.get(), &KDSingleApplication::messageReceived, &kateApp, [&kateApp](const QByteArray& rawMessage) {
+            kateApp.remoteMessageReceived(0, rawMessage);
+            const QJsonDocument doc = QJsonDocument::fromJson(rawMessage);
+            if (doc.isObject()) {
+                const QString waiterSocket = doc.object().value(QLatin1String("blockWaiter")).toString();
+                if (!waiterSocket.isEmpty()) {
+                    auto* sock = new QLocalSocket(&kateApp);
+                    QObject::connect(sock, &QLocalSocket::disconnected, sock, &QObject::deleteLater);
+                    QObject::connect(sock, &QLocalSocket::errorOccurred, sock, &QObject::deleteLater);
+                    sock->connectToServer(waiterSocket);
+                }
+            }
+        });
     }
 
     if (parser.isSet(selfTestOption)) {
